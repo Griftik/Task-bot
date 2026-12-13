@@ -1,0 +1,210 @@
+<title>Схемы партнёрской сети</title>
+<meta name="claude:search" content="Страница сравнивает три схемы партнёрской сети внедрения ИИ-платформы: сеть вендора, сеть интегратора и отдельную закрытую платформу партнёров. Слоями показано, кому принадлежат сеть, знания и клиент. Ниже: устройство закрытой платформы, первые шаги и варианты названия. Похоже на стратегическую схему или одностраничник для переговоров.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: стратегическая схема для решения и переговоров
+   IDEA слоёный «стек» как схема архитектуры: кто на каком слое и кто владеет
+   PICTURE целевая схема из 4 слоёв, платформа красная, наш интегратор — участник №1
+   COLOUR белый, чёрный, красный #e4002b как знак владения
+   TYPE Archivo широкий 800 + Archivo 400
+   LAYOUT заголовок сверху, под ним во всю ширину стек; на телефоне всё в колонку */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#0d0d0d,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f4f4f4,#1a1a1a);--red:#e4002b;--redsoft:light-dark(#fde6ea,#3a0b14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,34px);margin-bottom:18px;max-width:30ch}
+h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 12px}
+.lede{font-size:18px;max-width:68ch;margin-top:16px}
+.note{color:var(--mut);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.verdict{border-left:4px solid var(--red);padding:4px 0 4px 16px;font-size:16px}
+.verdict b{color:var(--red)}
+/* стек */
+.stack4{display:grid;gap:6px}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px;border:1px solid var(--line);background:var(--soft)}
+.layer .nm{font-weight:800;font-stretch:112%;font-size:17px;line-height:1.15}
+.layer .nm small{display:block;font-weight:400;font-stretch:100%;font-size:13px;color:var(--mut);margin-top:3px}
+.layer.own{background:var(--red);border-color:var(--red);color:#fff}
+.layer.own .nm small{color:#ffe1e6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);padding:5px 10px;font-size:14px;line-height:1.3}
+.own .chip{background:transparent;border-color:#ffffff88;color:#fff}
+.chip.us{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:6px 20px;padding:2px 16px 2px 232px;font-size:14px;color:var(--mut)}
+.flow span::before{content:"↕ ";color:var(--red);font-weight:800}
+/* варианты */
+.vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.var{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.var.win{border-top-color:var(--red)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;margin-bottom:10px;background:var(--soft)}
+.win .tag{background:var(--red);color:#fff}
+.mini{display:grid;gap:4px;margin:12px 0}
+.mini div{padding:8px 10px;border:1px solid var(--line);font-size:14px;background:var(--soft)}
+.mini .o{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.var ul{margin:0;padding-left:18px;font-size:15px}
+.var li{margin-bottom:4px}
+.ex{font-size:14px;color:var(--mut);margin-top:auto;padding-top:10px}
+/* таблица */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.k{font-weight:700;width:22%}
+td.g{background:var(--redsoft)}
+/* платформа */
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.cell{border:1px solid var(--line);padding:16px}
+.cell .n{font-weight:800;font-stretch:112%;color:var(--red);font-size:28px;line-height:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.money{display:grid;gap:8px}
+.money div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.money b{white-space:nowrap}
+/* шаги */
+.steps{counter-reset:s;display:grid;gap:0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.step::before{counter-increment:s;content:counter(s);font-weight:800;font-stretch:112%;font-size:34px;line-height:1;color:var(--red)}
+.step .when{font-size:14px;color:var(--mut);white-space:nowrap}
+.step h3{margin-bottom:4px}
+/* названия */
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.name{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px}
+.name.pick{border:2px solid var(--red)}
+.name .big{font-weight:800;font-stretch:112%;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.name .sub{font-size:14px;color:var(--mut)}
+.name .v{font-size:14px;font-weight:700;margin-top:auto}
+.pick .v{color:var(--red)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .note{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.vars{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.layer{grid-template-columns:minmax(0,1fr);gap:8px}.flow{padding-left:16px}.step{grid-template-columns:40px minmax(0,1fr)}.step .when{grid-column:2}.step::before{font-size:26px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;width:auto}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:400}.stack td.k{font-size:15px}.stack td.k::before{content:""}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="note">Черновик от 13.12.2026 — для решения и для разговора с Литиумом 15.12</p>
+<h1>Платформа отдельно, наш интегратор — её участник №1</h1>
+<p class="lede">Сеть, знания и бренд держит закрытая платформа партнёров, и она твоя. Литиум даёт технологию. Наш интегратор работает на платформе как самый сильный участник, наравне с другими партнёрами.</p>
+</div>
+<div class="verdict"><b>Почему так.</b> Другие интеграторы не пойдут в сеть конкурента, а в нейтральную платформу пойдут. Базу знаний можно оценить и продать отдельно от интегратора. И Литиуму можно дать долю в платформе, а не в нашем бизнесе внедрений.</div>
+</div>
+
+<div class="stack4" aria-label="Целевая схема">
+<div class="layer"><div class="nm">Клиенты<small>один договор, один счёт</small></div>
+<div class="chips"><span class="chip">Секвойя</span><span class="chip">Фармкомплект</span><span class="chip">Легранд</span><span class="chip">клиенты партнёров</span></div></div>
+<div class="flow"><span>договор и оплата идут участнику, который ведёт клиента</span><span>лицензия Литиума внутри того же договора</span></div>
+<div class="layer"><div class="nm">Участники платформы<small>внедряют по общей методологии</small></div>
+<div class="chips"><span class="chip us">Наш интегратор · участник №1</span><span class="chip">интеграторы</span><span class="chip">внедренцы</span><span class="chip">агенты 10 %</span><span class="chip">амбассадоры 5 %</span></div></div>
+<div class="flow"><span>участники платят подписку и сдают обезличенные кейсы</span><span>платформа даёт пакеты, лиды, обучение, статус</span></div>
+<div class="layer own"><div class="nm">Закрытая платформа<small>принадлежит тебе</small></div>
+<div class="chips"><span class="chip">онтология внедрений</span><span class="chip">отраслевые пакеты</span><span class="chip">методология и сертификация</span><span class="chip">сообщество</span><span class="chip">реестр клиентов по ИНН</span><span class="chip">бренд сети</span></div></div>
+<div class="flow"><span>платформа — партнёр Литиума: маржа на лицензиях, учебный стенд</span></div>
+<div class="layer"><div class="nm">Литиум<small>операционная система</small></div>
+<div class="chips"><span class="chip">ПО и облако</span><span class="chip">кабинеты и токены</span><span class="chip">техподдержка</span><span class="chip">реестр ПО</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="wrap">
+<h2>Три варианта: кто владеет сетью и знаниями</h2>
+<div class="vars">
+<div class="var"><span class="tag">А · Сеть вендора</span><h3>Литиум владеет всем</h3>
+<div class="mini"><div>Клиенты</div><div>Мы и партнёры — на равных</div><div class="o">Литиум: сеть, знания, кабинеты</div></div>
+<ul><li>Литиум сам строит кабинеты партнёров и витрину кейсов. Туда это и движется сейчас.</li><li>Мы — один из многих, наша методология растворяется в общей базе.</li><li>Доход только с наших проектов.</li></ul>
+<p class="ex">Так устроены ServiceNow, Salesforce, DingTalk.</p></div>
+<div class="var"><span class="tag">Б · Сеть интегратора</span><h3>Сеть внутри нашей компании</h3>
+<div class="mini"><div>Клиенты</div><div>Партнёры — наши агенты</div><div class="o">Наш интегратор: сеть и знания</div><div>Литиум — технология</div></div>
+<ul><li>Просто запустить: мы уже это делаем с Джамилей.</li><li>Сильные интеграторы не придут: мы для них конкурент.</li><li>Знания и интегратор нельзя оценить и продать раздельно.</li></ul>
+<p class="ex">Так живут классические франшизы внедрения.</p></div>
+<div class="var win"><span class="tag">В · Отдельная платформа · цель</span><h3>Платформа над всеми участниками</h3>
+<div class="mini"><div>Клиенты</div><div>Наш интегратор №1 + другие участники</div><div class="o">Платформа: сеть, знания, бренд</div><div>Литиум — технология</div></div>
+<ul><li>Нейтральна для других интеграторов, поэтому сеть растёт быстрее.</li><li>Две истории роста: проекты интегратора и подписки платформы.</li><li>Литиуму — доля в платформе вместо 7 % с выручки.</li></ul>
+<p class="ex">Так устроены EOS Worldwide и SAFe (Scaled Agile): методология и сеть отдельно от софта.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Сравнение по пунктам</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>А · Сеть вендора</th><th>Б · Сеть интегратора</th><th>В · Отдельная платформа</th></tr></thead>
+<tbody>
+<tr><td class="k">Сеть партнёров</td><td data-l="А">Литиум</td><td data-l="Б">наш интегратор</td><td class="g" data-l="В">платформа (твоя)</td></tr>
+<tr><td class="k">База знаний</td><td data-l="А">Литиум</td><td data-l="Б">наш интегратор</td><td class="g" data-l="В">платформа, у участников — доступ</td></tr>
+<tr><td class="k">Договор с клиентом</td><td data-l="А">с тем, кто продал</td><td data-l="Б">с нами</td><td class="g" data-l="В">один договор с участником, который ведёт клиента</td></tr>
+<tr><td class="k">Наш доход</td><td data-l="А">только наши проекты</td><td data-l="Б">проекты + 5–10 % агентам</td><td class="g" data-l="В">проекты + подписки + маржа на лицензиях</td></tr>
+<tr><td class="k">Кто придёт в сеть</td><td data-l="А">все, но к Литиуму</td><td data-l="Б">одиночки и агенты</td><td class="g" data-l="В">одиночки, агенты и интеграторы</td></tr>
+<tr><td class="k">Налоги</td><td data-l="А">без каскада</td><td data-l="Б">каскад на субподряде</td><td class="g" data-l="В">подписка без доли выручки, каскада нет</td></tr>
+<tr><td class="k">Нужно от Литиума</td><td data-l="А">ничего</td><td data-l="Б">агентский договор</td><td class="g" data-l="В">признать сеть и знания платформы, партнёрская маржа</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="wrap">
+<h2>Что внутри закрытой платформы</h2>
+<div class="grid5">
+<div class="cell"><div class="n">1</div><h3>База знаний внедрений</h3><p>Онтология, отраслевые пакеты (ритейл, фарма, производство), шаблоны артефактов, обезличенные кейсы. Первый пакет — из Секвойи.</p></div>
+<div class="cell"><div class="n">2</div><h3>Обучение и уровни</h3><p>Амбассадор → агент → внедренец → интегратор. Сертификат «партнёр платформы» плюс статус партнёра Литиума.</p></div>
+<div class="cell"><div class="n">3</div><h3>Реестр сделок</h3><p>Клиент закрепляется по ИНН за тем, кто привёл. Конфликты решает платформа, а не участники между собой.</p></div>
+<div class="cell"><div class="n">4</div><h3>Учебный стенд</h3><p>Песочница Литиума с готовыми конфигурациями из пакетов. Партнёр показывает клиенту демо в первый же день.</p></div>
+<div class="cell"><div class="n">5</div><h3>Сообщество</h3><p>Закрытые разборы проектов, общий чат, раз в квартал — встреча. Участник обязан сдавать кейс после проекта.</p></div>
+</div>
+<p class="note" style="margin-top:16px">Правило доступа: участник видит пакеты и обезличенные кейсы, но не данные чужих клиентов. Пакет, сделанный партнёром, остаётся на платформе, автор получает долю с его использования.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>Как платформа зарабатывает</h3>
+<div class="money">
+<div><span>Вступление и сертификация</span><b>разово</b></div>
+<div><span>Подписка участника: база, стенд, сообщество</span><b>фикс в месяц</b></div>
+<div><span>Лиды от платформы участникам</span><b>доля с лида</b></div>
+<div><span>Маржа на лицензиях Литиума</span><b>20–40 % обычно</b></div>
+</div><p class="note">Суммы подписки ещё не считали; маржа — типичный диапазон партнёрских программ ПО.</p></div>
+<div><h3>Что закрепить с Литиумом</h3>
+<ul>
+<li>Сеть партнёров и база знаний принадлежат платформе; кабинеты Литиума — инструмент, а не владелец.</li>
+<li>Платформа — партнёр с маржой на лицензиях: например 25–30 % в первый год, потом 10–15 %.</li>
+<li>Вместо 7 % с выручки — взаимные доли: Литиум в платформе, платформа в Литиуме.</li>
+<li>Клиенты, приведённые сетью, закрепляются за платформой.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Что делать в первую очередь</h2>
+<div class="steps">
+<div class="step"><div><h3>Принять схему В</h3><p>Ты уже сформулировал: платформа отдельно, интегратор — участник. Записать как решение.</p></div><span class="when">сегодня</span></div>
+<div class="step"><div><h3>Поднять вопрос владения с Литиумом</h3><p>До того как Литиум достроит свои партнёрские кабинеты. Повод — встреча с QSOFT/Teamly и Литиумом во вторник.</p></div><span class="when">вт 15.12</span></div>
+<div class="step"><div><h3>Выбрать название и проверить</h3><p>Короткий список ниже. Проверить в ФИПС (товарные знаки, класс 35/41/42) и свободные домены.</p></div><span class="when">до 20.12</span></div>
+<div class="step"><div><h3>Собрать базу v0</h3><p>Пакет по кейсу Секвойи, онтология, шаблон договора партнёра, прайс для партнёров.</p></div><span class="when">до 31.12</span></div>
+<div class="step"><div><h3>Первые 3–5 участников</h3><p>Джамиля и партнёры из воронки. Пока без отдельного юрлица: платформу оформить, когда наберутся участники.</p></div><span class="when">январь</span></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>Название платформы: короткий список</h2>
+<p class="note" style="margin-bottom:20px">Называем платформу, а не интегратора. Без слова «Литиум»: это сеть твоя, а «партнёр Литиума» — статус внутри неё.</p>
+<div class="names" style="color:var(--ink)">
+<div class="name pick" style="background:var(--bg)"><span class="big">Пересборка</span><span class="sub">гильдия архитекторов перехода</span><p>Ровно то, что вы делаете: пересобираете компании под ИИ. Слово русское, запоминается, глагол «пересобрать» работает в продажах.</p><span class="v">Рекомендую</span></div>
+<div class="name" style="background:var(--bg)"><span class="big">Гильдия перехода</span><span class="sub">закрытое сообщество мастеров</span><p>Подчёркивает закрытость и уровни от ученика до мастера. Минус — длинно для бренда.</p><span class="v">Хорошо как подзаголовок</span></div>
+<div class="name" style="background:var(--bg)"><span class="big">Онтос</span><span class="sub">сеть знаний о внедрениях</span><p>От «онтологии» — главного актива. Звучит как технология, легко в латинице. Минус — клиенту не очевидно.</p><span class="v">Запасной</span></div>
+<div class="name" style="background:var(--bg)"><span class="big">Каркас</span><span class="sub">методология и пакеты внедрения</span><p>Про готовую конструкцию, на которую партнёр ставит проект. Минус — слово частое, со знаком будет сложно.</p><span class="v">Проверить в ФИПС</span></div>
+</div>
+<p class="note" style="margin-top:16px">Ни одно название пока не проверено на товарные знаки и домены.</p>
+</div>
+</section>
