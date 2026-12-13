@@ -1,0 +1,161 @@
+<title>Аудит продаж</title>
+<meta name="claude:search" content="Аудит продаж интегратора по итогам встреч ноября–декабря: кто клиенты, кто партнёры, на какой стадии каждая сделка, следующий шаг и приоритет. Сверху вывод и полоса воронки по стадиям, ниже таблицы сделок, партнёров и системных проблем, в конце список задач по приоритетам. Похоже на CRM-отчёт или pipeline review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — внутренний отчёт для собственника и команды
+   IDEA табло отправлений: каждая сделка — строка с платформой (стадией), следующим шагом и статусом
+   PICTURE полоса воронки: стадии слева направо, в каждой — карточки компаний, ширина по числу сделок
+   COLOUR белый фон, чёрный текст, сигнальный красный для P1, серый для заморозки
+   TYPE Archivo широкий 800 для заголовков + Archivo для текста
+   LAYOUT ноутбук: заголовок и вывод сверху, под ними полоса воронки во всю ширину, дальше таблицы; телефон: всё в одну колонку, таблицы стопкой */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d6a);--p2:light-dark(#111,#eee);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;border-top:6px solid var(--ink);padding-top:14px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.lede{font-size:18px;max-width:68ch;margin:0}
+.lede b{color:var(--red)}
+.meta{color:var(--mute);font-size:14px;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:1px solid var(--rule);margin-top:22px}
+.kpi{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-stretch:112%;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.r b{color:var(--red)}
+.funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px}
+.stage{border-top:4px solid var(--ink);padding-top:8px}
+.stage.money{border-color:var(--red)}
+.stage.cold,.stage.lost{border-color:var(--mute)}
+.stage h3{font-size:14px;font-weight:700;margin:0 0 8px;display:flex;justify-content:space-between;gap:6px}
+.stage h3 em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip{display:block;font-size:13.5px;line-height:1.3;padding:7px 8px;margin-bottom:6px;background:var(--soft);border-left:3px solid var(--ink)}
+.chip.p1{border-left-color:var(--red)}
+.chip.p3{border-left-color:var(--mute);color:var(--mute)}
+.chip small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+th{text-align:left;font-weight:700;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:700}
+.pr{white-space:nowrap;font-weight:800;font-stretch:112%}
+.pr.p1{color:var(--red)}
+.pr.p3{color:var(--mute)}
+.note{color:var(--mute);font-size:14px;max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+ol.tasks{margin:10px 0 0;padding-left:1.4em}
+ol.tasks li{margin-bottom:8px}
+ol.tasks li b{display:inline}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;margin-left:6px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.sys li{margin-bottom:8px}
+@media(max-width:900px){.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;text-align:left;flex:0 0 38%}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Аудит продаж на 13 декабря</h1>
+<p class="lede">Платит один клиент — Секвойя, и ни один новый контракт с ноября не подписан. Горячих сделок пять, все упираются в одно и то же: <b>нет цены, одностраничника и договора</b>, которые можно отдать клиенту или партнёру. Первые шаги — забрать деньги, которые уже заработаны (акт ПГС, Сколково), назвать Секвойе цену 2027 года и довести до предложения Фармкомплект, СВЭЛ и Легранд.</p>
+<p class="meta">Собрано по выжимкам встреч 9.11–11.12, воронке от 26.11 и календарю. То, что обсуждалось вне записанных встреч, сюда не попало.</p>
+<div class="kpis">
+<div class="kpi r"><b>1</b><span>платящий клиент (Секвойя)</span></div>
+<div class="kpi"><b>5</b><span>горячих сделок</span></div>
+<div class="kpi"><b>9</b><span>партнёров и каналов</span></div>
+<div class="kpi r"><b>325к</b><span>акт ПГС не выставлен с 15.11</span></div>
+<div class="kpi"><b>18</b><span>дней до 31.12</span></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Воронка по стадиям</h2>
+<div class="funnel" id="funnel"></div>
+<div class="legend"><span><i style="background:var(--red)"></i>P1 — эта неделя</span><span><i style="background:var(--ink)"></i>P2 — до конца декабря</span><span><i style="background:var(--mute)"></i>P3 — заморозить или одно сообщение</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Клиенты: стадия, следующий шаг, приоритет</h2>
+<div class="scroll"><table class="stack" id="clients"><thead><tr><th>Компания</th><th>Где сейчас</th><th>Следующий шаг</th><th>Кто</th><th>Пр.</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Партнёры и каналы</h2>
+<p class="note">Партнёры приводят почти все новые контакты, но им нечего отдать клиенту: материалы ждут с 2.12, цены и договора нет.</p>
+<div class="scroll"><table class="stack" id="partners"><thead><tr><th>Партнёр</th><th>Что даёт</th><th>Что ждёт от нас</th><th>Пр.</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Что мешает продавать</h2>
+<ol class="sys">
+<li><b>Нет цены.</b> Звучит «от 65 тыс. до полумиллиона в месяц», «20 тыс. за пользователя» (Сафонова отвергла), «проект 50–500 млн». Клиент и партнёр не могут ответить на вопрос «сколько стоит».</li>
+<li><b>Нет материалов.</b> Одностраничник в правке (Джамиля: сократить на 35–40 %), продающей и партнёрской презентаций нет.</li>
+<li><b>Нет договорной базы.</b> Литиум не может подписывать до отделения от клиники, юриста нет, заявка в реестр ПО не подана — это закрывает госсектор и ДВФУ.</li>
+<li><b>Пилоты без вовлечения.</b> В Секвойе за две недели в системе работал только собственник. Нужны сценарий пилота и модератор.</li>
+<li><b>Распыление.</b> Пять типов партнёров, двадцать контактов, три интегратора. Джамиля 27.11: «выбрать максимум два направления».</li>
+</ol>
+</div>
+<div>
+<h2>Деньги, которые уже заработаны</h2>
+<ol class="sys">
+<li><b>ПГС (Воронеж)</b> — акт № 5 на 325 000 ₽ подготовлен 15.11, не подписан и не выставлен.</li>
+<li><b>Секвойя</b> — договор 1,3 млн ₽ (650 + 650). Первая часть оплачена; сумма в записях расходится (650 тыс. или 1,3 млн) — сверить. Вторая часть — по сдаче работ до 30.12.</li>
+<li><b>Сколково, модерация</b> — модуль 1 (4 дня, 100 тыс.) на 1.11 не был оплачен; модуль 2 (26–29.11) и модуль 3 (17–20.12) по 25 тыс. в день. Проверить поступления.</li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Задачи по приоритетам</h2>
+<div class="cols" id="tasks"></div>
+</div></section>
+
+<script>
+{
+const C=[
+{n:'Секвойя',s:'money',p:1,where:'Договор 1,3 млн. Сессия 11.12 прошла: рамка принята, первая область — HR (подбор, онбординг, КДП). Цену 2027 не обсуждали; IT скептичен.',next:'До 30.12 сдать проектный трек и презентацию; техзвонок по архитектуре; к ~25.12 назвать цену этапа январь–февраль',who:'ты, Савенков, Фоменко'},
+{n:'ПГС (Воронеж)',s:'money',p:1,where:'Акт № 5 на 325 тыс. готов с 15.11',next:'Подписать и выставить',who:'ты'},
+{n:'Фармкомплект',s:'hot',p:1,where:'Кулаковский квалифицирован, пилот 300 тыс. обсуждали 27.11; презентацию отправили 2.12',next:'Опросник и цена пилота → предметная встреча с гендиром',who:'ты, Джамиля'},
+{n:'СВЭЛ',s:'hot',p:1,where:'Пресейл с октября; трое из СВЭЛ были на мастер-классе 4.12',next:'Позвонить, предложить «первый этап» с ценой',who:'ты'},
+{n:'Легранд',s:'hot',p:1,where:'Через Сафонову; встреча 15.12, 17:00',next:'Прийти с одностраничником и ценой первого этапа',who:'ты, Джамиля, Сафонова'},
+{n:'Стройкомпания (Н. Новгород)',s:'warm',p:2,where:'Через Ефима; оборот ~468 млн, бюджет до 300 тыс.',next:'Одностраничник Ефиму; одна встреча с собственником',who:'ты, Джамиля'},
+{n:'Клиника Анны',s:'warm',p:2,where:'Через Бочарову; демо 8.12; малый бизнес',next:'Анкета по источникам → ежемесячная цена',who:'ты'},
+{n:'Ламода',s:'warm',p:2,where:'Две встречи; 300+ ТБ, данные наружу нельзя; ответ ~16.12',next:'Решить с Дмитрием формат демо-доступа; ждать ответ',who:'ты, Дмитрий'},
+{n:'Welesgard (Головенкова)',s:'warm',p:2,where:'Пилот ~2 нед. обсуждали 24.11; звонок 27–28.11 — следов нет',next:'Одно сообщение: актуален ли пилот',who:'ты'},
+{n:'ДВФУ',s:'warm',p:2,where:'Через Тимура; нужны документы для закупки лицензии',next:'Материалы: архитектура, ПДн, ФЗ; упирается в реестр ПО',who:'ты, Тимур'},
+{n:'Агентство Большовой',s:'cold',p:3,where:'Ценности не видят: 100 тыс./мес — максимум; анкету так и не прислали',next:'Отправить анкету и заморозить',who:'Джамиля'},
+{n:'Ювелирный дом',s:'cold',p:3,where:'Через Тимура, Владивосток 5–11.12 — итогов нет',next:'Спросить Тимура',who:'Джамиля'},
+{n:'ЛеманаПро',s:'cold',p:3,where:'Встреча 4.12 в календаре, записи нет',next:'Уточнить, было ли продолжение',who:'ты'},
+{n:'Паритет, Тетратранс',s:'lost',p:3,where:'Отказ 18.11: делают своими силами',next:'Закрыть',who:'—'}
+];
+const P=[
+{n:'Тимур (Владивосток)',give:'Самый активный: ДВФУ, ювелирный дом, клуб, мероприятие 15.12; услуга 300 тыс., делёж 100/100/100',wait:'Материалы и ответы на вопросы с 2.12',p:1},
+{n:'Анастасия Сафонова',give:'Согласилась 8.12; привела Легранд; конференция 19.12 (~150 чел.)',wait:'Короткая презентация и расчёт лицензии',p:1},
+{n:'Чупин + Максим Нестеров',give:'Enterprise-промышленность (Русал, En+, Полюс), тендерный отдел',wait:'Дорожная карта на примере компании, партнёрская модель — встреча 15.12',p:1},
+{n:'Оксана Бочарова',give:'Клиника Анны; цементный завод',wait:'Анкета для клиники, партнёрский договор',p:2},
+{n:'Ефим',give:'Стройкомпания Н. Новгород; госсектор, BI',wait:'Одностраничник, чат партнёров',p:2},
+{n:'Крок',give:'Генподрядчик на крупных проектах',wait:'NDA → индивидуальный договор; транскрибация Елене',p:2},
+{n:'QSOFT / Teamly',give:'Интегратор, база знаний Teamly',wait:'Техвстреча 15.12 с технарями Литиума',p:2},
+{n:'Мария (автобизнес)',give:'Франшизы и дилеры',wait:'После созвона 1.12 следов нет',p:3},
+{n:'Стас и Сергей (экс-AWG)',give:'Интеграторы, свой LLM-шлюз',wait:'Ждали условия к 2.12 — следов нет',p:3}
+];
+const T={1:['Выставить акт ПГС на 325 тыс.','Секвойя: цена этапа 2027 и проект договора — к рабочей встрече ~25.12','Один лист цен: пилот 300 тыс., первый этап, ежемесячная лицензия — для клиентов и партнёров','Фармкомплект: опросник и цена пилота, встреча с гендиром','СВЭЛ: звонок после мастер-класса','15.12: Легранд и Чупин/Нестеров — прийти с ценой первого этапа'],
+2:['Одностраничник довести и раздать партнёрам (Тимур, Сафонова, Ефим, Бочарова)','Партнёрский договор 10 % — Джамиля; юрлицо и договор с Литиумом','Секвойя: техзвонок по архитектуре (Дмитрий + Владимир)','Клиника Анны — анкета; стройкомпания — встреча с собственником','Ламода — демо-доступ; ДВФУ — документы','Сверить оплаты: Секвойя, Сколково'],
+3:['Большова — анкета и пауза','Welesgard, ЛеманаПро, ювелирный дом — по одному сообщению','Мария, Стас и Сергей, Андрей (Испания), Ламар Кумар — заморозить до января','Паритет, Тетратранс — закрыть']};
+const S=[['money','Деньги'],['hot','Горячие'],['warm','Тёплые'],['partner','Партнёры'],['cold','Заморозить'],['lost','Отказ']];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const items={money:[],hot:[],warm:[],partner:[],cold:[],lost:[]};
+C.forEach(c=>items[c.s].push(c));
+P.forEach(p=>items.partner.push({n:p.n,p:p.p}));
+document.getElementById('funnel').innerHTML=S.map(([k,l])=>`<div class="stage ${k}"><h3>${l}<em>${items[k].length}</em></h3>${items[k].map(c=>`<span class="chip p${c.p}">${esc(c.n)}</span>`).join('')}</div>`).join('');
+const pr=p=>`<span class="pr p${p}">P${p}</span>`;
+document.querySelector('#clients tbody').innerHTML=C.map(c=>`<tr><td data-l="Компания">${esc(c.n)}</td><td data-l="Где сейчас">${esc(c.where)}</td><td data-l="Следующий шаг">${esc(c.next)}</td><td data-l="Кто">${esc(c.who)}</td><td data-l="Приоритет">${pr(c.p)}</td></tr>`).join('');
+document.querySelector('#partners tbody').innerHTML=P.map(p=>`<tr><td data-l="Партнёр">${esc(p.n)}</td><td data-l="Что даёт">${esc(p.give)}</td><td data-l="Ждёт от нас">${esc(p.wait)}</td><td data-l="Приоритет">${pr(p.p)}</td></tr>`).join('');
+const TL={1:'P1 — эта неделя',2:'P2 — до конца декабря',3:'P3 — коротко или заморозить'};
+document.getElementById('tasks').innerHTML=[1,2,3].map(k=>`<div><h3 class="pr p${k}" style="font-size:18px;margin:0">${TL[k]}</h3><ol class="tasks">${T[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('');
+}
+</script>
