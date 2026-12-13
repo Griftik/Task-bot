@@ -1,0 +1,104 @@
+<title>Прайс для клиентов</title>
+<meta name="claude:search" content="Прайс-лист на внедрение платформы Литиум для клиентов: бесплатный демо-доступ и мастер-класс, первый этап за 300 тысяч рублей на две недели, проектирование перехода, внедрение с оплатой от эффекта и ежемесячная лицензия. Таблица цен с тем, что входит, сроками и тем, от чего зависит стоимость. Похоже на коммерческое предложение или price list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — коммерческий лист для собственника компании
+   IDEA тарифная лестница: ступени от бесплатного знакомства к внедрению, у каждой — цена, срок и результат
+   PICTURE лестница из пяти ступеней во всю ширину, высота ступени растёт с глубиной работы, цена крупно на ступени
+   COLOUR белый, чёрный, сигнальный красный для первого этапа
+   TYPE Archivo широкий 800 + Archivo
+   LAYOUT ноутбук: заголовок и вывод, лестница во всю ширину, ниже карточки ступеней и блок «как считаем»; телефон: ступени стопкой */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d6a);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{font-size:13px;color:var(--mute);margin:0 0 12px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;border-top:6px solid var(--ink);padding-top:14px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin:0 0 10px}
+.lede{font-size:18px;max-width:68ch;margin:0}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;margin-top:28px}
+.step{background:var(--soft);border-top:4px solid var(--ink);padding:12px 12px 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.step.hl{border-top-color:var(--red)}
+.step b{font-stretch:112%;font-weight:800;font-size:clamp(20px,2.2vw,30px);line-height:1;white-space:nowrap}
+.step.hl b{color:var(--red)}
+.step span{font-size:14px;font-weight:700;margin-top:6px}
+.step small{font-size:13px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card.hl{border-top-color:var(--red)}
+.card h3{font-size:19px;font-weight:800;font-stretch:108%;margin:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h3 em{font-style:normal;white-space:nowrap}
+.card.hl h3 em{color:var(--red)}
+.card .term{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.card ul{margin:0;padding-left:1.1em}
+.card li{margin-bottom:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:700}
+.nw{white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:s}
+.how div{border-left:3px solid var(--ink);padding-left:12px}
+.how div::before{counter-increment:s;content:counter(s);font-stretch:112%;font-weight:800;font-size:28px;display:block;line-height:1}
+@media(max-width:760px){.stairs{grid-template-columns:1fr;align-items:stretch}.step{height:auto!important;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.step span{margin:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:0 0 40%}}
+</style>
+
+<section class="band"><div class="wrap">
+<p class="draft">Черновик от 13.12.2026 — цены лицензии согласовать с Литиумом перед отправкой.</p>
+<h1>Внедрение Литиума: цены и этапы</h1>
+<p class="lede">Начинаем с одной задачи, где эффект виден за две недели. Дальше проектируем переход и внедряем по блокам, а платите вы за подтверждённый результат и за лицензию платформы.</p>
+<div class="stairs" id="stairs"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Что входит в каждый этап</h2>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Лицензия платформы</h2>
+<p class="lede" style="font-size:16px;margin-bottom:10px">Платформа работает в защищённом облаке в России (VK Cloud или Яндекс) или на ваших серверах. Своей модели на ваших данных мы не обучаем, к системам подключаемся только на чтение.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Вариант</th><th>Цена</th><th>От чего зависит</th></tr></thead><tbody>
+<tr><td data-l="Вариант">Облако, небольшая команда</td><td data-l="Цена" class="nw">от 65 000 ₽/мес</td><td data-l="От чего зависит">Число пользователей и источников данных</td></tr>
+<tr><td data-l="Вариант">Облако, компания или сеть</td><td data-l="Цена" class="nw">от 300 000 ₽/мес</td><td data-l="От чего зависит">Объём и глубина данных, разнородность систем (учёт, CRM, склад, МИС), число пользователей</td></tr>
+<tr><td data-l="Вариант">На серверах заказчика</td><td data-l="Цена" class="nw">по расчёту</td><td data-l="От чего зависит">Где работает языковая модель, чьи серверы, хранение персональных данных, кто сопровождает</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--mute);margin-top:8px">В лицензию входят подключение и разметка данных, обновления платформы и техподдержка.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Как получить точную цену</h2>
+<div class="how">
+<div><b>Анкета на 10 вопросов</b><br>Какие системы, сколько данных и пользователей, какую задачу решаем.</div>
+<div><b>Расчёт на следующий день</b><br>Цена первого этапа и лицензии под вашу конфигурацию.</div>
+<div><b>Первый этап</b><br>Две недели на одной задаче, после — решение о проектировании и внедрении.</div>
+</div>
+</div></section>
+
+<script>
+{
+const S=[
+{n:'Знакомство',p:'0 ₽',t:'мастер-класс и демо-доступ на 7 дней',h:20},
+{n:'Первый этап',p:'300 000 ₽',t:'2 недели, одна задача',h:38,hl:1},
+{n:'Проектирование перехода',p:'от 1,3 млн ₽',t:'1–2 месяца',h:56},
+{n:'Внедрение',p:'15–20 % от эффекта',t:'4–6 месяцев, по блокам',h:76},
+{n:'Лицензия',p:'от 65 000 ₽/мес',t:'платформа и поддержка',h:96}
+];
+const D=[
+{n:'Знакомство',p:'бесплатно',t:'по заявке',l:['Открытый мастер-класс на демо-данных','Демо-доступ к платформе на 7 дней','Разговор о вашей задаче с командой']},
+{n:'Первый этап',p:'300 000 ₽',t:'2 недели, до 3 при сложных данных',hl:1,l:['Одна задача с понятным эффектом в деньгах','До двух источников данных, команда клиента до 5 человек','Подключение и разметка данных — это и есть аудит','Рабочий результат: расчёт, дашборд или автоматизация','Оценка эффекта и план следующего шага']},
+{n:'Проектирование перехода',p:'от 1,3 млн ₽',t:'1–2 месяца',l:['Сессии с собственником и топ-командой: точка А и точка Б','Стоимость операций и потерь по выбранным процессам','Команда изменений внутри компании','Карта внедрения по блокам с оценкой эффекта']},
+{n:'Внедрение',p:'15–20 % от эффекта',t:'4–6 месяцев',l:['Переход по блокам параллельно с обучением людей','Фиксированная часть плюс доля от подтверждённой экономии','Около 60 % бюджета — процессы и люди, 40 % — платформа','Эффект считаем через стоимость операций до и после']}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('stairs').innerHTML=S.map(s=>`<div class="step${s.hl?' hl':''}" style="height:${s.h*2.6}px"><b>${esc(s.p)}</b><span>${esc(s.n)}</span><small>${esc(s.t)}</small></div>`).join('');
+document.getElementById('cards').innerHTML=D.map(d=>`<div class="card${d.hl?' hl':''}"><h3>${esc(d.n)}<em>${esc(d.p)}</em></h3><p class="term">${esc(d.t)}</p><ul>${d.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+</script>

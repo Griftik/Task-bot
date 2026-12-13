@@ -1,0 +1,120 @@
+<title>Условия для партнёров</title>
+<meta name="claude:search" content="Условия партнёрской программы по продаже и внедрению платформы Литиум: уровни амбассадор, партнёр-продавец, партнёр-внедренец и интегратор, процент вознаграждения, правила работы с клиентом и что получает партнёр. Рядом краткий прайс для клиентов. Похоже на партнёрскую программу или реселлерские условия.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work — партнёрские условия для консультантов и интеграторов
+   IDEA шкала доли: чем больше работы берёт партнёр, тем больше его часть контракта
+   PICTURE горизонтальная шкала 0–80 % с четырьмя уровнями, ширина отрезка — доля партнёра
+   COLOUR белый, чёрный, красный для уровня внедренца
+   TYPE Archivo широкий 800 + Archivo
+   LAYOUT ноутбук: заголовок, шкала во всю ширину, карточки уровней в ряд, ниже правила и прайс; телефон: стопкой */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#e4002b,#ff4d6a);--soft:light-dark(#f4f4f4,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.draft{font-size:13px;color:var(--mute);margin:0 0 12px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;border-top:6px solid var(--ink);padding-top:14px}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,28px);line-height:1.1;margin:0 0 10px}
+.lede{font-size:18px;max-width:68ch;margin:0}
+.scale{margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(8em,13em) 1fr;gap:12px;align-items:center;margin-bottom:10px}
+.row .lab{font-weight:700;font-size:15px}
+.bar{height:34px;background:var(--soft);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar.hl i{background:var(--red)}
+.bar b{position:absolute;top:50%;transform:translateY(-50%);font-stretch:112%;font-weight:800;font-size:16px;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(8em,13em) 1fr;gap:12px;font-size:13px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+.card.hl{border-top-color:var(--red)}
+.card h3{font-size:19px;font-weight:800;font-stretch:108%;margin:0}
+.card .pct{font-stretch:112%;font-weight:800;font-size:30px;line-height:1.1;margin:4px 0}
+.card.hl .pct{color:var(--red)}
+.card p{margin:0 0 6px;font-size:15px}
+.card .who{color:var(--mute);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px}
+ol,ul{margin:0;padding-left:1.2em}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{font-weight:700}
+.nw{white-space:nowrap}
+.ex{background:var(--soft);padding:14px 16px;margin-top:14px;font-size:15px}
+@media(max-width:600px){.row,.axis{grid-template-columns:1fr}.axis div:first-child{display:none}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+<p class="draft">Черновик от 13.12.2026 — условия предварительные, партнёрский договор в подготовке.</p>
+<h1>Партнёрская программа: сколько получает партнёр</h1>
+<p class="lede">Чем больше работы с клиентом берёт партнёр, тем больше его доля: от 5 % за знакомство до большей части проекта у интегратора. Клиент закрепляется за партнёром, первые встречи проводим вместе.</p>
+<div class="scale" id="scale"></div>
+<div class="axis"><div></div><div><span>0 %</span><span>20 %</span><span>40 %</span><span>60 %</span><span>80 %</span></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Уровни</h2>
+<div class="cards" id="cards"></div>
+<div class="ex"><b>Пример: первый этап за 300 000 ₽.</b> Партнёр-внедренец находит клиента и ведёт его, команда интегратора отвечает за методологию и результат, Литиум — за подключение данных и платформу. На старте каждый получает 100 000 ₽. Если партнёр продаёт дешевле, уменьшается его часть.</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div>
+<h2>Как работаем с клиентом</h2>
+<ol>
+<li>Партнёр сообщает о клиенте, и клиент закрепляется за ним по ИНН.</li>
+<li>Перед встречей партнёр рассказывает, что знает о клиенте, и вместе готовим сценарий.</li>
+<li>Первые 3–5 встреч проводим вместе: партнёр ведёт, команда — эксперты и демо.</li>
+<li>На разговор со службой безопасности клиента на первых этапах ходим вместе.</li>
+<li>Вознаграждение выплачивается после оплаты клиента.</li>
+</ol>
+</div>
+<div>
+<h2>Что получает партнёр</h2>
+<ul>
+<li>Методологию внедрения и обучение команды</li>
+<li>Учебный стенд Литиума с чистым проектом</li>
+<li>Участие в мастер-классах и совместных событиях</li>
+<li>Кейсы и материалы для клиентов</li>
+<li>Сопровождение на сделках, пока партнёр не начнёт вести их сам</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Цены для клиента</h2>
+<div class="scroll"><table><thead><tr><th>Этап</th><th>Цена</th><th>Срок</th></tr></thead><tbody>
+<tr><td>Знакомство: мастер-класс, демо-доступ</td><td class="nw">бесплатно</td><td>7 дней</td></tr>
+<tr><td>Первый этап: одна задача, до 2 источников</td><td class="nw">300 000 ₽</td><td>2 недели</td></tr>
+<tr><td>Проектирование перехода</td><td class="nw">от 1,3 млн ₽</td><td>1–2 месяца</td></tr>
+<tr><td>Внедрение по блокам</td><td class="nw">15–20 % от эффекта</td><td>4–6 месяцев</td></tr>
+<tr><td>Лицензия Литиума</td><td class="nw">от 65 000 ₽/мес</td><td>ежемесячно</td></tr>
+</tbody></table></div>
+</div></section>
+
+<script>
+{
+const L=[
+{n:'Амбассадор',v:5,lab:'5 %'},
+{n:'Партнёр-продавец',v:10,lab:'10 %'},
+{n:'Партнёр-внедренец',v:33,lab:'⅓ первого этапа и больше',hl:1},
+{n:'Интегратор',v:80,lab:'до 70–80 %'}
+];
+const C=[
+{n:'Амбассадор',pct:'5 %',d:'От всех оплат приведённого клиента в течение года.',who:'Знакомит с собственником, дальше ведём мы.'},
+{n:'Партнёр-продавец',pct:'10 %',d:'От всех оплат клиента в течение года: первый этап, проектирование, внедрение.',who:'Продаёт и сопровождает клиента, внедряет команда.'},
+{n:'Партнёр-внедренец',pct:'от ⅓',d:'На старте треть первого этапа. С пятого контракта доля растёт.',who:'Сам ведёт клиента и часть работ по внедрению.',hl:1},
+{n:'Интегратор',pct:'до 70–80 %',d:'Доля зависит от того, сколько работ берёт партнёр. Условия — индивидуально.',who:'Своя команда внедрения, крупные проекты.'}
+];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('scale').innerHTML=L.map(l=>{const w=l.v/80*100;const inside=w>40;return `<div class="row"><div class="lab">${esc(l.n)}</div><div class="bar${l.hl?' hl':''}"><i style="width:${w}%"></i><b style="${inside?'left:10px;color:var(--bg)':'left:calc('+w+'% + 8px)'}">${esc(l.lab)}</b></div></div>`}).join('');
+document.getElementById('cards').innerHTML=C.map(c=>`<div class="card${c.hl?' hl':''}"><h3>${esc(c.n)}</h3><div class="pct">${esc(c.pct)}</div><p>${esc(c.d)}</p><p class="who">${esc(c.who)}</p></div>`).join('');
+}
+</script>
