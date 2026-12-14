@@ -1,0 +1,251 @@
+<title>Сеть глазами партнёра</title>
+<meta name="claude:search" content="Разбор партнёрской сети внедрения ИИ-платформы с позиции вступающего партнёра: что он получает и отдаёт, окупаемость первого года, оценка объёма рынка клиентов и консультантов в России, жёсткая критика текущего предложения и подробный план набора партнёров по неделям до лета. Похоже на стратегический меморандум или одностраничник для основателя.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: меморандум для основателя
+   IDEA весы партнёра: что отдаёт слева, что получает справа; где перевес
+   PICTURE полоса окупаемости первого года партнёра: расходы против дохода по сценариям
+   COLOUR белый, чёрный, красный #e4002b
+   TYPE Archivo 112/800 + Archivo 400
+   LAYOUT заголовок и вердикт, под ними полоса окупаемости во всю ширину; на телефоне в колонку */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#0d0d0d,#f2f2f2);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f4f4f4,#1a1a1a);--red:#e4002b;--redsoft:light-dark(#fde6ea,#3a0b14);--ok:light-dark(#e3f3e8,#0f2a18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,34px);margin-bottom:18px;max-width:30ch}
+h3{font-size:19px;margin-bottom:8px}
+p{margin:0 0 12px}
+.lede{font-size:18px;max-width:68ch;margin-top:16px}
+.note{color:var(--mut);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.verdict{border-left:4px solid var(--red);padding:4px 0 4px 16px}
+.verdict b{color:var(--red)}
+/* полоса окупаемости */
+.pay{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 110px;gap:14px;align-items:center}
+.row .nm{font-weight:700;line-height:1.2}
+.row .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.bar{position:relative;height:34px;background:var(--soft);border:1px solid var(--line)}
+.bar i{position:absolute;top:0;bottom:0;left:0}
+.bar .cost{background:var(--ink);opacity:.85}
+.bar .inc{background:var(--red)}
+.bar .zero{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.row .v{font-weight:800;font-stretch:112%;text-align:right;white-space:nowrap}
+.row .v.neg{color:var(--red)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.legend .c::before{background:var(--ink)}
+.legend .i::before{background:var(--red)}
+/* сетки */
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.card{border:1px solid var(--line);padding:16px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:4px}
+.card .q{font-style:italic;color:var(--mut);font-size:15px;margin-top:8px}
+/* рынок */
+.tam{display:grid;gap:8px}
+.tam div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tam b{white-space:nowrap}
+.tam .big{font-weight:800;font-stretch:112%;font-size:22px}
+/* критика */
+.crit{display:grid;gap:0}
+.crit div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.crit div::before{content:"";width:14px;height:14px;background:var(--red);margin-top:6px}
+.crit b{display:block}
+.crit .fix{color:var(--mut);font-size:15px;margin-top:4px}
+.crit .fix b{display:inline;color:var(--ink)}
+/* план */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.k{font-weight:700;white-space:nowrap}
+td.n{font-weight:800;font-stretch:112%;white-space:nowrap}
+.phase{margin-bottom:28px}
+.phase h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.phase h3 span{font-size:14px;color:var(--mut);font-weight:400;font-stretch:100%}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.kpi span{border:1px solid var(--line);padding:4px 10px;font-size:14px}
+.kpi span b{color:var(--red)}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .note{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.offer{font-size:clamp(20px,2.4vw,28px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;max-width:34ch;margin:0 0 16px}
+@media(max-width:900px){.top,.g2{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 90px}.row .nm{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:400}.stack td.k{font-size:15px}.stack td.k::before{content:""}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="note">Черновик от 14.12.2026 — взгляд со стороны вступающего партнёра</p>
+<h1>Партнёр сегодня платит 100 тыс. за обещание. Сначала надо дать ему заработать</h1>
+<p class="lede">Для консультанта, который смотрит на сеть снаружи, предложение выглядит так: заплати вступление, учись две недели, плати подписку и комиссию, а клиентов пока ищи сам. Один кейс, софт не в реестре, вендор не может подписать договор. Так 200 партнёров не собрать. Собрать можно, если первые 20 ничего не платят, а получают лиды и делят с нами первый кейс.</p>
+</div>
+<div class="verdict"><b>Вердикт.</b> Рынка хватает: ~25 тыс. компаний-клиентов и десятки тысяч консультантов. Не хватает доказательств. До 10 закрытых кейсов сеть продаётся не за деньги, а за долю в успехе. Реалистичная цель к 1 июня: 120–150 вступивших и 40 с первым договором; 200 — к сентябрю.</div>
+</div>
+
+<h3>Первый год партнёра-внедренца: что отдаёт и что получает</h3>
+<p class="note">Расходы: вступление 100 тыс., подписка 25 тыс./мес с третьего месяца (250 тыс.), две недели обучения вместо работы (~150 тыс. упущенного дохода), комиссия 12 % с работ. Доход: 88 % работ (первый этап 300 тыс. + проектирование 1,3 млн) и 20 % лицензии (60 тыс./мес) с момента запуска. Шкала до 6 млн.</p>
+<div class="pay" id="pay"></div>
+<div class="legend"><span class="c">отдаёт платформе и теряет на обучении</span><span class="i">получает за год, чистыми</span></div>
+<p class="note" style="margin-top:10px">Вывод: без лидов от платформы партнёр в первый год почти ничего не зарабатывает на сети и платит ей 500 тыс. С двумя клиентами от платформы он в плюсе на 2,5 млн и остаётся. Поэтому главный продукт сети для партнёра — клиенты, а не база знаний.</p>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="wrap">
+<h2>Кто вступает и что спрашивает</h2>
+<div class="g3">
+<div class="card"><h3>Консультант-одиночка</h3><p class="note">Бизнес-трекер, ex-операционный директор, преподаватель бизнес-школы. Доход 3–6 млн/год, продаёт себя лично, устал искать клиентов.</p>
+<ul><li>Хочет: продукт, который можно продать, и поток клиентов.</li><li>Боится: платить за обучение и остаться без заказов; потерять клиента, отдав договор платформе.</li><li>Решает за 2–3 недели, если видит живого партнёра, который уже заработал.</li></ul>
+<p class="q">«Сколько клиентов вы мне дадите в первые три месяца?»</p></div>
+<div class="card"><h3>Малый интегратор</h3><p class="note">5–15 человек, внедряют 1С, Битрикс24, BI. Выручка 30–60 млн, маржа падает, ищут новую линейку.</p>
+<ul><li>Хочет: маржу на лицензиях, методологию, чтобы не изобретать, статус «партнёр вендора».</li><li>Боится: единого договора через чужое ООО, зависимости от одного вендора, что платформа заберёт его клиентов себе.</li><li>Решает 1–2 месяца, нужен пилот на своём клиенте.</li></ul>
+<p class="q">«Почему я должен вести своих клиентов через ваш договор?»</p></div>
+<div class="card"><h3>Бывший топ-менеджер</h3><p class="note">Ушёл из корпорации, есть сеть контактов и 2–3 потенциальных клиента, нет продукта и команды.</p>
+<ul><li>Хочет: готовую упаковку, команду исполнителей за спиной, быстрый первый контракт.</li><li>Боится: выглядеть продавцом; что внедрение сорвётся и ударит по репутации.</li><li>Решает быстро, если первый клиент уже у него в телефоне.</li></ul>
+<p class="q">«Кто будет делать руками, если я продам?»</p></div>
+</div>
+<p class="note" style="margin-top:16px">Все трое задают один вопрос: сколько и когда я заработаю и что рискую. Ни один не спрашивает про онтологию.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Объём рынка: клиентов хватит, партнёров тоже</h2>
+<div class="g2">
+<div><h3>Клиенты</h3>
+<div class="tam">
+<div><span>Средние компании в реестре МСП (выручка 0,8–2 млрд)</span><b>~18–20 тыс.</b></div>
+<div><span>Крупные компании вне реестра (выручка больше 2 млрд)</span><b>~7–8 тыс.</b></div>
+<div><span>Итого потенциальных клиентов для «операционной системы компании»</span><b class="big">~25 тыс.</b></div>
+<div><span>Готовы к перестройке под ИИ в ближайшие 3 года, 6–10 %</span><b>1,5–2,5 тыс.</b></div>
+<div><span>Средний чек: работы 2,3 млн + лицензия 3,6 млн/год</span><b>~6 млн</b></div>
+<div><span>Доступный рынок сети за 3 года</span><b class="big">10–15 млрд</b></div>
+</div>
+<p class="note" style="margin-top:10px">Цель 6 млрд оборота — это 40–60 % доступного рынка за три года. Для сети, которой ещё нет, агрессивно. 2–3 млрд к 2029 — амбициозно и защитимо. Число средних предприятий ФНС отдельно не публикует в открытых сводках, оценка по данным реестра и Минэка (+10 % за год); проверить по выгрузке реестра.</p></div>
+<div><h3>Партнёры</h3>
+<div class="tam">
+<div><span>Крупнейшие консалтинговые группы, рэнкинг RAEX за 2025</span><b>138,8 млрд выручки</b></div>
+<div><span>Партнёров Битрикс24 в России</span><b>~2,9 тыс. компаний</b></div>
+<div><span>Франчайзи 1С (оценка, по данным 1С)</span><b>~7 тыс. компаний</b></div>
+<div><span>Независимые консультанты, трекеры, ex-топы</span><b>десятки тысяч</b></div>
+<div><span>200 партнёров от сети Битрикс24</span><b class="big">~7 %</b></div>
+</div>
+<p class="note" style="margin-top:10px">Рынок консалтинга в 2025 году стоял на месте (RAEX: +3 % номинально, с инфляцией — сжатие), спрос на стратегический консалтинг вырос на 16 %. Консультанты ищут новый продукт. Это хорошее окно: им нужна упаковка «ИИ-перестройка», а у нас она есть.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+<div class="wrap">
+<h2>Критика: почему партнёр сегодня скажет «нет»</h2>
+<div class="crit">
+<div><div><b>Продавать нечего.</b> Нет базы знаний, курса, договора партнёра, кабинета. Литиум не в реестре ПО и не может подписывать договоры до отделения от клиники.<p class="fix"><b>Исправить:</b> 6 недель на продукт до любого набора. Литиуму — дедлайн по реестру и юрлицу как условие соглашения.</p></div></div>
+<div><div><b>Один кейс, и он не закрыт.</b> Секвойя идёт, акт ПГС висит с ноября. Партнёр спросит «покажите, кто заработал» — показать некого.<p class="fix"><b>Исправить:</b> первые 10 кейсов делать вместе с партнёрами, с Джамилей первой. Кейс партнёра — главный продающий материал.</p></div></div>
+<div><div><b>100 тыс. до ценности — барьер.</b> 1С и Битрикс берут партнёров бесплатно. Платное вступление оправдано только когда очередь.<p class="fix"><b>Исправить:</b> «основатели сети» (первые 20) — 0 ₽ и условия на 3 года, волна 2 (до 50) — 50 тыс., потом 100 тыс. Цена растёт с числом кейсов.</p></div></div>
+<div><div><b>Партнёр отдаёт слишком много.</b> Комиссия 12 % + подписка + 10 % за лид + 100 тыс.: на лиде от платформы уходит до 30 % работ.<p class="fix"><b>Исправить:</b> одно из двух. Свой клиент — комиссия 10 % и всё. Клиент от платформы — 20 % и всё. Подписка только за стенд и базу, 15 тыс./мес, со второго договора.</p></div></div>
+<div><div><b>Единый договор через чужое ООО пугает.</b> Интегратор боится потерять клиента юридически и попасть в зависимость.<p class="fix"><b>Исправить:</b> закрепление по ИНН в договоре партнёра с правом перевести клиента на прямой договор при выходе из сети, с выплатой 10 % за лицензии ещё год. Для интеграторов — свой договор и роялти.</p></div></div>
+<div><div><b>Конфликт интересов.</b> Платформа и интегратор-участник у одного владельца. Партнёр решит, что лучшие лиды уйдут своим.<p class="fix"><b>Исправить:</b> открытый журнал лидов с первого дня и квота: наш интегратор берёт не больше 20 % входящих лидов.</p></div></div>
+<div><div><b>Один вендор.</b> Если Литиум достроит свою партнёрку или не выдержит рост, платформа теряет смысл.<p class="fix"><b>Исправить:</b> методология и база — про перестройку компании, Литиум — первая платформа, не единственная. Это и аргумент в переговорах 15.12.</p></div></div>
+<div><div><b>200 к лету — нереально по качеству.</b> 8 партнёров в неделю при продукте, которого нет, и одном продавце-основателе.<p class="fix"><b>Исправить:</b> 120–150 вступивших и 40 с договором к 1 июня, 200 к сентябрю. Два менеджера сети с февраля. Ты продаёшь только Литиуму, Секвойе и первым 20.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>План действий до лета</h2>
+<p class="note" style="margin-bottom:24px">Пять фаз. В каждой — что сделать, кто, и что партнёр увидит. Цифры набора нарастающим итогом.</p>
+
+<div class="phase"><h3>Фаза 0 · Продукт для партнёра <span>15–31 декабря · 2,5 недели</span></h3>
+<div class="kpi"><span>лист ожидания <b>30</b></span><span>партнёров <b>0</b></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Что</th><th>Кто</th><th>Срок</th></tr></thead><tbody>
+<tr><td data-l="что">Литиум 15.12: владение сетью и базой, маржа 30 %, дедлайны по реестру ПО и юрлицу</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">15.12</td></tr>
+<tr><td data-l="что">Анонс на конференции Сафоновой: «набираем 20 основателей сети», форма листа ожидания</td><td data-l="кто">Евгений, Сафонова</td><td class="k" data-l="срок">19.12</td></tr>
+<tr><td data-l="что">Название, домен, одностраничник для партнёра: оффер, деньги, условия основателей</td><td data-l="кто">Евгений, Джамиля, Нина</td><td class="k" data-l="срок">24.12</td></tr>
+<tr><td data-l="что">Договор партнёра (ИНН-закрепление, выход, роялти), прайс для клиентов и партнёров</td><td data-l="кто">Евгений + юрист</td><td class="k" data-l="срок">28.12</td></tr>
+<tr><td data-l="что">Пакет «Секвойя» как первый пакет базы: артефакты первого этапа, шаблон опросника, расчёт цены</td><td data-l="кто">Евгений, Джамиля</td><td class="k" data-l="срок">31.12</td></tr>
+<tr><td data-l="что">Закрыть акт ПГС 325 тыс. и цену Секвойи 2027: без закрытых денег кейс не продаёт</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">25.12</td></tr>
+</tbody></table></div></div>
+
+<div class="phase"><h3>Фаза 1 · 20 основателей <span>12 января – 8 февраля · 4 недели</span></h3>
+<div class="kpi"><span>партнёров <b>20</b></span><span>первых встреч с клиентами <b>20</b></span><span>подписанных первых этапов <b>5</b></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Что</th><th>Кто</th><th>Срок</th></tr></thead><tbody>
+<tr><td data-l="что">Отбор 20 из листа ожидания и тёплого круга: Джамиля, Сколково, выпускники практикума (СВЭЛ), контакты Сафоновой. Условие: 0 ₽, обязательство привести 1 клиента и сдать кейс за 90 дней</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">12–23.01</td></tr>
+<tr><td data-l="что">Курс сертификации: 2 дня онлайн + разбор Секвойи + демо на стенде Литиума. Первый поток 20 человек</td><td data-l="кто">Евгений, Джамиля, Литиум</td><td class="k" data-l="срок">26–27.01</td></tr>
+<tr><td data-l="что">Кабинет v0: реестр ИНН, журнал лидов, библиотека пакетов. Таблица и чат, не разработка</td><td data-l="кто">Джамиля</td><td class="k" data-l="срок">20.01</td></tr>
+<tr><td data-l="что">Нанять менеджера сети №1: ведёт набор и партнёров, Евгений выходит из операционки набора</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">31.01</td></tr>
+<tr><td data-l="что">Первые встречи с клиентами в паре с партнёром: 20 встреч, цель 5 первых этапов по 300 тыс.</td><td data-l="кто">партнёры + Евгений</td><td class="k" data-l="срок">до 8.02</td></tr>
+<tr><td data-l="что">Нина: контент из разборов, 2 поста в неделю, вебинар «как консультанту продавать ИИ-перестройку»</td><td data-l="кто">Нина</td><td class="k" data-l="срок">с 19.01</td></tr>
+</tbody></table></div></div>
+
+<div class="phase"><h3>Фаза 2 · Открытый набор <span>9 февраля – 15 марта · 5 недель</span></h3>
+<div class="kpi"><span>партнёров <b>50</b></span><span>первых этапов <b>15</b></span><span>закрытых кейсов <b>3</b></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Что</th><th>Кто</th><th>Срок</th></tr></thead><tbody>
+<tr><td data-l="что">Волна 2: 30 партнёров по 50 тыс. Вебинар каждый вторник, разбор кейса основателя каждый четверг</td><td data-l="кто">менеджер сети, Нина</td><td class="k" data-l="срок">еженедельно</td></tr>
+<tr><td data-l="что">Каналы: выпускники Сколково и бизнес-школ, ассоциации консультантов, партнёры 1С и Битрикс24 в регионах, трекеры акселераторов</td><td data-l="кто">менеджер сети</td><td class="k" data-l="срок">с 9.02</td></tr>
+<tr><td data-l="что">Второй поток сертификации, 30 человек. Сертификат «партнёр сети» + статус партнёра Литиума</td><td data-l="кто">Евгений, Литиум</td><td class="k" data-l="срок">2–3.03</td></tr>
+<tr><td data-l="что">Первые 3 закрытых кейса основателей: истории с цифрами на одностраничник и в вебинары</td><td data-l="кто">партнёры, Нина</td><td class="k" data-l="срок">15.03</td></tr>
+<tr><td data-l="что">Литиум: партнёрский договор подписан, заявка в реестр ПО подана, биллинг потребления в тарифе</td><td data-l="кто">Евгений, Литиум</td><td class="k" data-l="срок">28.02</td></tr>
+<tr><td data-l="что">Единый договор клиента и агентская схема проверены налоговым консультантом; номинальный счёт открыт</td><td data-l="кто">Евгений, юрист</td><td class="k" data-l="срок">28.02</td></tr>
+</tbody></table></div></div>
+
+<div class="phase"><h3>Фаза 3 · Масштаб <span>16 марта – 30 апреля · 6,5 недель</span></h3>
+<div class="kpi"><span>партнёров <b>100</b></span><span>первых этапов <b>35</b></span><span>клиентов на лицензии <b>10</b></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Что</th><th>Кто</th><th>Срок</th></tr></thead><tbody>
+<tr><td data-l="что">Менеджер сети №2. Один куратор на 25 партнёров, еженедельный созвон по сделкам</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">16.03</td></tr>
+<tr><td data-l="что">Вступление 100 тыс. с волны 3. Реферальная программа: привёл партнёра — год подписки бесплатно</td><td data-l="кто">менеджер сети</td><td class="k" data-l="срок">с 16.03</td></tr>
+<tr><td data-l="что">Первые 3–5 малых интеграторов на индивидуальных условиях: свой договор, роялти, пилот на их клиенте</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">апрель</td></tr>
+<tr><td data-l="что">База v1: 3 отраслевых пакета (ритейл, фарма, производство) из кейсов основателей, роялти авторам 70 %</td><td data-l="кто">Джамиля, партнёры</td><td class="k" data-l="срок">30.04</td></tr>
+<tr><td data-l="что">Первая очная встреча сети, 100 человек, с Литиумом. Открытый журнал лидов показываем публично</td><td data-l="кто">менеджер сети</td><td class="k" data-l="срок">24.04</td></tr>
+</tbody></table></div></div>
+
+<div class="phase"><h3>Фаза 4 · До лета <span>1 мая – 1 июня · 4,5 недели</span></h3>
+<div class="kpi"><span>партнёров <b>120–150</b></span><span>с первым договором <b>40</b></span><span>клиентов на лицензии <b>20</b></span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Что</th><th>Кто</th><th>Срок</th></tr></thead><tbody>
+<tr><td data-l="что">Региональные волны: 5 городов, по вебинару и очной встрече с местными партнёрами 1С/Битрикс</td><td data-l="кто">менеджеры сети</td><td class="k" data-l="срок">май</td></tr>
+<tr><td data-l="что">Подписка включается у партнёров с первым договором: первые повторяющиеся деньги платформы</td><td data-l="кто">платформа</td><td class="k" data-l="срок">с 1.05</td></tr>
+<tr><td data-l="что">Кабинет v1: реестр, лиды, документы и выплаты в одном месте. Заказать разработку по итогам v0</td><td data-l="кто">Джамиля + подрядчик</td><td class="k" data-l="срок">1.06</td></tr>
+<tr><td data-l="что">Пересмотр цели: 200 к сентябрю при конверсии волн 2–3, иначе честно сдвигаем</td><td data-l="кто">Евгений</td><td class="k" data-l="срок">1.06</td></tr>
+</tbody></table></div></div>
+
+<div class="g2" style="margin-top:12px">
+<div><h3>Ресурсы</h3><ul style="margin:0;padding-left:18px"><li>2 менеджера сети: с февраля и с марта, ~250 тыс./мес каждый с бонусом за партнёра с договором.</li><li>Нина на контенте: 140 тыс./мес уже обсуждали.</li><li>Юрист и налоговый консультант: 300–400 тыс. разово.</li><li>Мероприятия и реклама: 1,5–2 млн до июня.</li><li>Итого до лета ~5 млн. Вернётся: 30 × 50 тыс. + 100 × 100 тыс. = 11,5 млн вступительных плюс комиссия с 40 первых этапов ≈ 1,4 млн.</li></ul></div>
+<div><h3>Как поймём, что работает</h3><ul style="margin:0;padding-left:18px"><li>Конверсия вебинар → заявка → вступление: цель 10–15 % от заявки.</li><li>Доля партнёров с первой встречей клиента за 30 дней после сертификации: цель 70 %.</li><li>Доля с первым договором за 90 дней: цель 40 %. Ниже 25 % — останавливаем набор и чиним продукт.</li><li>Отток за полгода: не больше 15 %.</li><li>Лиды: доля наших у нашего интегратора не больше 20 %.</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>Что говорим партнёру</h2>
+<p class="offer">«Вы продаёте перестройку компании под ИИ по готовой методологии и получаете 88 % работ и 20 % лицензии каждый месяц. Первые 20 партнёров не платят ничего: вы приводите клиента, мы делаем первый кейс вместе».</p>
+<p class="note">Три доказательства, без которых фраза не работает: закрытый кейс Секвойи с цифрами, партнёр, который уже заработал, и договор, который можно подписать завтра. Все три — задачи фазы 0 и 1.</p>
+</div>
+</section>
+
+<script>
+{
+  const S=[
+    {nm:'Без лидов от платформы',sub:'0 клиентов за год, только расходы',cost:500,inc:0},
+    {nm:'Свой клиент, 1 проект',sub:'первый этап + проектирование, лицензия с июля',cost:500,inc:1770},
+    {nm:'1 свой + 1 от платформы',sub:'за лид 10 % первого года',cost:660,inc:3540},
+    {nm:'2 своих + 2 от платформы',sub:'план платформы: 4 клиента в год',cost:820,inc:7080}
+  ];
+  const MAX=7100,el=document.getElementById('pay');
+  const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' млн':n+' тыс.';
+  el.innerHTML=S.map(s=>{const net=s.inc-s.cost;const c=s.cost/MAX*100,i=s.inc/MAX*100;
+    return `<div class="row"><div class="nm">${s.nm}<small>${s.sub}</small></div><div class="bar"><i class="cost" style="width:${c}%"></i><i class="inc" style="left:${c}%;width:${i}%"></i></div><div class="v ${net<0?'neg':''}">${net<0?'−':'+'}${fmt(Math.abs(net))}</div></div>`}).join('');
+}
+</script>
