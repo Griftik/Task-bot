@@ -1,186 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <title>КП для клиники Анны</title>
-<meta name="claude:search" content="Коммерческое предложение медицинской клинике на внедрение операционной системы бизнеса Lithium и методическое сопровождение: что входит в первый этап за фиксированную сумму, что входит в ежемесячный платёж, план на четыре недели, защита персональных данных, роли сторон и условия оплаты. Оформлено в фирменном стиле сети интеграторов. Похоже на одностраничное КП или оффер.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Коммерческое предложение медицинской клинике на внедрение операционной системы бизнеса Lithium и методическое сопровождение: 200 000 ₽ за первый этап и 150 000 ₽ в месяц">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: коммерческое предложение по бренд-буку «Литиум Сеть»
-   IDEA два платежа — одна картинка: разовый этап и ежемесячный пакет рядом, как две клетки знака
-   PICTURE две ценовые карточки на leaf-tint с полным составом каждой
-   COLOUR linen #F6F4EF, surface белый, ink #1C2925, emerald #0E5A4B, emerald-tint, sand-tint, stone; тёмных плашек нет
-   TYPE Wix Madefor Display 700–800 заголовки, Golos Text текст и метки (брендбук v5)
-   LAYOUT обложка с сеткой точек, две карточки цены, затем состав, план, данные, роли, условия */
-:root{color-scheme:light;--ground:#F6F4EF;--surface:#FFFFFF;--ink:#1C2925;--muted:#5E6B66;--line:#DDD9CF;--leaf:#0E5A4B;--leaf-bright:#3F8A76;--leaf-tint:#DBEAE4;--sky:#7D602B;--sky-tint:#F2E9D8;--sun-tint:#E9E6DD}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/24px "Golos Text",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1040px;margin:0 auto}
-h1,h2,h3{font-family:"Wix Madefor Display","Golos Text",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
-h1{font-size:clamp(32px,4.4vw,56px);line-height:1.07;font-weight:800;max-width:20ch}
-h2{font-size:clamp(24px,2.6vw,28px);line-height:34px;font-weight:700;margin-bottom:16px}
-h3{font-size:18px;line-height:24px;font-weight:600;margin-bottom:8px}
-p{margin:0 0 12px}
-.label{font-family:"Golos Text",sans-serif;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.leaf{color:var(--leaf)}
-.small{font-size:13px;line-height:18px;color:var(--muted)}
+/* Брендбук «Литиум Сеть» v5 «Изумруд и лён». Четыре страницы A4, дизайн как в презентации. */
+:root{color-scheme:light;
+  --linen:#F6F4EF; --surface:#FFFFFF; --ink:#1C2925; --muted:#5E6B66; --line:#DDD9CF;
+  --emerald:#0E5A4B; --emerald-mid:#3F8A76; --emerald-tint:#DBEAE4;
+  --sand:#B8975A; --sand-deep:#7D602B; --sand-tint:#F2E9D8; --stone:#E9E6DD;
+  --display:"Wix Madefor Display","Golos Text",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:#2a2a2a}
+body{font-family:var(--text);color:var(--ink);font-size:10.5pt;line-height:1.45;-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:297mm;background:var(--linen);position:relative;overflow:hidden;padding:16mm 15mm 20mm;margin:0 auto;hyphens:manual}
+.page + .page{margin-top:6mm}
+@media print{@page{size:A4;margin:0}html,body{background:#fff}.page{margin:0!important;page-break-after:always;break-after:page}.page:last-child{page-break-after:auto}}
+@media screen and (max-width:900px){html,body{background:var(--linen)}.page{width:100%;height:auto;min-height:0;padding:20px 16px 28px;margin:0}.page + .page{margin-top:0}.foot{position:static;margin-top:24px}.cover .body,.cover .meta,.cover .cells{position:static}.cover{padding:20px 16px 28px}.cover .cells{margin:20px 0}.grid2,.grid3,.levels{grid-template-columns:1fr}}
+
+.logo{position:absolute;left:15mm;bottom:12mm;height:8mm}
+.num{position:absolute;right:15mm;bottom:12mm;font:700 10pt/1 var(--display);color:var(--muted)}
+.label{font:600 7.5pt/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3mm}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:30pt;line-height:1.06;font-weight:800}
+h2{font-size:19pt;line-height:1.12;font-weight:700;margin-bottom:5mm}
+h3{font-size:12.5pt;line-height:1.25;font-weight:700;margin-bottom:2mm}
+h1 em,h2 em{font-style:normal;color:var(--emerald)}
+p,li{font-size:10.5pt;line-height:1.45}
+.cap{font-size:8.5pt;line-height:1.4;color:var(--muted)}
+.card{background:var(--surface);border-radius:3mm;padding:6mm}
+.card.tint{background:var(--emerald-tint)}
+.card.sand{background:var(--sand-tint)}
+ul.plain{list-style:none}
+ul.plain li{position:relative;padding-left:5.5mm;margin-bottom:2mm}
+ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;height:0.55mm;border-radius:1px;background:var(--emerald)}
+.big{font:800 29pt/1 var(--display);letter-spacing:-.03em;color:var(--emerald);white-space:nowrap}
+.key{font:800 17pt/1 var(--display);letter-spacing:-.02em;color:var(--emerald)}
+.key.sand{color:var(--sand-deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.sec{margin-top:8mm}
+
 /* обложка */
-.cover{background:var(--leaf-tint);position:relative;overflow:hidden}
-.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-.dots{display:none}
-.cover .meta{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
-.cover img{height:32px;width:auto;display:block}
-.cover .lede{font-size:18px;line-height:28px;max-width:60ch;margin-top:20px}
-.sum{background:var(--surface);border-radius:10px;padding:24px}
-.sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.sum .row:last-child{border-bottom:0}
-.sum b{font-family:"Wix Madefor Display",sans-serif;font-size:28px;line-height:34px;font-weight:700;white-space:nowrap}
-.sum .row span{font-size:15px}
+.cover{background:var(--emerald-tint)}
+.cover .logo{left:15mm;top:16mm;bottom:auto;height:10mm}
+.cover .cells{position:absolute;left:15mm;top:40mm;display:grid;grid-template-columns:repeat(6,17mm);grid-auto-rows:17mm;gap:3mm}
+.cells i{display:block;border:0.7mm solid var(--line);border-radius:3mm}
+.cells i.w{background:var(--surface);border-color:var(--surface)}
+.cells i.e{background:var(--emerald);border-color:var(--emerald)}
+.cells i.m{background:var(--emerald-mid);border-color:var(--emerald-mid)}
+.cells i.s{background:var(--sand);border-color:var(--sand)}
+.cells i.li{border-color:var(--ink);background:var(--surface);font:500 12pt/15.6mm var(--text);color:var(--ink);text-align:center;font-style:normal}
+.cover .body{position:absolute;left:15mm;right:15mm;top:108mm}
+.cover .lede{font-size:12pt;line-height:1.5;margin-top:6mm;max-width:160mm}
+.sum{margin-top:10mm;background:var(--surface);border-radius:3mm;padding:5mm 6mm}
+.sum .row{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;padding:3mm 0;border-bottom:0.4mm solid var(--line)}
+.sum .row:last-of-type{border-bottom:0}
+.sum b{font:800 19pt/1 var(--display);color:var(--emerald);white-space:nowrap}
+.cover .meta{position:absolute;left:15mm;bottom:14mm;font-size:10pt;line-height:1.5;color:var(--muted)}
+
 /* цены */
-.prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.price{background:var(--surface);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.price .big{font-family:"Wix Madefor Display",sans-serif;font-size:40px;line-height:44px;font-weight:700;letter-spacing:-.01em}
-.price .big small{font-family:"Golos Text",sans-serif;font-size:16px;font-weight:400;color:var(--muted);letter-spacing:0}
-.price ul{margin:0;padding-left:18px}
-.price li{margin-bottom:6px}
-.price .tag{display:inline-block;background:var(--leaf-tint);color:var(--ink);border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;align-self:flex-start}
-.price.m .tag{background:var(--sky-tint)}
-/* сетки */
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.card{background:var(--surface);border-radius:10px;padding:24px}
-.card ul{margin:0;padding-left:18px}
-.card li{margin-bottom:6px}
-.card .n{font-family:"Wix Madefor Display",sans-serif;font-size:28px;line-height:34px;font-weight:700;color:var(--leaf)}
-/* план */
-.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.week{background:var(--surface);border-radius:10px;padding:20px 24px}
-.week .label{margin-bottom:8px}
-.week ul{margin:8px 0 0;padding-left:18px;font-size:15px}
-/* таблица */
-.scroll{overflow-x:auto}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;background:var(--surface);border-radius:10px;overflow:hidden}
-th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
-thead th{background:var(--sky-tint);font-weight:600;font-size:13px}
-tr:last-child td{border-bottom:0}
-td.k{font-weight:600;white-space:nowrap}
-tr.hl td{background:var(--sun-tint)}
-.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.lvl{background:var(--surface);border-radius:10px;padding:16px 20px}
-.lvl .label{color:var(--leaf);margin-bottom:6px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
-.foot img{height:28px;width:auto}
-@media(max-width:900px){.cover .wrap,.prices,.g2{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}.plan,.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.plan,.levels{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 10px}}
+.price{background:var(--surface);border-radius:3mm;padding:6mm;display:flex;flex-direction:column;gap:3mm}
+.price.m{background:var(--emerald-tint)}
+.price .big small{font:400 11pt/1 var(--text);color:var(--muted);letter-spacing:0;margin-left:2mm}
+.price ul.plain li{font-size:9.6pt;margin-bottom:1.8mm}
+.tag{display:inline-block;background:var(--sand-tint);padding:3mm 5mm;font-size:8.8pt;line-height:1.4;border-radius:1.5mm;margin-top:5mm}
+
+/* уровни */
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.lvl{background:var(--surface);border-radius:3mm;padding:5mm 6mm}
+.lvl .k{font:800 9pt/1 var(--display);color:var(--sand-deep);margin-bottom:2.5mm}
+.lvl p{font-size:9.6pt;color:var(--muted)}
+
+/* план лентой */
+.track{position:relative;height:0.7mm;background:var(--line);margin:4mm 0 5mm}
+.track i{position:absolute;top:-1.9mm;width:4.5mm;height:4.5mm;border-radius:50%;background:var(--emerald)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.wk .k{font:600 7.5pt/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--sand-deep);margin-bottom:2mm}
+.wk h3{font-size:11.5pt}
+.wk li{font-size:9.2pt;color:var(--muted);margin-bottom:1.4mm}
+
+/* условия */
+.term{background:var(--surface);border-radius:3mm;padding:5mm 6mm}
+.term .key{margin-bottom:2mm}
+.term h3{font-size:11pt}
+.term p{font-size:9.4pt;color:var(--muted)}
+.next{background:var(--emerald-tint);border-radius:3mm;padding:5mm 6mm;margin-top:5mm}
+.next h3{color:var(--emerald)}
+.foot{position:absolute;left:15mm;right:15mm;bottom:12mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:8.5pt;color:var(--muted)}
+.foot img{height:8mm}
 </style>
+</head>
+<body>
 
-<section class="band cover">
-<div class="dots"></div>
-<div class="wrap">
-<div>
-<div class="meta"><img src="litium-set-logo.png" alt="Литиум Сеть"><span class="label">Коммерческое предложение · 16.12.2026</span></div>
-<h1>Корпоративный интеллект для клиники: <span class="leaf">видеть клинику в цифрах</span> каждый день</h1>
-<p class="lede">Подключаем ваши учётные системы к операционной системе Lithium, помогаем собирать дашборды и автоматизации под ваши вопросы и остаёмся рядом: каждый месяц разбираем показатели и добавляем новое. Данные пациентов не покидают закрытый контур.</p>
-</div>
-<div class="sum">
-<div class="label" style="margin-bottom:8px">Итого</div>
-<div class="row"><span>Внедрение, первый этап · 4 недели</span><b>200 000 ₽</b></div>
-<div class="row"><span>Ежемесячно: лицензия Lithium и методическое сопровождение</span><b>150 000 ₽</b></div>
-<div class="row"><span class="small">Цены без НДС (исполнитель на УСН). Предложение действительно до 24.12.2026.</span></div>
-</div>
-</div>
+<!-- 1 · обложка -->
+<section class="page cover">
+  <img class="logo" src="litium-set-logo.png" alt="Литиум Сеть">
+  <div class="cells">
+    <i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i>
+    <i></i><i class="li">Li</i><i class="e"></i><i></i><i></i><i class="w"></i>
+    <i class="w"></i><i></i><i class="s"></i><i></i><i class="m"></i><i></i>
+  </div>
+  <div class="body">
+    <div class="label">Коммерческое предложение · 16.12.2026</div>
+    <h1>Корпоративный интеллект для клиники: <em>видеть клинику в&nbsp;цифрах каждый день</em></h1>
+    <p class="lede">Подключаем ваши учётные системы к операционной системе Lithium, помогаем собирать дашборды и автоматизации под ваши вопросы и остаёмся рядом: каждый месяц разбираем показатели и добавляем новое. Данные пациентов не покидают закрытый контур.</p>
+    <div class="sum">
+      <div class="label">Итого</div>
+      <div class="row"><span>Внедрение, первый этап · 4 недели</span><b>200 000 ₽</b></div>
+      <div class="row"><span>Ежемесячно: лицензия Lithium и методическое сопровождение</span><b>150 000 ₽</b></div>
+      <p class="cap" style="margin-top:3mm">Цены без НДС (исполнитель на УСН). Предложение действительно до 24.12.2026.</p>
+    </div>
+  </div>
+  <div class="meta">Евгений Григорьев, Литиум Сеть<br>Оксана Бочарова, партнёр сети</div>
 </section>
 
-<section class="band">
-<div class="wrap">
-<div class="label" style="margin-bottom:8px">Что вы получаете</div>
-<h2>Два платежа — весь результат</h2>
-<div class="prices">
-<div class="price">
-<span class="tag">Разово</span>
-<div class="big">200 000 ₽ <small>внедрение, 4 недели</small></div>
-<ul>
-<li>Подключение до пяти источников: медицинская информационная система, CRM, телефония, рекламные кабинеты, таблицы.</li>
-<li>Выгрузка и разметка данных: глоссарий клиники — как считаем выручку, визит, повторный приём, отказ.</li>
-<li>Помогаем собрать три живых дашборда под ваши вопросы: загрузка врачей и пустые окна, воронка пациента и повторные приёмы, стоимость привлечения по каналам.</li>
-<li>Одна автоматизация: напоминание о повторном приёме в мессенджер пациента с каскадом каналов.</li>
-<li>Выделенный закрытый контур, доступы по ролям, настройка анонимизации.</li>
-<li>Две встречи с командой: вопросы к своим данным и работа с дашбордами. Ежедневный отчёт руководителю в Telegram.</li>
-</ul>
-</div>
-<div class="price m">
-<span class="tag">Ежемесячно</span>
-<div class="big">150 000 ₽ <small>в месяц</small></div>
-<ul>
-<li><b>Лицензия Lithium</b>: до 10 пользователей, выделенный сервер и хранение данных, обновления платформы, техническая поддержка в рабочие дни.</li>
-<li><b>Методическое сопровождение</b>: ежемесячная встреча с партнёром сети — разбор показателей месяца, новые гипотезы, план на следующий.</li>
-<li>Один новый артефакт или автоматизация в месяц по вашему запросу: дашборд, расчёт, рассылка, отчёт.</li>
-<li>Обучение новых сотрудников и ответы на вопросы команды в общем чате.</li>
-<li>Поддержание глоссария и подключений при изменениях в ваших системах.</li>
-</ul>
-</div>
-</div>
-<p class="small" style="margin-top:12px">Пациентский чат-бот (QR-код, разбор анализов, маршрут, напоминания) — отдельным этапом после первого месяца: оценим по вашим сценариям и каналам.</p>
-</div>
+<!-- 2 · что вы получаете -->
+<section class="page">
+  <div class="label">Что вы получаете</div>
+  <h2>Два платежа — <em>весь результат</em></h2>
+  <div class="grid2">
+    <div class="price">
+      <div class="label" style="margin:0">Разово</div>
+      <div class="big">200 000 ₽<small>внедрение, 4 недели</small></div>
+      <ul class="plain">
+        <li>Подключение до пяти источников: медицинская информационная система, CRM, телефония, рекламные кабинеты, таблицы.</li>
+        <li>Выгрузка и разметка данных: глоссарий клиники — как считаем выручку, визит, повторный приём, отказ.</li>
+        <li>Помогаем собрать три живых дашборда под ваши вопросы: загрузка врачей и пустые окна, воронка пациента и повторные приёмы, стоимость привлечения по каналам.</li>
+        <li>Одна автоматизация: напоминание о повторном приёме в мессенджер пациента с каскадом каналов.</li>
+        <li>Выделенный закрытый контур, доступы по ролям, настройка анонимизации.</li>
+        <li>Две встречи с командой: вопросы к своим данным и работа с дашбордами. Ежедневный отчёт руководителю в Telegram.</li>
+      </ul>
+    </div>
+    <div class="price m">
+      <div class="label" style="margin:0">Ежемесячно</div>
+      <div class="big">150 000 ₽<small>в месяц</small></div>
+      <h3 style="margin-top:2mm">Лицензия Lithium</h3>
+      <ul class="plain">
+        <li><b>10 пользовательских мест:</b> владелец, администраторы, врачи. Роли и доступы настраиваем мы.</li>
+        <li><b>До 5 источников данных:</b> МИС, CRM, телефония, рекламные кабинеты, таблицы. Подключения поддерживаем при изменениях в ваших системах.</li>
+        <li><b>Выделенный сервер и хранилище</b> под данные клиники из этих источников. Объём фиксируем в договоре по анкете источников.</li>
+        <li>Обновления платформы, техническая поддержка в рабочие дни.</li>
+      </ul>
+      <h3 style="margin-top:3mm">Методическое сопровождение</h3>
+      <ul class="plain">
+        <li>Ежемесячная встреча с партнёром сети — разбор показателей месяца, новые гипотезы, план на следующий.</li>
+        <li>Один новый артефакт или автоматизация в месяц по вашему запросу: дашборд, расчёт, рассылка, отчёт.</li>
+        <li>Обучение новых сотрудников и ответы на вопросы команды в общем чате.</li>
+        <li>Поддержание глоссария клиники.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tag">Пациентский чат-бот (QR-код, разбор анализов, маршрут, напоминания) — отдельным этапом после первого месяца: оценим по вашим сценариям и каналам.</div>
+
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">2</div>
 </section>
 
-<section class="band" style="background:var(--surface)">
-<div class="wrap">
-<div class="label" style="margin-bottom:8px">Как это работает</div>
-<h2>Четыре уровня — от вопросов до автоматизации</h2>
-<div class="levels">
-<div class="lvl"><div class="label">Уровень 1</div><h3>Вопросы к данным</h3><p class="small" style="color:var(--ink)">«Какой филиал принял больше всех?», «почему просела запись в мае?» — ответ по вашим данным, с объяснением, как считали, без выдумок.</p></div>
-<div class="lvl"><div class="label">Уровень 2</div><h3>Дашборды</h3><p class="small" style="color:var(--ink)">Нагрузка врачей, отказы, отзывы по врачу, пустые зоны расписания. Обновляются сами, открываются с телефона.</p></div>
-<div class="lvl"><div class="label">Уровень 3</div><h3>Расчёты</h3><p class="small" style="color:var(--ink)">Стоимость привлечения пациента по цепочке «маркетинг → CRM → визит», юнит-экономика врача: сколько стоит и сколько приносит.</p></div>
-<div class="lvl"><div class="label">Уровень 4</div><h3>Автоматизация</h3><p class="small" style="color:var(--ink)">Триггеры в Telegram, напоминания пациентам, рутина — без людей. Цепочки собираются текстом, не программистом.</p></div>
-</div>
-</div>
+<!-- 3 · план и данные -->
+<section class="page">
+  <div>
+    <div class="label">Как это работает</div>
+    <h2>Четыре уровня — от вопросов <em>до автоматизации</em></h2>
+    <div class="levels">
+      <div class="lvl"><div class="k">Уровень 1</div><h3>Вопросы к данным</h3><p>«Какой филиал принял больше всех?», «почему просела запись в мае?» — ответ по вашим данным, с объяснением, как считали, без выдумок.</p></div>
+      <div class="lvl"><div class="k">Уровень 2</div><h3>Дашборды</h3><p>Нагрузка врачей, отказы, отзывы по врачу, пустые зоны расписания. Обновляются сами, открываются с телефона.</p></div>
+      <div class="lvl"><div class="k">Уровень 3</div><h3>Расчёты</h3><p>Стоимость привлечения пациента по цепочке «маркетинг → CRM → визит», юнит-экономика врача: сколько стоит и сколько приносит.</p></div>
+      <div class="lvl"><div class="k">Уровень 4</div><h3>Автоматизация</h3><p>Триггеры в Telegram, напоминания пациентам, рутина — без людей. Цепочки собираются текстом, не программистом.</p></div>
+    </div>
+  </div>
+  <div class="sec">
+  <div class="label">План первого этапа</div>
+  <h2>Четыре недели до первого отчёта <em>руководителю</em></h2>
+  <div class="track"><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="right:0;background:var(--sand)"></i></div>
+  <div class="weeks">
+    <div class="wk"><div class="k">Неделя 1</div><h3>Старт</h3><ul class="plain"><li>Соглашение о конфиденциальности, договор</li><li>Анкета по источникам и пользователям</li><li>Подключение МИС и CRM</li></ul></div>
+    <div class="wk"><div class="k">Неделя 2</div><h3>Данные</h3><ul class="plain"><li>Выгрузка и проверка данных</li><li>Глоссарий: термины и формулы клиники</li><li>Первая встреча: вопросы к данным</li></ul></div>
+    <div class="wk"><div class="k">Неделя 3</div><h3>Дашборды</h3><ul class="plain"><li>Три дашборда под ваши вопросы</li><li>Доступы по ролям: владелец, администраторы, врачи</li><li>Ежедневный отчёт в Telegram</li></ul></div>
+    <div class="wk"><div class="k">Неделя 4</div><h3>Автоматизация</h3><ul class="plain"><li>Напоминание о повторном приёме</li><li>Вторая встреча: работа команды в системе</li><li>Приёмка этапа, план сопровождения</li></ul></div>
+  </div>
+  </div>
+
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">3</div>
 </section>
 
-<section class="band">
-<div class="wrap">
-<div class="label" style="margin-bottom:8px">План первого этапа</div>
-<h2>Четыре недели до первого отчёта руководителю</h2>
-<div class="plan">
-<div class="week"><div class="label">Неделя 1</div><h3>Старт</h3><ul><li>Соглашение о конфиденциальности, договор</li><li>Анкета по источникам и пользователям</li><li>Подключение МИС и CRM</li></ul></div>
-<div class="week"><div class="label">Неделя 2</div><h3>Данные</h3><ul><li>Выгрузка и проверка данных</li><li>Глоссарий: термины и формулы клиники</li><li>Первая встреча: вопросы к данным</li></ul></div>
-<div class="week"><div class="label">Неделя 3</div><h3>Дашборды</h3><ul><li>Три дашборда под ваши вопросы</li><li>Доступы по ролям: владелец, администраторы, врачи</li><li>Ежедневный отчёт в Telegram</li></ul></div>
-<div class="week"><div class="label">Неделя 4</div><h3>Автоматизация</h3><ul><li>Напоминание о повторном приёме</li><li>Вторая встреча: работа команды в системе</li><li>Приёмка этапа, план сопровождения</li></ul></div>
-</div>
-</div>
+<!-- 4 · условия -->
+<section class="page">
+  <div>
+    <div class="label">Данные пациентов</div>
+    <h2>Закрытый контур <em>и анонимизация</em></h2>
+    <div class="grid2">
+      <div class="card tint">
+        <ul class="plain">
+          <li>Выделенный виртуальный сервер в российском облаке, доступ только у вашей клиники. Так уже работает клиника-партнёр сети.</li>
+          <li>Паспортные данные, ИНН, СНИЛС и адреса не загружаем. Для аналитики по возрасту и полу достаточно даты рождения и пола.</li>
+          <li>Перед любым запросом к языковой модели ФИО и телефоны удаляются и возвращаются в ответ уже внутри контура — три слоя анонимизации.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="plain">
+          <li>Система работает с вашими учётными системами только на чтение: базу не меняет.</li>
+          <li>Доступ по ролям: врач видит своё, администратор — расписание, владелец — всё.</li>
+          <li>При прекращении договора все ваши данные передаются вам.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+  <div class="label">Условия</div>
+  <h2>Оплата <em>и сроки</em></h2>
+  <div class="grid3">
+    <div class="term"><div class="key">200 000 ₽</div><h3>Внедрение</h3><p>50 % при подписании договора, 50 % по акту первого этапа через 4 недели.</p></div>
+    <div class="term"><div class="key">150 000 ₽</div><h3>Ежемесячно</h3><p>Первый платёж — со дня передачи доступа в систему, далее до 5-го числа каждого месяца. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p></div>
+    <div class="term"><div class="key sand">24.12</div><h3>Срок предложения</h3><p>Цены действуют до 24.12.2026. Старт — в течение двух недель после подписания. Без НДС: исполнитель применяет УСН.</p></div>
+  </div>
+  <div class="next">
+    <h3>Что нужно от вас для старта</h3>
+    <p>Заполненная анкета по источникам данных (10 вопросов, 15 минут), контакт ответственного за доступы к системам и 2–3 часа в неделю его времени в первый месяц.</p>
+  </div>
+  </div>
+  <div class="foot"><img src="litium-set-logo.png" alt="Литиум Сеть"><span>Евгений Григорьев, Литиум Сеть · Оксана Бочарова, партнёр сети · Lithium — операционная система бизнеса</span></div>
 </section>
 
-<section class="band" style="background:var(--surface)">
-<div class="wrap">
-<div style="max-width:720px">
-<div>
-<div class="label" style="margin-bottom:8px">Данные пациентов</div>
-<h2>Закрытый контур и анонимизация</h2>
-<ul style="margin:0;padding-left:18px">
-<li>Выделенный виртуальный сервер в российском облаке, доступ только у вашей клиники. Так уже работает клиника-партнёр сети.</li>
-<li>Паспортные данные, ИНН, СНИЛС и адреса не загружаем. Для аналитики по возрасту и полу достаточно даты рождения и пола.</li>
-<li>Перед любым запросом к языковой модели ФИО и телефоны удаляются и возвращаются в ответ уже внутри контура — три слоя анонимизации.</li>
-<li>Система работает с вашими учётными системами только на чтение: базу не меняет.</li>
-<li>Доступ по ролям: врач видит своё, администратор — расписание, владелец — всё.</li>
-<li>При прекращении договора все ваши данные передаются вам.</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<div class="label" style="margin-bottom:8px">Условия</div>
-<h2>Оплата и сроки</h2>
-<div class="g3">
-<div class="card"><div class="n">200 000 ₽</div><h3>Внедрение</h3><p>50 % при подписании договора, 50 % по акту первого этапа через 4 недели.</p></div>
-<div class="card"><div class="n">150 000 ₽</div><h3>Ежемесячно</h3><p>Первый платёж — со дня передачи доступа в систему, далее до 5-го числа каждого месяца. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p></div>
-<div class="card"><div class="n">24.12</div><h3>Срок предложения</h3><p>Цены действуют до 24.12.2026. Старт — в течение двух недель после подписания. Без НДС: исполнитель применяет УСН.</p></div>
-</div>
-<p class="small" style="margin-top:16px">Что нужно от вас для старта: заполненная анкета по источникам данных (10 вопросов, 15 минут), контакт ответственного за доступы к системам и 2–3 часа в неделю его времени в первый месяц.</p>
-<div class="foot" style="margin-top:32px">
-<img src="litium-set-logo.png" alt="Литиум Сеть">
-<div class="small">Евгений Григорьев, Литиум Сеть · Оксана Бочарова, партнёр сети · Lithium — операционная система бизнеса</div>
-</div>
-</div>
-</section>
+</body>
+</html>
