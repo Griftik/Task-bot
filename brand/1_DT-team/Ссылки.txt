@@ -1,0 +1,11 @@
+DT-team — официальный гайдлайн (Google Диск, PDF слишком большие для архива)
+
+Папка «DT-team. Гайдлайн»:      https://drive.google.com/drive/folders/1kIM0DZb1hiCRRQXs1MLtMi2bxPPrbZ7N
+Гайдлайн, краткая версия (26 МБ): https://drive.google.com/file/d/1bVXgSRat94wTAnc4QeBYNBExyNfVCij1/view
+Гайдлайн, полная версия (99 МБ):  https://drive.google.com/file/d/1mygDC6AD0VyxUBXOGFQz2nz77Y98Ag9G/view
+Логотипы SVG:                     https://drive.google.com/drive/folders/1fRG-ovTDzgCgcDZc8m6UCuET8GJSaGtg
+Логотипы PNG:                     https://drive.google.com/drive/folders/1_N6vPebWCCTS9ZGBffQi-FnTF1sVRGFF
+Брендбук в Claude (токены, логотип): https://claude.ai/artifact/9duRXXCJQF3WR1RsatMDYW
+
+Цвета: основные #01030B, #3FCFD5; дополнительные #0E203A, #0187AC, #176490, #168EA6, #1AA4BE, #52C3CB, #17B4B2
+Шрифты: Montserrat (заголовки, кнопки), Raleway (текст) — Google Fonts

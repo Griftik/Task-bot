@@ -6,20 +6,18 @@
 <title>Предложение для клиники</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#F5F8F2; --paper:#FFFFFF; --ink:#1E3A2F; --muted:#5A6F64; --line:#D5E0D6;
-  --leaf:#1A7F52; --leaf-tint:#DCF0E4; --sky-tint:#E0EFF5; --sun-tint:#FBF2D0;
-  --display:"Lora",Georgia,serif; --text:"Onest","PT Sans",sans-serif;
+  --linen:#F6F4EF; --surface:#FFFFFF; --ink:#1C2925; --muted:#5E6B66; --line:#DDD9CF;
+  --emerald:#0E5A4B; --emerald-mid:#3F8A76; --emerald-tint:#DBEAE4;
+  --sand:#B8975A; --sand-deep:#7D602B; --sand-tint:#F2E9D8; --stone:#E9E6DD;
+  --display:"Wix Madefor Display","Golos Text",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#111}
+html,body{background:#2a2a2a}
 body{font-family:var(--text);color:var(--ink);-webkit-font-smoothing:antialiased}
-section.slide{
-  width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--ground);
-  padding:112px 128px;margin:0 auto;hyphens:manual;-webkit-hyphens:manual;
-}
+section.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--linen);padding:96px;margin:0 auto;hyphens:manual;-webkit-hyphens:manual}
 section.slide + section.slide{margin-top:24px}
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -27,146 +25,154 @@ section.slide + section.slide{margin-top:24px}
   section.slide{margin:0!important;page-break-after:always;break-after:page}
   section.slide:last-child{page-break-after:auto}
 }
-section.slide.dark{background:var(--ink);color:var(--ground)}
-.dark .muted{color:#B9CCC1}
-.logo{position:absolute;left:128px;top:64px;height:40px}
-.dark .logo{filter:brightness(0) invert(1)}
-.num{position:absolute;right:128px;bottom:56px;font:italic 400 30px/1 var(--display);color:var(--muted)}
-.dark .num{color:#B9CCC1}
-h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:104px;line-height:1.04}
-h2{font-size:76px;line-height:1.1;max-width:1400px}
-h2 em,h1 em{font-style:italic;font-weight:600;color:var(--leaf)}
-.dark h2 em,.dark h1 em{color:#9BD9B8}
-p,li{font-size:30px;line-height:1.4}
+.logo{position:absolute;left:96px;bottom:72px;height:44px}
+.num{position:absolute;right:96px;bottom:72px;font:700 24px/1 var(--display);color:var(--muted)}
+.label{font:600 18px/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:92px;line-height:1.02;font-weight:800}
+h2{font-size:64px;line-height:1.08;font-weight:700;max-width:1400px}
+h3{font-size:36px;line-height:1.2;font-weight:700}
+h1 em,h2 em{font-style:normal;color:var(--emerald)}
+p,li{font-size:28px;line-height:1.4}
 .muted{color:var(--muted)}
-.small{font-size:24px;line-height:1.4}
-.lead{font-size:34px;line-height:1.4;max-width:1100px}
-.rule{height:2px;background:var(--line);margin:40px 0}
-.dark .rule{background:#3B574B}
-.big{font:600 150px/1 var(--display);letter-spacing:-.03em}
-.cap{font-size:24px;line-height:1.3;color:var(--muted)}
+.cap{font-size:22px;line-height:1.4;color:var(--muted)}
+.card{background:var(--surface);border-radius:10px;padding:40px}
+.card.tint{background:var(--emerald-tint)}
+.card.sand{background:var(--sand-tint)}
+.card.stone{background:var(--stone)}
 ul.plain{list-style:none}
-ul.plain li{position:relative;padding-left:48px;margin-bottom:18px}
-ul.plain li::before{content:"";position:absolute;left:0;top:19px;width:22px;height:2px;background:var(--leaf)}
-.dark ul.plain li::before{background:#9BD9B8}
+ul.plain li{position:relative;padding-left:40px;margin-bottom:16px}
+ul.plain li::before{content:"";position:absolute;left:0;top:18px;width:18px;height:3px;border-radius:2px;background:var(--emerald)}
+.big{font:800 140px/1 var(--display);letter-spacing:-.03em;color:var(--emerald)}
+.key{font:800 64px/1 var(--display);letter-spacing:-.02em;color:var(--emerald)}
+.key.sand{color:var(--sand-deep)}
 
-/* 1 cover */
-.cover{padding:0}
-.cover .field{position:absolute;left:0;top:0;width:640px;height:1080px;background:var(--leaf)}
-.cover .body{position:absolute;left:760px;top:200px;width:1030px}
-.cover .meta{position:absolute;left:760px;bottom:120px;font-size:28px;line-height:1.5;color:#B9CCC1}
-.cover .logo{left:760px;top:96px}
-.cover .year{position:absolute;left:72px;bottom:96px;font:italic 400 120px/1 var(--display);color:#CBEBD9}
+/* cover */
+.cover{background:var(--emerald-tint);padding:0}
+.cover .logo{left:96px;top:88px;bottom:auto;height:56px}
+.cover .body{position:absolute;left:96px;top:300px;width:1080px}
+.cover .meta{position:absolute;left:96px;bottom:88px;font-size:26px;line-height:1.5;color:var(--muted)}
+.cells{position:absolute;right:96px;top:150px;display:grid;grid-template-columns:repeat(5,120px);grid-auto-rows:120px;gap:16px}
+.cells i{display:block;border:3px solid var(--line);border-radius:14px;background:transparent}
+.cells i.w{background:var(--surface);border-color:var(--surface)}
+.cells i.e{background:var(--emerald);border-color:var(--emerald)}
+.cells i.m{background:var(--emerald-mid);border-color:var(--emerald-mid)}
+.cells i.s{background:var(--sand);border-color:var(--sand)}
+.cells i.li{border-color:var(--ink);background:var(--surface);font:500 40px/114px var(--text);color:var(--ink);text-align:center;font-style:normal}
 
-/* 2 sources */
-.sources{position:absolute;left:128px;top:420px;width:1664px;height:520px}
-.src{position:absolute;background:var(--paper);border:2px solid var(--line);padding:26px 36px;font-size:30px;line-height:1.3;border-radius:4px}
-.src.big-src{font-family:var(--display);font-size:36px}
-.hub{position:absolute;right:0;top:60px;width:520px;height:300px;background:var(--ink);color:var(--ground);padding:48px;border-radius:4px}
-.hub .t{font:600 44px/1.15 var(--display);margin-bottom:18px}
-.hub .s{font-size:26px;line-height:1.4;color:#B9CCC1}
-.wire{position:absolute;height:2px;background:var(--leaf)}
+/* sources */
+.sources{position:absolute;left:96px;top:420px;width:1728px;height:520px}
+.src{position:absolute;background:var(--surface);border-radius:10px;padding:26px 36px;font-size:28px;line-height:1.3}
+.src.first{font:700 32px/1.3 var(--display)}
+.hub{position:absolute;right:0;top:60px;width:560px;height:300px;background:var(--emerald-tint);border-radius:10px;padding:44px}
+.hub h3{margin-bottom:16px;color:var(--emerald)}
+.hub .s{font-size:26px;line-height:1.4}
+.wire{position:absolute;background:var(--emerald-mid);height:3px;border-radius:2px}
 
-/* 3 dialogue */
-.chat{position:absolute;left:128px;top:400px;width:1664px}
-.q{display:inline-block;background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:30px 44px;font-size:36px;line-height:1.35;max-width:1050px}
-.a{margin-top:48px;margin-left:420px;background:var(--ink);color:var(--ground);padding:48px 56px;border-radius:4px;max-width:1240px}
-.a .t{font:600 40px/1.2 var(--display);margin-bottom:22px}
-.a ul.plain li{font-size:28px;margin-bottom:12px;color:#DDE9E1}
-.a ul.plain li::before{background:#9BD9B8}
+/* dialogue */
+.chat{position:absolute;left:96px;top:400px;width:1728px}
+.q{display:inline-block;background:var(--surface);border-radius:10px;padding:30px 44px;font-size:34px;line-height:1.35;max-width:1050px}
+.a{margin-top:40px;margin-left:460px;background:var(--emerald-tint);padding:44px 56px;border-radius:10px;max-width:1260px}
+.a h3{margin-bottom:22px}
+.a ul.plain li{font-size:27px;margin-bottom:12px}
 
-/* 4 dashboards */
-.dash{position:absolute;left:128px;top:380px;width:1664px}
-.row{display:grid;grid-template-columns:120px 1fr 560px;align-items:baseline;padding:34px 0;border-top:2px solid var(--line)}
+/* dashboards */
+.dash{position:absolute;left:96px;top:380px;width:1728px}
+.row{display:grid;grid-template-columns:110px 1fr 580px;align-items:baseline;padding:34px 0;border-top:2px solid var(--line)}
 .row:last-child{border-bottom:2px solid var(--line)}
-.row .n{font:italic 400 64px/1 var(--display);color:var(--leaf)}
-.row .t{font:600 44px/1.2 var(--display)}
-.row .d{font-size:26px;line-height:1.4;color:var(--muted)}
+.row .n{font:800 56px/1 var(--display);color:var(--sand-deep)}
+.row .t{font:700 40px/1.2 var(--display)}
+.row .d{font-size:25px;line-height:1.4;color:var(--muted)}
 
-/* 5 flow */
-.flow{position:absolute;left:128px;top:440px;width:1664px;display:flex;align-items:stretch;gap:0}
-.step{flex:1;background:var(--paper);border:2px solid var(--line);padding:40px 40px 48px;position:relative;border-radius:4px}
+/* flow */
+.flow{position:absolute;left:96px;top:420px;width:1728px;display:flex}
+.step{flex:1;background:var(--surface);border-radius:10px;padding:36px 36px 44px;position:relative}
 .step + .step{margin-left:48px}
-.step + .step::before{content:"";position:absolute;left:-48px;top:50%;width:48px;height:2px;background:var(--leaf)}
-.step .k{font:italic 400 28px/1 var(--display);color:var(--leaf);margin-bottom:22px}
-.step .t{font:600 36px/1.2 var(--display);margin-bottom:16px}
+.step + .step::before{content:"";position:absolute;left:-48px;top:50%;width:48px;height:3px;background:var(--emerald-mid)}
+.step .k{font:800 26px/1 var(--display);color:var(--sand-deep);margin-bottom:22px}
+.step h3{font-size:34px;margin-bottom:14px}
 .step .d{font-size:24px;line-height:1.4;color:var(--muted)}
-.step.ink{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.step.ink .d{color:#B9CCC1}
-.step.ink .k{color:#9BD9B8}
+.step.tint{background:var(--emerald-tint)}
 
-/* 7 timeline */
-.tl{position:absolute;left:128px;top:460px;width:1664px}
-.track{position:relative;height:2px;background:var(--line);margin:0 0 56px}
-.track i{position:absolute;top:-9px;width:20px;height:20px;border-radius:50%;background:var(--leaf)}
-.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
-.wk .k{font:italic 400 30px/1 var(--display);color:var(--leaf);margin-bottom:14px}
-.wk .t{font:600 40px/1.2 var(--display);margin-bottom:18px}
+/* timeline */
+.tl{position:absolute;left:96px;top:420px;width:1728px}
+.track{position:relative;height:3px;background:var(--line);margin:0 0 52px}
+.track i{position:absolute;top:-9px;width:21px;height:21px;border-radius:50%;background:var(--emerald)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.wk .k{font:600 18px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--sand-deep);margin-bottom:16px}
+.wk h3{font-size:36px;margin-bottom:18px}
 .wk li{font-size:25px;line-height:1.4;color:var(--muted);margin-bottom:10px}
 
-/* 8–9 money */
-.money{position:absolute;left:128px;top:112px;width:1664px;height:856px;display:grid;grid-template-columns:620px 1fr;gap:96px}
-.money .l{border-right:2px solid var(--line);padding-right:48px}
-.money .l .big{margin-top:140px}
-.money .r{padding-top:40px}
-.money .r ul.plain li{font-size:28px;margin-bottom:14px}
+/* money */
+.money{position:absolute;left:96px;top:96px;width:1728px;height:888px;display:grid;grid-template-columns:640px 1fr;gap:80px}
+.money .l{padding-top:120px}
+.money .l .lead{font-size:32px;line-height:1.4;margin-top:24px;max-width:560px}
+.money .r{padding-top:120px}
+.money .r ul.plain li{font-size:27px;margin-bottom:14px}
 
-/* 10 terms */
-.terms{position:absolute;left:128px;top:400px;width:1664px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:64px}
-.term .v{font:600 72px/1 var(--display);margin-bottom:16px}
-.term .t{font-size:28px;line-height:1.4}
-.next{position:absolute;left:128px;bottom:112px;width:1664px;background:var(--ink);color:var(--ground);padding:44px 56px;border-radius:4px;display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center}
-.next .t{font:600 40px/1.15 var(--display)}
-.next .d{font-size:26px;line-height:1.45;color:#DDE9E1}
-.tag{display:inline-block;background:var(--sun-tint);padding:10px 20px;font-size:24px;border-radius:4px;margin-top:28px}
+/* terms */
+.terms{position:absolute;left:96px;top:380px;width:1728px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.term{background:var(--surface);border-radius:10px;padding:40px}
+.term .v{margin-bottom:16px}
+.term .t{font-size:26px;line-height:1.4}
+.next{position:absolute;left:96px;bottom:152px;width:1728px;background:var(--emerald-tint);padding:40px 56px;border-radius:10px;display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
+.next h3{color:var(--emerald)}
+.next .d{font-size:26px;line-height:1.45}
+.tag{display:inline-block;background:var(--sand-tint);padding:12px 22px;font-size:23px;line-height:1.35;border-radius:4px;margin-top:28px}
 </style>
 </head>
 <body>
 
 <!-- 1 -->
-<section class="slide dark cover">
-  <div class="field"><div class="year">2026</div></div>
+<section class="slide cover">
   <img class="logo" src="litium-set-logo.png" alt="Литиум Сеть">
-  <div class="body">
-    <h1>Отчёт по клинике приходит в&nbsp;Telegram каждое утро. <em>Цифры никто не собирает руками.</em></h1>
+  <div class="cells">
+    <i></i><i class="w"></i><i></i><i></i><i class="w"></i>
+    <i></i><i class="li">Li</i><i class="e"></i><i></i><i></i>
+    <i class="w"></i><i></i><i class="s"></i><i></i><i class="w"></i>
+    <i></i><i class="w"></i><i></i><i class="m"></i><i></i>
+    <i></i><i></i><i class="w"></i><i></i><i></i>
   </div>
-  <div class="meta">Предложение для клиники · декабрь 2026<br>Евгений Григорьев, Литиум Сеть · Оксана Бочарова, партнёр сети</div>
+  <div class="body">
+    <div class="label">Предложение для клиники · декабрь 2026</div>
+    <h1>Отчёт по клинике приходит в&nbsp;Telegram каждое утро. <em>Цифры никто не&nbsp;собирает руками</em></h1>
+  </div>
+  <div class="meta">Евгений Григорьев, Литиум Сеть<br>Оксана Бочарова, партнёр сети</div>
 </section>
 
 <!-- 2 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">Откуда берутся цифры</div>
   <h2>Данные клиники лежат в&nbsp;пяти системах. Lithium читает их все и&nbsp;отвечает на&nbsp;вопросы <em>по&nbsp;ним</em></h2>
   <div class="sources">
-    <div class="src big-src" style="left:0;top:0">Медицинская информационная система</div>
+    <div class="src first" style="left:0;top:0">Медицинская информационная система</div>
     <div class="src" style="left:0;top:150px">CRM</div>
     <div class="src" style="left:200px;top:150px">Телефония</div>
     <div class="src" style="left:0;top:290px">Рекламные кабинеты</div>
     <div class="src" style="left:0;top:430px">Таблицы</div>
-    <div class="wire" style="left:960px;top:210px;width:184px"></div>
-    <div class="wire" style="left:960px;top:50px;width:2px;height:427px"></div>
-    <div class="wire" style="left:788px;top:50px;width:172px"></div>
+    <div class="wire" style="left:960px;top:210px;width:208px"></div>
+    <div class="wire" style="left:960px;top:50px;width:3px;height:427px"></div>
+    <div class="wire" style="left:760px;top:50px;width:200px"></div>
     <div class="wire" style="left:432px;top:190px;width:528px"></div>
     <div class="wire" style="left:380px;top:335px;width:580px"></div>
     <div class="wire" style="left:198px;top:475px;width:762px"></div>
     <div class="hub">
-      <div class="t">Lithium</div>
+      <h3>Lithium</h3>
       <div class="s">Читает учётные системы, базу не меняет. Отвечает словами, показывает, как считал.</div>
     </div>
-    <p class="cap" style="position:absolute;left:0;top:560px">Подключаем до пяти источников. Глоссарий клиники: как считаем выручку, визит, повторный приём, отказ.</p>
   </div>
-  <div class="num">2</div>
+  <p class="cap" style="position:absolute;left:96px;bottom:150px;width:1100px">Подключаем до пяти источников. Глоссарий клиники: как считаем выручку, визит, повторный приём, отказ.</p>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">2</div>
 </section>
 
 <!-- 3 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">Вопросы к данным</div>
   <h2>Руководитель задаёт вопрос словами и&nbsp;получает ответ по&nbsp;данным клиники <em>с&nbsp;расчётом</em></h2>
   <div class="chat">
     <div class="q">«Почему просела запись в&nbsp;мае?»</div>
     <div class="a">
-      <div class="t">Что приходит в ответ</div>
+      <h3>Что приходит в ответ</h3>
       <ul class="plain">
         <li>Запись по месяцам и по филиалам, откуда взяты цифры</li>
         <li>Где именно просадка: канал, врач, услуга, день недели</li>
@@ -175,82 +181,86 @@ ul.plain li::before{content:"";position:absolute;left:0;top:19px;width:22px;heig
       </ul>
     </div>
   </div>
-  <div class="num">3</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">3</div>
 </section>
 
 <!-- 4 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">Дашборды</div>
   <h2>Три дашборда под&nbsp;вопросы клиники. Обновляются сами, открываются <em>с&nbsp;телефона</em></h2>
   <div class="dash">
     <div class="row"><div class="n">1</div><div class="t">Загрузка врачей и пустые окна</div><div class="d">Нагрузка по врачу и кабинету, пустые зоны расписания</div></div>
     <div class="row"><div class="n">2</div><div class="t">Воронка пациента и повторные приёмы</div><div class="d">Звонок, запись, визит, повторный приём, отказы</div></div>
-    <div class="row"><div class="n">3</div><div class="t">Стоимость привлечения по каналам</div><div class="d">Цепочка «реклама, CRM, визит»; сколько стоит пациент и что приносит врач</div></div>
+    <div class="row"><div class="n">3</div><div class="t">Стоимость привлечения по каналам</div><div class="d">Цепочка «реклама, CRM, визит»: сколько стоит пациент и что приносит врач</div></div>
   </div>
-  <p class="cap" style="position:absolute;left:128px;bottom:96px;width:1500px">Роли: врач видит своё, администратор расписание, владелец всё. Утренний отчёт руководителю в Telegram.</p>
-  <div class="num">4</div>
+  <p class="cap" style="position:absolute;left:96px;bottom:150px;width:1500px">Роли: врач видит своё, администратор расписание, владелец всё. Утренний отчёт руководителю в Telegram.</p>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">4</div>
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">Автоматизация</div>
   <h2>Напоминание о&nbsp;повторном приёме уходит пациенту <em>без&nbsp;администратора</em></h2>
   <div class="flow">
-    <div class="step"><div class="k">1</div><div class="t">Приём прошёл</div><div class="d">Врач назначил повторный визит, срок записан в МИС</div></div>
-    <div class="step"><div class="k">2</div><div class="t">Подошёл срок</div><div class="d">Система сама находит пациентов, которым пора напомнить</div></div>
-    <div class="step ink"><div class="k">3</div><div class="t">Сообщение в мессенджер</div><div class="d">Текст от клиники, ссылка на запись. Не доставлено: следующий канал</div></div>
-    <div class="step"><div class="k">4</div><div class="t">Результат в отчёте</div><div class="d">Кто записался, кто не ответил. Видно в дашборде и утреннем отчёте</div></div>
+    <div class="step"><div class="k">1</div><h3>Приём прошёл</h3><div class="d">Врач назначил повторный визит, срок записан в МИС</div></div>
+    <div class="step"><div class="k">2</div><h3>Подошёл срок</h3><div class="d">Система сама находит пациентов, которым пора напомнить</div></div>
+    <div class="step tint"><div class="k">3</div><h3>Сообщение в мессенджер</h3><div class="d">Текст от клиники, ссылка на запись. Не доставлено: следующий канал</div></div>
+    <div class="step"><div class="k">4</div><h3>Результат в отчёте</h3><div class="d">Кто записался, кто не ответил. Видно в дашборде и утреннем отчёте</div></div>
   </div>
-  <p class="cap" style="position:absolute;left:128px;bottom:112px;width:1400px">Цепочка собирается текстом, без программиста. В первый этап входит одна такая автоматизация, дальше по одной в месяц.</p>
-  <div class="num">5</div>
+  <p class="cap" style="position:absolute;left:96px;bottom:150px;width:1500px">Цепочка собирается текстом, без программиста. В первый этап входит одна такая автоматизация, дальше по одной в месяц.</p>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">5</div>
 </section>
 
 <!-- 6 -->
-<section class="slide dark">
-  <img class="logo" src="litium-set-logo.png" alt="">
+<section class="slide">
+  <div class="label">Данные пациентов</div>
   <h2>Данные пациентов остаются на&nbsp;вашем сервере. ФИО и&nbsp;телефоны до&nbsp;языковой модели <em>не&nbsp;доходят</em></h2>
-  <div style="position:absolute;left:128px;top:440px;width:1664px;display:grid;grid-template-columns:1fr 1fr;gap:96px">
-    <ul class="plain">
-      <li>Выделенный сервер в российском облаке. Доступ только у клиники</li>
-      <li>Паспорт, ИНН, СНИЛС, адреса не загружаем. Для аналитики хватает даты рождения и пола</li>
-      <li>Перед запросом к языковой модели ФИО и телефоны вырезаются и возвращаются в ответ уже на сервере</li>
-    </ul>
-    <ul class="plain">
-      <li>Учётные системы читаем, не меняем</li>
-      <li>Роли: врач, администратор, владелец</li>
-      <li>При прекращении договора все данные передаются клинике</li>
-    </ul>
+  <div style="position:absolute;left:96px;top:420px;width:1728px;display:grid;grid-template-columns:1fr 1fr;gap:40px">
+    <div class="card tint">
+      <ul class="plain">
+        <li>Выделенный сервер в российском облаке. Доступ только у клиники</li>
+        <li>Паспорт, ИНН, СНИЛС, адреса не загружаем. Для аналитики хватает даты рождения и пола</li>
+        <li>Перед запросом к языковой модели ФИО и телефоны вырезаются и возвращаются в ответ уже на сервере</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="plain">
+        <li>Учётные системы читаем, не меняем</li>
+        <li>Роли: врач, администратор, владелец</li>
+        <li>При прекращении договора все данные передаются клинике</li>
+      </ul>
+    </div>
   </div>
-  <div class="num">6</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">6</div>
 </section>
 
 <!-- 7 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">План первого этапа</div>
   <h2>Четыре недели от&nbsp;договора до&nbsp;первого отчёта <em>руководителю</em></h2>
   <div class="tl">
-    <div class="track"><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="right:0;background:var(--ink)"></i></div>
+    <div class="track"><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="right:0;background:var(--sand)"></i></div>
     <div class="weeks">
-      <div class="wk"><div class="k">неделя 1</div><div class="t">Старт</div><ul class="plain"><li>Соглашение о конфиденциальности, договор</li><li>Анкета по источникам и пользователям</li><li>Подключение МИС и CRM</li></ul></div>
-      <div class="wk"><div class="k">неделя 2</div><div class="t">Данные</div><ul class="plain"><li>Выгрузка и проверка данных</li><li>Глоссарий: термины и формулы клиники</li><li>Первая встреча: вопросы к данным</li></ul></div>
-      <div class="wk"><div class="k">неделя 3</div><div class="t">Дашборды</div><ul class="plain"><li>Три дашборда под вопросы клиники</li><li>Роли: владелец, администраторы, врачи</li><li>Ежедневный отчёт в Telegram</li></ul></div>
-      <div class="wk"><div class="k">неделя 4</div><div class="t">Автоматизация</div><ul class="plain"><li>Напоминание о повторном приёме</li><li>Вторая встреча: команда работает в системе</li><li>Акт этапа, план сопровождения</li></ul></div>
+      <div class="wk"><div class="k">неделя 1</div><h3>Старт</h3><ul class="plain"><li>Соглашение о конфиденциальности, договор</li><li>Анкета по источникам и пользователям</li><li>Подключение МИС и CRM</li></ul></div>
+      <div class="wk"><div class="k">неделя 2</div><h3>Данные</h3><ul class="plain"><li>Выгрузка и проверка данных</li><li>Глоссарий: термины и формулы клиники</li><li>Первая встреча: вопросы к данным</li></ul></div>
+      <div class="wk"><div class="k">неделя 3</div><h3>Дашборды</h3><ul class="plain"><li>Три дашборда под вопросы клиники</li><li>Роли: владелец, администраторы, врачи</li><li>Ежедневный отчёт в Telegram</li></ul></div>
+      <div class="wk"><div class="k">неделя 4</div><h3>Автоматизация</h3><ul class="plain"><li>Напоминание о повторном приёме</li><li>Вторая встреча: команда работает в системе</li><li>Акт этапа, план сопровождения</li></ul></div>
     </div>
   </div>
-  <div class="num">7</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">7</div>
 </section>
 
 <!-- 8 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
   <div class="money">
     <div class="l">
+      <div class="label">Внедрение · первый этап</div>
       <div class="big">200 000&nbsp;₽</div>
-      <p class="lead" style="margin-top:24px">Внедрение. Первый этап, четыре недели</p>
-      <p class="cap" style="margin-top:40px">Половина при подписании договора, половина по акту этапа. Без НДС: исполнитель на УСН.</p>
+      <p class="lead">Разово. Четыре недели, по акту</p>
+      <p class="cap" style="margin-top:36px;max-width:540px">Половина при подписании договора, половина по акту этапа. Без НДС: исполнитель на УСН.</p>
     </div>
     <div class="r">
-      <h2 style="font-size:52px;margin-bottom:40px">Что входит в&nbsp;первый этап</h2>
+      <h2 style="font-size:48px;margin-bottom:36px">Что входит в&nbsp;первый этап</h2>
       <ul class="plain">
         <li>Подключение до пяти источников: МИС, CRM, телефония, рекламные кабинеты, таблицы</li>
         <li>Выгрузка данных и глоссарий клиники</li>
@@ -261,25 +271,25 @@ ul.plain li::before{content:"";position:absolute;left:0;top:19px;width:22px;heig
       </ul>
     </div>
   </div>
-  <div class="num">8</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">8</div>
 </section>
 
 <!-- 9 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
   <div class="money">
     <div class="l">
+      <div class="label">Ежемесячно</div>
       <div class="big">150 000&nbsp;₽</div>
-      <p class="lead" style="margin-top:24px">В месяц. Лицензия и сопровождение</p>
-      <p class="cap" style="margin-top:40px">Первый платёж со дня передачи доступа, далее до 5-го числа. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p>
+      <p class="lead">В месяц. Лицензия Lithium и сопровождение</p>
+      <p class="cap" style="margin-top:36px;max-width:540px">Первый платёж со дня передачи доступа, далее до 5-го числа. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p>
     </div>
     <div class="r">
-      <h2 style="font-size:52px;margin-bottom:28px">Лицензия Lithium</h2>
+      <h3 style="margin-bottom:22px">Лицензия Lithium</h3>
       <ul class="plain">
         <li>До 10 пользователей, выделенный сервер и хранение данных</li>
         <li>Обновления платформы, поддержка в рабочие дни</li>
       </ul>
-      <h2 style="font-size:52px;margin:44px 0 28px">Сопровождение партнёром сети</h2>
+      <h3 style="margin:40px 0 22px">Сопровождение партнёром сети</h3>
       <ul class="plain">
         <li>Встреча раз в месяц: разбор показателей, гипотезы, план на следующий</li>
         <li>Один новый дашборд, расчёт или автоматизация в месяц по запросу клиники</li>
@@ -288,23 +298,23 @@ ul.plain li::before{content:"";position:absolute;left:0;top:19px;width:22px;heig
       <div class="tag">Пациентский чат-бот (QR-код, разбор анализов, напоминания) оцениваем отдельно после первого месяца</div>
     </div>
   </div>
-  <div class="num">9</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">9</div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
-  <img class="logo" src="litium-set-logo.png" alt="">
+  <div class="label">Условия и старт</div>
   <h2>Цены действуют до&nbsp;24&nbsp;декабря. Старт в&nbsp;течение двух недель после <em>подписания</em></h2>
   <div class="terms">
-    <div class="term"><div class="v">15 минут</div><div class="t">Анкета по источникам данных, 10 вопросов. Её заполняет клиника, это первый шаг</div></div>
-    <div class="term"><div class="v">1 человек</div><div class="t">Ответственный за доступы к системам: 2–3 часа в неделю в первый месяц</div></div>
-    <div class="term"><div class="v">4 недели</div><div class="t">До акта первого этапа и первого утреннего отчёта руководителю</div></div>
+    <div class="term"><div class="key v">15 минут</div><div class="t">Анкета по источникам данных, 10 вопросов. Её заполняет клиника, это первый шаг</div></div>
+    <div class="term"><div class="key sand v">1 человек</div><div class="t">Ответственный за доступы к системам: 2–3 часа в неделю в первый месяц</div></div>
+    <div class="term"><div class="key v">4 недели</div><div class="t">До акта первого этапа и первого утреннего отчёта руководителю</div></div>
   </div>
   <div class="next">
-    <div class="t">Следующий шаг</div>
+    <h3>Следующий шаг</h3>
     <div class="d">Отправляем анкету и проект договора. Евгений Григорьев, Литиум Сеть · Оксана Бочарова, партнёр сети · Lithium, операционная система бизнеса</div>
   </div>
-  <div class="num">10</div>
+  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">10</div>
 </section>
 
 </body>
