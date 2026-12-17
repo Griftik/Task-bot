@@ -20,7 +20,6 @@ body{font-family:var(--text);color:var(--ink);font-size:10.5pt;line-height:1.45;
 .page{width:210mm;height:297mm;background:var(--linen);position:relative;overflow:hidden;padding:16mm 15mm 20mm;margin:0 auto;hyphens:manual}
 .page + .page{margin-top:6mm}
 @media print{@page{size:A4;margin:0}html,body{background:#fff}.page{margin:0!important;page-break-after:always;break-after:page}.page:last-child{page-break-after:auto}}
-@media screen and (max-width:900px){html,body{background:var(--linen)}.page{width:100%;height:auto;min-height:0;padding:20px 16px 28px;margin:0}.page + .page{margin-top:0}.foot{position:static;margin-top:24px}.cover .body,.cover .meta,.cover .cells{position:static}.cover{padding:20px 16px 28px}.cover .cells{margin:20px 0}.grid2,.grid3,.levels{grid-template-columns:1fr}}
 
 .logo{position:absolute;left:15mm;bottom:12mm;height:8mm}
 .num{position:absolute;right:15mm;bottom:12mm;font:700 10pt/1 var(--display);color:var(--muted)}
@@ -93,6 +92,24 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
 .next h3{color:var(--emerald)}
 .foot{position:absolute;left:15mm;right:15mm;bottom:12mm;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:8.5pt;color:var(--muted)}
 .foot img{height:8mm}
+@media screen and (max-width:900px){
+  html,body{background:var(--linen)}
+  .page{width:100%;height:auto;min-height:0;padding:24px 16px 32px;margin:0;overflow:visible}
+  .page + .page{margin-top:0;border-top:1px solid var(--line)}
+  .logo,.cover .logo{position:static;display:block;height:32px;margin:0 0 20px}
+  .num{display:none}
+  .cover .body,.cover .meta{position:static;padding:0}
+  .cover .meta{margin-top:28px}
+  .foot{position:static;margin-top:28px;flex-direction:column;align-items:flex-start;gap:12px}
+  .foot img{height:28px}
+  .grid2,.grid3,.levels{grid-template-columns:1fr}
+  .weeks{grid-template-columns:1fr 1fr}
+  .track{display:none}
+  .wk{margin-bottom:8px}
+  .bottom{position:static;margin-top:16px}
+  h1{font-size:26pt}h2{font-size:17pt}
+  .big{font-size:26pt}
+}
 </style>
 </head>
 <body>
@@ -119,6 +136,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
 
 <!-- 2 · что вы получаете -->
 <section class="page">
+  <img class="logo" src="litium-set-logo.png" alt="">
   <div class="label">Что вы получаете</div>
   <h2>Стоимость <em>и состав</em></h2>
   <div class="grid2">
@@ -160,7 +178,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
     <p>Подписать договор и соглашение о конфиденциальности.</p>
   </div>
   </div>
-  <img class="logo" src="litium-set-logo.png" alt=""><div class="num">2</div>
+  <div class="num">2</div>
 </section>
 
 <!-- 3 · план и данные -->
