@@ -2,43 +2,43 @@
 <meta name="claude:search" content="Коммерческое предложение медицинской клинике на внедрение операционной системы бизнеса Lithium и методическое сопровождение: что входит в первый этап за фиксированную сумму, что входит в ежемесячный платёж, план на четыре недели, защита персональных данных, роли сторон и условия оплаты. Оформлено в фирменном стиле сети интеграторов. Похоже на одностраничное КП или оффер.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: коммерческое предложение по бренд-буку «Литиум Сеть»
    IDEA два платежа — одна картинка: разовый этап и ежемесячный пакет рядом, как две клетки знака
    PICTURE две ценовые карточки на leaf-tint с полным составом каждой
-   COLOUR ground #F5F8F2, surface белый, ink #1E3A2F, leaf #1A7F52, leaf-tint, sky, sun-tint; тёмных плашек нет
-   TYPE Geologica 700–800 заголовки, Golos Text текст, JetBrains Mono метки
+   COLOUR linen #F6F4EF, surface белый, ink #1C2925, emerald #0E5A4B, emerald-tint, sand-tint, stone; тёмных плашек нет
+   TYPE Wix Madefor Display 700–800 заголовки, Golos Text текст и метки (брендбук v5)
    LAYOUT обложка с сеткой точек, две карточки цены, затем состав, план, данные, роли, условия */
-:root{color-scheme:light;--ground:#F5F8F2;--surface:#FFFFFF;--ink:#1E3A2F;--muted:#5A6F64;--line:#D5E0D6;--leaf:#1A7F52;--leaf-bright:#23A26B;--leaf-tint:#DCF0E4;--sky:#2A7391;--sky-tint:#E0EFF5;--sun-tint:#FBF2D0}
+:root{color-scheme:light;--ground:#F6F4EF;--surface:#FFFFFF;--ink:#1C2925;--muted:#5E6B66;--line:#DDD9CF;--leaf:#0E5A4B;--leaf-bright:#3F8A76;--leaf-tint:#DBEAE4;--sky:#7D602B;--sky-tint:#F2E9D8;--sun-tint:#E9E6DD}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/24px "Golos Text","Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/24px "Golos Text",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1040px;margin:0 auto}
-h1,h2,h3{font-family:Geologica,Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Wix Madefor Display","Golos Text",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
 h1{font-size:clamp(32px,4.4vw,56px);line-height:1.07;font-weight:800;max-width:20ch}
 h2{font-size:clamp(24px,2.6vw,28px);line-height:34px;font-weight:700;margin-bottom:16px}
 h3{font-size:18px;line-height:24px;font-weight:600;margin-bottom:8px}
 p{margin:0 0 12px}
-.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label{font-family:"Golos Text",sans-serif;font-size:11px;line-height:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .leaf{color:var(--leaf)}
 .small{font-size:13px;line-height:18px;color:var(--muted)}
 /* обложка */
 .cover{background:var(--leaf-tint);position:relative;overflow:hidden}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
-.dots{position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:16px 16px;opacity:.9;pointer-events:none}
+.dots{display:none}
 .cover .meta{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
 .cover img{height:32px;width:auto;display:block}
 .cover .lede{font-size:18px;line-height:28px;max-width:60ch;margin-top:20px}
 .sum{background:var(--surface);border-radius:10px;padding:24px}
 .sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .sum .row:last-child{border-bottom:0}
-.sum b{font-family:Geologica,sans-serif;font-size:28px;line-height:34px;font-weight:700;white-space:nowrap}
+.sum b{font-family:"Wix Madefor Display",sans-serif;font-size:28px;line-height:34px;font-weight:700;white-space:nowrap}
 .sum .row span{font-size:15px}
 /* цены */
 .prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .price{background:var(--surface);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.price .big{font-family:Geologica,sans-serif;font-size:40px;line-height:44px;font-weight:700;letter-spacing:-.01em}
+.price .big{font-family:"Wix Madefor Display",sans-serif;font-size:40px;line-height:44px;font-weight:700;letter-spacing:-.01em}
 .price .big small{font-family:"Golos Text",sans-serif;font-size:16px;font-weight:400;color:var(--muted);letter-spacing:0}
 .price ul{margin:0;padding-left:18px}
 .price li{margin-bottom:6px}
@@ -50,7 +50,7 @@ p{margin:0 0 12px}
 .card{background:var(--surface);border-radius:10px;padding:24px}
 .card ul{margin:0;padding-left:18px}
 .card li{margin-bottom:6px}
-.card .n{font-family:Geologica,sans-serif;font-size:28px;line-height:34px;font-weight:700;color:var(--leaf)}
+.card .n{font-family:"Wix Madefor Display",sans-serif;font-size:28px;line-height:34px;font-weight:700;color:var(--leaf)}
 /* план */
 .plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .week{background:var(--surface);border-radius:10px;padding:20px 24px}
