@@ -55,7 +55,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
 .cells i.m{background:var(--emerald-mid);border-color:var(--emerald-mid)}
 .cells i.s{background:var(--sand);border-color:var(--sand)}
 .cells i.li{border-color:var(--ink);background:var(--surface);font:500 12pt/15.6mm var(--text);color:var(--ink);text-align:center;font-style:normal}
-.cover .body{position:absolute;left:15mm;right:15mm;top:70mm}
+.cover .body{position:absolute;left:15mm;right:15mm;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:20mm}
 .cover .lede{font-size:12pt;line-height:1.5;margin-top:6mm;max-width:160mm}
 .sum{margin-top:10mm;background:var(--surface);border-radius:3mm;padding:5mm 6mm}
 .sum .row{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;padding:3mm 0;border-bottom:0.4mm solid var(--line)}
@@ -66,8 +66,8 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
 /* цены */
 .price{background:var(--surface);border-radius:3mm;padding:6mm;display:flex;flex-direction:column;gap:3mm}
 .price.m{background:var(--emerald-tint)}
-.price .big small{font:400 11pt/1 var(--text);color:var(--muted);letter-spacing:0;margin-left:2mm}
-.price ul.plain li{font-size:9.6pt;margin-bottom:1.8mm}
+.price .big small{display:block;font:400 11pt/1.3 var(--text);color:var(--muted);letter-spacing:0;margin-top:2mm;white-space:normal}
+.price ul.plain li{font-size:9.3pt;margin-bottom:1.5mm}
 .tag{display:inline-block;background:var(--sand-tint);padding:3mm 5mm;font-size:8.8pt;line-height:1.4;border-radius:1.5mm;margin-top:5mm}
 
 /* уровни */
@@ -104,12 +104,6 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
     <div class="label">Коммерческое предложение · 16.12.2026</div>
     <h1>Корпоративный интеллект для клиники: <em>видеть клинику в&nbsp;цифрах каждый день</em></h1>
     <p class="lede">Подключаем ваши учётные системы к операционной системе Lithium, помогаем собирать дашборды и автоматизации под ваши вопросы и остаёмся рядом: каждый месяц разбираем показатели и добавляем новое. Данные пациентов не покидают закрытый контур.</p>
-    <div class="sum">
-      <div class="label">Итого</div>
-      <div class="row"><span>Внедрение, первый этап · 4 недели</span><b>200 000 ₽</b></div>
-      <div class="row"><span>Ежемесячно: лицензия Lithium и методическое сопровождение</span><b>150 000 ₽</b></div>
-      <p class="cap" style="margin-top:3mm">Цены без НДС (исполнитель на УСН). Предложение действительно до 24.12.2026.</p>
-    </div>
   </div>
   <div class="meta">Евгений Григорьев, Литиум Сеть<br>Оксана Бочарова, партнёр сети</div>
 </section>
@@ -130,6 +124,7 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
         <li>Выделенный закрытый контур, доступы по ролям, настройка анонимизации.</li>
         <li>Две встречи с командой: вопросы к своим данным и работа с дашбордами. Ежедневный отчёт руководителю в Telegram.</li>
       </ul>
+      <p class="cap" style="margin-top:auto;padding-top:3mm;border-top:0.4mm solid var(--line)">Оплата: 50 % при подписании договора, 50 % по акту первого этапа через 4 недели.</p>
     </div>
     <div class="price m">
       <div class="label" style="margin:0">Ежемесячно</div>
@@ -148,9 +143,10 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
         <li>Обучение новых сотрудников и ответы на вопросы команды в общем чате.</li>
         <li>Поддержание глоссария клиники.</li>
       </ul>
+      <p class="cap" style="margin-top:auto;padding-top:3mm;border-top:0.4mm solid rgba(28,41,37,.15)">Оплата: первый платёж со дня передачи доступа в систему, далее до 5-го числа каждого месяца. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p>
     </div>
   </div>
-  <div class="tag">Пациентский чат-бот (QR-код, разбор анализов, маршрут, напоминания) — отдельным этапом после первого месяца: оценим по вашим сценариям и каналам.</div>
+  <div class="tag" style="display:block">Цены без НДС: исполнитель применяет УСН. Предложение действительно до 24.12.2026, старт — в течение двух недель после подписания. Пациентский чат-бот (QR-код, разбор анализов, маршрут, напоминания) — отдельным этапом после первого месяца: оценим по вашим сценариям и каналам.</div>
 
   <img class="logo" src="litium-set-logo.png" alt=""><div class="num">2</div>
 </section>
@@ -205,13 +201,6 @@ ul.plain li::before{content:"";position:absolute;left:0;top:2.1mm;width:3mm;heig
     </div>
   </div>
   <div class="sec">
-  <div class="label">Условия</div>
-  <h2>Оплата <em>и сроки</em></h2>
-  <div class="grid3">
-    <div class="term"><div class="key">200 000 ₽</div><h3>Внедрение</h3><p>50 % при подписании договора, 50 % по акту первого этапа через 4 недели.</p></div>
-    <div class="term"><div class="key">150 000 ₽</div><h3>Ежемесячно</h3><p>Первый платёж — со дня передачи доступа в систему, далее до 5-го числа каждого месяца. Договор на 12 месяцев, выход с уведомлением за 30 дней.</p></div>
-    <div class="term"><div class="key sand">24.12</div><h3>Срок предложения</h3><p>Цены действуют до 24.12.2026. Старт — в течение двух недель после подписания. Без НДС: исполнитель применяет УСН.</p></div>
-  </div>
   <div class="next">
     <h3>Что нужно от вас для старта</h3>
     <p>Заполненная анкета по источникам данных (10 вопросов, 15 минут), контакт ответственного за доступы к системам и 2–3 часа в неделю его времени в первый месяц.</p>
