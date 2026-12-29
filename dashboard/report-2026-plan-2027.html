@@ -198,7 +198,75 @@ th{font:500 13px/1.2 var(--text);color:var(--muted);} tr:last-child td{border-bo
 </section>
 
 <section>
-  <div><div class="label">Деньги</div><h2>Первый проект закрывается <em>в ноль</em>: расходы 1,23 из 1,3 млн ₽</h2></div>
+  <div><div class="label">Путь клиента</div><h2>До договора <em>25 дней</em> и 3 встречи, до второго КП — 45 дней и 22 встречи</h2></div>
+  <div class="chart">
+    <h3>Статусы, через которые проходит клиент, и сколько компаний на каждом сейчас</h3>
+    <svg viewBox="0 0 1000 120" role="img" aria-label="Статусы: знакомство 2, демо или сессия на данных 4, пилот или тест 3, КП 1, договор 1, оплата 1, практикум 0, акт и эффект 0, лицензия и сопровождение 0; отказ 2">
+      <g font-size="12">
+        <rect x="0" y="20" width="104" height="44" rx="8" fill="var(--mist)"/><text x="52" y="38" text-anchor="middle">Знакомство</text><text x="52" y="56" text-anchor="middle" font-size="16" class="big">2</text>
+        <rect x="112" y="20" width="104" height="44" rx="8" fill="var(--mint)"/><text x="164" y="38" text-anchor="middle">Демо на данных</text><text x="164" y="56" text-anchor="middle" font-size="16" class="big">4</text>
+        <rect x="224" y="20" width="104" height="44" rx="8" fill="var(--lime-tint)"/><text x="276" y="38" text-anchor="middle">Пилот / тест</text><text x="276" y="56" text-anchor="middle" font-size="16" class="big">3</text>
+        <rect x="336" y="20" width="104" height="44" rx="8" fill="var(--lime)"/><text x="388" y="38" text-anchor="middle">КП</text><text x="388" y="56" text-anchor="middle" font-size="16" class="big">1</text>
+        <rect x="448" y="20" width="104" height="44" rx="8" fill="var(--green-soft)"/><text x="500" y="38" text-anchor="middle" fill="#fff">Договор</text><text x="500" y="56" text-anchor="middle" font-size="16" class="big" fill="#fff">1</text>
+        <rect x="560" y="20" width="104" height="44" rx="8" fill="var(--green)"/><text x="612" y="38" text-anchor="middle" fill="#fff">Оплата</text><text x="612" y="56" text-anchor="middle" font-size="16" class="big" fill="#fff">1</text>
+        <rect x="672" y="20" width="104" height="44" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="724" y="38" text-anchor="middle" class="mut">Практикум</text><text x="724" y="56" text-anchor="middle" font-size="16" class="big mut">0</text>
+        <rect x="784" y="20" width="104" height="44" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="836" y="38" text-anchor="middle" class="mut">Акт и эффект</text><text x="836" y="56" text-anchor="middle" font-size="16" class="big mut">0</text>
+        <rect x="896" y="20" width="104" height="44" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="948" y="38" text-anchor="middle" class="mut">Лицензия</text><text x="948" y="56" text-anchor="middle" font-size="16" class="big mut">0</text>
+      </g>
+      <text x="0" y="100" font-size="12" class="mut">Отказ после демо: 2 (Паритет, Тетратранс). Три последних статуса пока пустые: ни один клиент не дошёл до практикума и акта с эффектом.</text>
+    </svg>
+  </div>
+  <div class="chart">
+    <h3>Сколько времени каждый клиент провёл с нами и где остановился</h3>
+    <svg viewBox="0 0 1000 612" role="img" aria-label="Хронология клиентов с 13 октября по 29 декабря: Секвойя 25 дней до договора, Легранд 3 дня до пилота, стоматологии 5 дней до теста, клиника Анны 8 дней до КП, Ламода 20 дней тишины, СВЭЛ 71 день в пресейле, Паритет отказ за 6 дней">
+      <line x1="170" y1="20" x2="170" y2="582" class="grid"/><text x="170" y="598" font-size="11" class="mut" text-anchor="middle">13.10</text><line x1="370" y1="20" x2="370" y2="582" class="grid"/><text x="370" y="598" font-size="11" class="mut" text-anchor="middle">1.11</text><line x1="517" y1="20" x2="517" y2="582" class="grid"/><text x="517" y="598" font-size="11" class="mut" text-anchor="middle">15.11</text><line x1="685" y1="20" x2="685" y2="582" class="grid"/><text x="685" y="598" font-size="11" class="mut" text-anchor="middle">1.12</text><line x1="833" y1="20" x2="833" y2="582" class="grid"/><text x="833" y="598" font-size="11" class="mut" text-anchor="middle">15.12</text><line x1="980" y1="20" x2="980" y2="582" class="grid"/><text x="980" y="598" font-size="11" class="mut" text-anchor="middle">29.12</text>
+      <text x="0" y="49" font-size="13">Секвойя</text><rect x="202" y="38" width="736" height="12" rx="6" fill="var(--forest)" opacity=".35"/><circle cx="202" cy="44" r="5" fill="var(--forest)"/><circle cx="422" cy="44" r="5" fill="var(--forest)"/><circle cx="465" cy="44" r="5" fill="var(--forest)"/><circle cx="496" cy="44" r="5" fill="var(--forest)"/><circle cx="612" cy="44" r="5" fill="var(--forest)"/><circle cx="791" cy="44" r="5" fill="var(--forest)"/><circle cx="938" cy="44" r="5" fill="var(--forest)"/><text x="202" y="32" font-size="10" class="mut" text-anchor="start">Знакомство</text><text x="938" y="32" font-size="10" class="mut" text-anchor="end">КП этап 1</text><text x="202" y="66" font-size="11" class="mut">25 дней до договора, 3 встречи · 45 дней и 22 встречи до КП на этап 1</text><text x="0" y="105" font-size="13">Легранд</text><rect x="833" y="94" width="31" height="12" rx="6" fill="var(--green)" opacity=".35"/><circle cx="833" cy="100" r="5" fill="var(--green)"/><circle cx="864" cy="100" r="5" fill="var(--green)"/><text x="833" y="88" font-size="10" class="mut" text-anchor="middle">Срыв</text><text x="864" y="88" font-size="10" class="mut" text-anchor="middle">Пилот согласован</text><text x="560" y="122" font-size="11" class="mut">3 дня до согласия на пилот · 11 дней ждём процессы</text><text x="0" y="161" font-size="13">Стоматологии</text><rect x="780" y="150" width="53" height="12" rx="6" fill="var(--green)" opacity=".35"/><circle cx="780" cy="156" r="5" fill="var(--green)"/><circle cx="833" cy="156" r="5" fill="var(--green)"/><text x="780" y="144" font-size="10" class="mut" text-anchor="middle">Демо</text><text x="833" y="144" font-size="10" class="mut" text-anchor="middle">Тест</text><text x="560" y="178" font-size="11" class="mut">5 дней до теста · 14 дней в тесте</text><text x="0" y="217" font-size="13">Клиника Анны</text><rect x="759" y="206" width="84" height="12" rx="6" fill="var(--green-soft)" opacity=".35"/><circle cx="759" cy="212" r="5" fill="var(--green-soft)"/><circle cx="843" cy="212" r="5" fill="var(--green-soft)"/><text x="759" y="200" font-size="10" class="mut" text-anchor="middle">Демо</text><text x="843" y="200" font-size="10" class="mut" text-anchor="middle">КП</text><text x="560" y="234" font-size="11" class="mut">8 дней до КП · 13 дней без ответа</text><text x="0" y="273" font-size="13">QSOFT / Teamly</text><rect x="770" y="262" width="63" height="12" rx="6" fill="var(--green-soft)" opacity=".35"/><circle cx="770" cy="268" r="5" fill="var(--green-soft)"/><circle cx="833" cy="268" r="5" fill="var(--green-soft)"/><text x="770" y="256" font-size="10" class="mut" text-anchor="middle">Знакомство</text><text x="833" y="256" font-size="10" class="mut" text-anchor="middle">Техвстреча</text><text x="560" y="290" font-size="11" class="mut">6 дней · ждут one-pager от нас</text><text x="0" y="329" font-size="13">Ламода</text><rect x="633" y="318" width="137" height="12" rx="6" fill="var(--lime)" opacity=".35"/><circle cx="633" cy="324" r="5" fill="var(--lime)"/><circle cx="770" cy="324" r="5" fill="var(--lime)"/><text x="633" y="312" font-size="10" class="mut" text-anchor="middle">Демо</text><text x="770" y="312" font-size="10" class="mut" text-anchor="middle">Дата-команда</text><text x="560" y="346" font-size="11" class="mut">13 дней между встречами · 20 дней тишины</text><text x="0" y="385" font-size="13">Большова</text><rect x="612" y="374" width="221" height="12" rx="6" fill="var(--lime)" opacity=".35"/><circle cx="612" cy="380" r="5" fill="var(--lime)"/><circle cx="685" cy="380" r="5" fill="var(--lime)"/><circle cx="833" cy="380" r="5" fill="var(--lime)"/><text x="612" y="368" font-size="10" class="mut" text-anchor="middle">Демо</text><text x="833" y="368" font-size="10" class="mut" text-anchor="middle">Анкета</text><text x="560" y="402" font-size="11" class="mut">21 день до анкеты · ждёт расчёт</text><text x="0" y="441" font-size="13">Фармкомплект</text><rect x="643" y="430" width="6" height="12" rx="6" fill="var(--lime)" opacity=".35"/><circle cx="643" cy="436" r="5" fill="var(--lime)"/><text x="643" y="424" font-size="10" class="mut" text-anchor="middle">Знакомство</text><text x="560" y="458" font-size="11" class="mut">32 дня: согласует задачи внутри, до января</text><text x="0" y="497" font-size="13">СВЭЛ</text><rect x="233" y="486" width="189" height="12" rx="6" fill="var(--stone)" opacity=".35"/><circle cx="233" cy="492" r="5" fill="var(--stone)"/><circle cx="422" cy="492" r="5" fill="var(--stone)"/><text x="233" y="480" font-size="10" class="mut" text-anchor="start">Визит</text><text x="422" y="480" font-size="10" class="mut" text-anchor="middle">Встреча</text><text x="233" y="514" font-size="11" class="mut">71 день в пресейле без решения</text><text x="0" y="553" font-size="13">Паритет</text><rect x="486" y="542" width="63" height="12" rx="6" fill="var(--warn)" opacity=".35"/><circle cx="486" cy="548" r="5" fill="var(--warn)"/><circle cx="549" cy="548" r="5" fill="var(--warn)"/><text x="486" y="536" font-size="10" class="mut" text-anchor="middle">Демо</text><text x="549" y="536" font-size="10" class="mut" text-anchor="middle">Отказ</text><text x="486" y="570" font-size="11" class="mut">6 дней до отказа: делают сами</text>
+    </svg>
+    <p class="note">Среднее по пяти компаниям, дошедшим до пилота, теста или КП: 10 дней от первой встречи. Единственный договор подписан за 25 дней с тёплым контактом. После КП или демо клиент молчит в среднем 15 дней, и мы не напоминаем.</p>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Скорость продаж</div><h2>Цикл до договора можно сжать с 25 дней до <em>14</em>, а до второго этапа — с 45 до 10</h2></div>
+  <div class="two">
+    <div class="chart">
+      <h3>Сейчас и целевой сценарий, дни</h3>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Сейчас: знакомство, 25 дней до договора, 45 дней до КП на этап 1, 15 дней тишины после КП. Цель: демо в день 0, сессия на данных на 7-й день, КП на 8-й, договор на 14-й, напоминание каждые 3 дня">
+        <g font-size="12">
+          <text x="0" y="22" class="mut">Сейчас</text>
+          <rect x="0" y="32" width="125" height="18" rx="4" fill="var(--warn)"/><text x="6" y="45" fill="#fff">до договора · 25</text>
+          <rect x="127" y="32" width="225" height="18" rx="4" fill="var(--warn-tint)"/><text x="133" y="45">до КП на этап 1 · 45 дней, 22 встречи</text>
+          <rect x="354" y="32" width="75" height="18" rx="4" fill="var(--stone)"/><text x="360" y="45" class="mut">тишина · 15</text>
+          <text x="0" y="92" class="mut">Цель</text>
+          <rect x="0" y="102" width="35" height="18" rx="4" fill="var(--forest)"/><text x="6" y="115" fill="#fff">демо</text>
+          <rect x="37" y="102" width="33" height="18" rx="4" fill="var(--green)"/><text x="43" y="115" fill="#fff">сессия</text>
+          <rect x="72" y="102" width="20" height="18" rx="4" fill="var(--green-soft)"/><text x="75" y="115" fill="#fff">КП</text>
+          <rect x="94" y="102" width="30" height="18" rx="4" fill="var(--lime)"/><text x="98" y="115">договор</text>
+          <text x="132" y="115" class="big">14 дней</text>
+          <text x="0" y="146" class="mut">День 0 демо на данных клиента · день 7 сессия с руководителями · день 8 КП по шаблону с ценой · день 14 договор.</text>
+          <text x="0" y="164" class="mut">После КП напоминание каждые 3 дня, не реже. Второй этап: КП готово к защите первого, 10 дней на решение.</text>
+        </g>
+        <line x1="0" y1="190" x2="520" y2="190" class="grid"/>
+        <text x="0" y="215" font-size="13"><tspan class="big">3</tspan> клиентские встречи до договора вместо 7 с клиентом и 18 внутри команды</text>
+        <text x="0" y="238" font-size="13"><tspan class="big">1 день</tspan> от анкеты до цены: формула лицензии от Литиума плюс шаблон КП</text>
+      </svg>
+    </div>
+    <div class="chart">
+      <h3>Что ускорит продажи</h3>
+      <div class="imp" style="grid-template-columns:1fr;gap:10px">
+        <div class="card hot" style="padding:12px 14px"><div class="k">1</div><p><b>Цена на следующий день после демо</b>Формула лицензии и шаблон КП. Сейчас Секвойя ждёт цену 7 недель.</p></div>
+        <div class="card hot" style="padding:12px 14px"><div class="k">2</div><p><b>Три встречи вместо пилота каждому</b>Демо, сессия на данных, КП. Бесплатный пилот оставить только платящим.</p></div>
+        <div class="card" style="padding:12px 14px"><div class="k">3</div><p><b>Напоминание через 3 дня</b>Клиника Анны, Ламода, Большова молчат 13–20 дней; никто не написал второй раз.</p></div>
+        <div class="card" style="padding:12px 14px"><div class="k">4</div><p><b>Деньги согласованы до встречи с клиентом</b>Распределение и цена внутри команды до КП, а не на созвоне в 97 минут.</p></div>
+        <div class="card" style="padding:12px 14px"><div class="k">5</div><p><b>Вход через мастер-класс сразу на платный этап</b>Один мастер-класс в месяц, с него прямое предложение этапа 1, без «демо-доступа на 7 дней».</p></div>
+        <div class="card" style="padding:12px 14px"><div class="k">6</div><p><b>Партнёры ведут первую встречу сами</b>Легранд прошёл за 3 дня, потому что Сафонова подготовила клиента. Дать партнёрам сценарий и КП-шаблон.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Деньги</div><h2>Первый договор покрывает <em>43 %</em> ФОТ команды за те же два месяца</h2></div>
   <div class="two">
     <div class="chart">
       <h3>Проект Секвойи, млн ₽</h3>
@@ -315,51 +383,67 @@ th{font:500 13px/1.2 var(--text);color:var(--muted);} tr:last-child td{border-bo
 </section>
 
 <section>
-  <div><div class="label">Экономика · модель</div><h2>Прибыль, а не зарплаты, начинается с <em>пятого клиента</em> или с <em>семи партнёров</em></h2>
-  <p class="note">Допущения модели, поправь любое: постоянные расходы команды 850 тыс. ₽ в месяц, 10,2 млн ₽ в год (Евгений 450, Джамиля 150, контент и PR 140, инструменты, сервер, юрист и бухгалтерия 110). Типовой клиент из прайса 13.12: работы 2,3 млн ₽ и лицензия 3,6 млн ₽ в год. Налог 7 % с оборота. Внедренцам 31 % работ, как в предложении по Секвойе.</p></div>
+  <div><div class="label">Экономика · модель</div><h2>Один проект кормит команду, второй даёт прибыль, <em>групповой практикум</em> делает её кратной</h2>
+  <p class="note">Данные от тебя: команда 4 человека, ФОТ 375 тыс. ₽ на человека, 1,5 млн ₽ в месяц. Мои допущения, поправь: прочие расходы 250 тыс. в месяц (контент, инструменты, юрист); проект это этап 1 на 4,8 млн ₽ за 2 месяца, из них 0,6 лицензия Литиума; групповой практикум 2,4 млн ₽ с компании за 8 недель; один модератор на 3 компании за 150 тыс. ₽ в месяц; налог 7 %.</p></div>
   <div class="two">
     <div class="chart">
-      <h3>Компания как интегратор: прибыль от числа клиентов в год</h3>
-      <svg viewBox="0 0 520 275" role="img" aria-label="Прибыль по числу клиентов: 0 клиентов минус 10,2 млн; 3 клиента минус 3,6; 5 клиентов плюс 0,8; 8 клиентов плюс 7,4; 10 клиентов плюс 11,8 млн. Точка безубыточности между четвёртым и пятым клиентом">
-        <g class="grid"><line x1="40" y1="140" x2="510" y2="140"/><line x1="40" y1="30" x2="510" y2="30" stroke-dasharray="3 4"/><line x1="40" y1="250" x2="510" y2="250" stroke-dasharray="3 4"/></g>
-        <text x="0" y="34" font-size="11" class="mut">+12</text><text x="0" y="144" font-size="11" class="mut">0</text><text x="0" y="254" font-size="11" class="mut">−12</text>
-        <polygon points="40,233 87,213 134,193 181,173 228,153 258,140 275,133 322,112 369,92 416,72 463,52 510,32 510,140 258,140" fill="var(--mint)"/>
-        <polygon points="40,233 87,213 134,193 181,173 228,153 258,140 40,140" fill="var(--warn-tint)"/>
-        <polyline points="40,233 87,213 134,193 181,173 228,153 275,133 322,112 369,92 416,72 463,52 510,32" fill="none" stroke="var(--forest)" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="258" cy="140" r="7" fill="var(--lime)" stroke="var(--forest)" stroke-width="2"/>
-        <text x="258" y="166" font-size="13" text-anchor="middle" class="big">4,6 клиента</text><text x="258" y="181" font-size="11" text-anchor="middle" class="mut">безубыточность</text>
-        <g font-size="11" text-anchor="middle" class="mut"><text x="40" y="268">0</text><text x="134" y="268">2</text><text x="228" y="268">4</text><text x="322" y="268">6</text><text x="416" y="268">8</text><text x="510" y="268">10 клиентов</text></g>
-        <text x="510" y="24" font-size="13" text-anchor="end" class="big" fill="var(--forest)">+11,8 млн при 10</text>
-        <text x="60" y="246" font-size="12" class="mut">−10,2 млн без клиентов</text>
+      <h3>Прибыль команды в месяц, млн ₽</h3>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Сценарии: сейчас Секвойя 1,3 млн за два месяца — минус 1,1 в месяц; один проект этапа 1 — плюс 0,2; два проекта параллельно — плюс 2,2; три проекта — плюс 4,1; практикум на 10 компаний — плюс 8,8; на 20 компаний — плюс 19,5">
+        <g class="grid"><line x1="150" y1="20" x2="150" y2="250"/></g>
+        <g font-size="13">
+          <text x="0" y="40">Сейчас: Секвойя</text><text x="0" y="55" font-size="11" class="mut">1,3 млн за 2 мес</text><rect x="129" y="30" width="21" height="22" rx="4" fill="var(--warn)"/><text x="158" y="46" class="big" fill="var(--warn)">−1,1</text>
+          <text x="0" y="86">1 проект</text><text x="0" y="101" font-size="11" class="mut">4,8 млн за 2 мес</text><rect x="150" y="76" width="4" height="22" rx="2" fill="var(--green-soft)"/><text x="162" y="92" class="big">+0,2</text>
+          <text x="0" y="132">2 проекта</text><text x="0" y="147" font-size="11" class="mut">параллельно</text><rect x="150" y="122" width="40" height="22" rx="4" fill="var(--green-soft)"/><text x="198" y="138" class="big">+2,2</text>
+          <text x="0" y="178">3 проекта</text><text x="0" y="193" font-size="11" class="mut">предел для 4 человек</text><rect x="150" y="168" width="75" height="22" rx="4" fill="var(--green)"/><text x="233" y="184" class="big">+4,1</text>
+          <text x="0" y="224">Практикум × 10</text><text x="0" y="239" font-size="11" class="mut">+ 4 модератора</text><rect x="150" y="214" width="160" height="22" rx="4" fill="var(--forest)"/><text x="318" y="230" class="big">+8,8</text>
+          <text x="0" y="270">Практикум × 20</text><text x="0" y="285" font-size="11" class="mut">+ 7 модераторов</text><rect x="150" y="260" width="355" height="22" rx="4" fill="var(--forest)"/><text x="510" y="255" text-anchor="end" class="big" fill="var(--forest)">+19,5</text>
+        </g>
       </svg>
-      <p class="note">На одном клиенте остаётся 2,2 млн ₽ в год: 1,48 млн с работ после налога и доли внедренцев плюс 0,72 млн как 20 % лицензии. Секвойя крупнее типового клиента: этап 1 на 4,8 млн даёт около 2,7 млн.</p>
+      <p class="note">Выручка за вычетом налога, ФОТ 1,5 млн, прочих 0,25 млн и модераторов. Доля лицензий 20 % сюда не входит: при 10 клиентах она добавляет ещё 0,6 млн в месяц, при 20 — 1,2.</p>
     </div>
     <div class="chart">
-      <h3>Сеть: доход от числа партнёров в год</h3>
-      <svg viewBox="0 0 520 275" role="img" aria-label="Доход сети по числу партнёров: при двух клиентах у каждого безубыточность на 6–7 партнёрах, при одном клиенте — на 11; при 20 партнёрах по два клиента плюс 21 млн">
-        <g class="grid"><line x1="40" y1="140" x2="510" y2="140"/><line x1="40" y1="30" x2="510" y2="30" stroke-dasharray="3 4"/><line x1="40" y1="195" x2="510" y2="195" stroke-dasharray="3 4"/></g>
-        <text x="0" y="34" font-size="11" class="mut">+24</text><text x="0" y="144" font-size="11" class="mut">0</text><text x="0" y="199" font-size="11" class="mut">−12</text>
-        <polyline points="40,187 134,170 228,152 322,135 416,118 510,101" fill="none" stroke="var(--green-soft)" stroke-width="3" stroke-dasharray="6 5"/>
-        <polyline points="40,187 134,158 228,129 322,100 416,71 510,42" fill="none" stroke="var(--forest)" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="192" cy="140" r="7" fill="var(--lime)" stroke="var(--forest)" stroke-width="2"/>
-        <circle cx="295" cy="140" r="7" fill="var(--surface)" stroke="var(--green-soft)" stroke-width="3"/>
-        <text x="192" y="108" font-size="13" text-anchor="middle" class="big">6,5 партнёра</text><text x="192" y="94" font-size="11" text-anchor="middle" class="mut">по 2 клиента у каждого</text>
-        <text x="300" y="166" font-size="13" text-anchor="middle" class="big">11 партнёров</text><text x="300" y="181" font-size="11" text-anchor="middle" class="mut">по 1 клиенту</text>
-        <text x="510" y="36" font-size="13" text-anchor="end" class="big" fill="var(--forest)">+21 млн при 20 × 2</text>
-        <text x="510" y="96" font-size="12" text-anchor="end" class="mut">+8,6 млн при 20 × 1</text>
-        <g font-size="11" text-anchor="middle" class="mut"><text x="40" y="268">0</text><text x="134" y="268">4</text><text x="228" y="268">8</text><text x="322" y="268">12</text><text x="416" y="268">16</text><text x="510" y="268">20 партнёров</text></g>
-        <text x="60" y="226" font-size="12" class="mut">−10,2 млн без партнёров</text>
+      <h3>ФОТ команды на одну компанию-клиента в месяц, тыс. ₽</h3>
+      <svg viewBox="0 0 520 300" role="img" aria-label="ФОТ на клиента: один проект 1500 тысяч, два 750, три 500, практикум на 10 компаний 150 плюс 60 модератор, на 20 компаний 75 плюс 53 модератор">
+        <g font-size="13">
+          <text x="0" y="40">1 проект</text><rect x="110" y="26" width="400" height="22" rx="4" fill="var(--warn)"/><text x="500" y="42" text-anchor="end" class="big" fill="#fff">1 500</text>
+          <text x="0" y="86">2 проекта</text><rect x="110" y="72" width="200" height="22" rx="4" fill="var(--green-soft)"/><text x="318" y="88" class="big">750</text>
+          <text x="0" y="132">3 проекта</text><rect x="110" y="118" width="133" height="22" rx="4" fill="var(--green)"/><text x="251" y="134" class="big">500</text>
+          <text x="0" y="178">Практикум × 10</text><rect x="110" y="164" width="40" height="22" rx="4" fill="var(--forest)"/><rect x="152" y="164" width="16" height="22" rx="4" fill="var(--lime)"/><text x="176" y="180" class="big">150 + 60</text>
+          <text x="0" y="224">Практикум × 20</text><rect x="110" y="210" width="20" height="22" rx="4" fill="var(--forest)"/><rect x="132" y="210" width="14" height="22" rx="4" fill="var(--lime)"/><text x="154" y="226" class="big">75 + 53</text>
+        </g>
+        <g font-size="12" transform="translate(110 262)"><rect width="12" height="12" rx="3" fill="var(--forest)"/><text x="18" y="11">команда 4 человека</text><rect x="190" width="12" height="12" rx="3" fill="var(--lime)"/><text x="208" y="11">модератор, 1 на 3 компании</text></g>
+        <text x="0" y="295" font-size="11" class="mut">При цене группового практикума 1,2 млн в месяц с компании ФОТ на клиента падает до 17 % выручки против 71 % сейчас.</text>
       </svg>
-      <p class="note">С каждого клиента партнёра сеть получает 0,64 млн ₽ в год: 10 % лицензии, 0,36 млн, и роялти 12 % с работ, 0,28 млн. С каждого партнёра ещё 0,3 млн подписки. Внедрение здесь делает партнёр, а не команда.</p>
     </div>
   </div>
-  <div class="tbl"><table>
-    <tr><th>Партнёр</th><th>С одного клиента в год</th><th>Расходы партнёра</th><th>Чистыми при 2 клиентах</th><th>Чтобы жить с сети, нужно</th></tr>
-    <tr><td>Интегратор</td><td class="n">2,7 млн ₽</td><td>подписка 0,3 млн, вступление 0,1, своя команда</td><td class="n">≈ 5 млн ₽</td><td>2–3 клиента в год</td></tr>
-    <tr><td>Агент</td><td class="n">0,59 млн ₽</td><td>только время</td><td class="n">≈ 1,2 млн ₽</td><td>5–8 клиентов, доход пассивный пока клиент платит</td></tr>
-    <tr><td>Амбассадор</td><td class="n">0,18 млн ₽</td><td>нет</td><td class="n">≈ 0,36 млн ₽</td><td>это бонус к основной работе, не доход</td></tr>
-  </table></div>
-  <p class="note">Интегратор: 88 % работ 2,0 млн и 20 % лицензии 0,72 млн. Агент: 10 % лицензии и 10 % работ. Амбассадор: 5 % лицензии за первые 12 месяцев. Расчёт на 200 партнёров от 13.12 сходится только если у половины из них есть хотя бы один платящий клиент.</p>
+  <div class="two">
+    <div class="chart">
+      <h3>Сеть: доход от числа партнёров в год</h3>
+      <svg viewBox="0 0 520 275" role="img" aria-label="Доход сети по числу партнёров: при двух клиентах у каждого безубыточность на 11 партнёрах, при одном клиенте — на 19; при 20 партнёрах по два клиента плюс 10,6 млн">
+        <g class="grid"><line x1="40" y1="140" x2="510" y2="140"/><line x1="40" y1="30" x2="510" y2="30" stroke-dasharray="3 4"/><line x1="40" y1="250" x2="510" y2="250" stroke-dasharray="3 4"/></g>
+        <text x="0" y="34" font-size="11" class="mut">+21</text><text x="0" y="144" font-size="11" class="mut">0</text><text x="0" y="254" font-size="11" class="mut">−21</text>
+        <polyline points="40,250 134,230 228,211 322,191 416,171 510,151" fill="none" stroke="var(--green-soft)" stroke-width="3" stroke-dasharray="6 5"/>
+        <polyline points="40,250 134,217 228,184 322,151 416,118 510,85" fill="none" stroke="var(--forest)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="353" cy="140" r="7" fill="var(--lime)" stroke="var(--forest)" stroke-width="2"/>
+        <text x="353" y="112" font-size="13" text-anchor="middle" class="big">13 партнёров</text><text x="353" y="98" font-size="11" text-anchor="middle" class="mut">по 2 клиента у каждого</text>
+        <text x="510" y="80" font-size="13" text-anchor="end" class="big" fill="var(--forest)">+10,6 млн при 20 × 2</text>
+        <text x="510" y="178" font-size="12" text-anchor="end" class="mut">по 1 клиенту: ноль только на 22 партнёрах</text>
+        <g font-size="11" text-anchor="middle" class="mut"><text x="40" y="268">0</text><text x="134" y="268">4</text><text x="228" y="268">8</text><text x="322" y="268">12</text><text x="416" y="268">16</text><text x="510" y="268">20 партнёров</text></g>
+        <text x="200" y="246" font-size="12" class="mut">−21 млн в год без партнёров: ФОТ и прочие</text>
+      </svg>
+      <p class="note">С каждого клиента партнёра сеть получает 0,64 млн ₽ в год: 10 % лицензии и роялти 12 % с работ. С партнёра ещё 0,3 млн подписки. Сеть сама не внедряет, поэтому её расходы это те же 1,75 млн в месяц на команду.</p>
+    </div>
+    <div class="chart">
+      <h3>Что зарабатывает партнёр</h3>
+      <div class="tbl" style="margin-top:4px"><table>
+        <tr><th>Партнёр</th><th>С клиента в год</th><th>Чистыми при 2 клиентах</th><th>Чтобы жить с сети</th></tr>
+        <tr><td>Интегратор</td><td class="n">2,7 млн ₽</td><td class="n">≈ 5 млн ₽</td><td>2–3 клиента в год</td></tr>
+        <tr><td>Агент</td><td class="n">0,59 млн ₽</td><td class="n">≈ 1,2 млн ₽</td><td>5–8 клиентов</td></tr>
+        <tr><td>Амбассадор</td><td class="n">0,18 млн ₽</td><td class="n">≈ 0,36 млн ₽</td><td>бонус, не доход</td></tr>
+      </table></div>
+      <p class="note">Интегратор: 88 % работ 2,0 млн и 20 % лицензии 0,72 млн, минус подписка 0,3 и вступление 0,1. Агент: 10 % лицензии и 10 % работ. Амбассадор: 5 % лицензии за первые 12 месяцев. Расчёт на 200 партнёров сходится, если у половины есть платящий клиент.</p>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -380,7 +464,7 @@ th{font:500 13px/1.2 var(--text);color:var(--muted);} tr:last-child td{border-bo
       <h3>Слабые</h3>
       <ul>
         <li><b>1</b><span>продажа за 11 недель, 25 встреч на сделку</span></li>
-        <li><b>5 %</b><span>маржа первого проекта: расходы 1,23 из 1,3 млн ₽</span></li>
+        <li><b>−1,1</b><span>млн ₽ в месяц: договор 1,3 млн за 2 месяца при ФОТ 1,5 млн в месяц</span></li>
         <li><b>0</b><span>подписанных документов: с Литиумом, с партнёрами, права на код</span></li>
         <li><b>6 нед.</b><span>без цен на лицензию от Литиума</span></li>
         <li><b>28 %</b><span>встреч вне Литиума: Сколково, Сборка, бренд</span></li>
