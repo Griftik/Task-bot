@@ -1,327 +1,355 @@
 <title>Итоги с Литиумом и план 2027</title>
-<meta name="claude:search" content="Отчёт команды интегратора за период работы с Литиумом с 13 октября по 29 декабря 2026 и план на 2027 год. Счётчики встреч, воронка клиентов, партнёры сети, что сделано и что не закрыто, цели и этапы 2027. Страница в стиле бренда Литиум Сеть, светлая, с диаграммами.">
+<meta name="claude:search" content="Визуальный отчёт команды интегратора за период работы с Литиумом с 13 октября по 29 декабря 2026 и план на 2027 год. Диаграммы встреч, воронка клиентов, деньги проекта, сильные и слабые стороны, предложения по улучшению, дорожная карта 2027 по кварталам. Светлая страница в стиле бренда Литиум Сеть.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-/* Раскладка: одна колонка 1040px, разделы с меткой сверху и заголовком, карточки без рамок на льняном фоне */
+/* Раскладка: лента разделов, в каждом метка, заголовок-утверждение и один график или сетка карточек. Слов мало, цифры крупно. */
 :root{
-  --linen:#F5F6EE; --surface:#FFFFFF; --ink:#1B1F1C; --muted:#5F6963; --line:#DCE2D6;
-  --emerald:#4C9A3C; --emerald-mid:#64A259; --emerald-tint:#D6E8D0; --forest:#2B613D;
-  --sand:#A8D94C; --sand-deep:#2B613D; --sand-tint:#F0F0E8; --stone:#E8ECE3; --lime-tint:#C9E994;
-  --panel:#204028; --panel2:#406848;
+  --bg:#F5F6EE; --surface:#FFFFFF; --ink:#1B1F1C; --muted:#5F6963; --line:#DCE2D6;
+  --green:#4C9A3C; --green-soft:#64A259; --mint:#D6E8D0; --forest:#2B613D;
+  --lime:#A8D94C; --lime-tint:#C9E994; --mist:#F0F0E8; --stone:#E8ECE3;
+  --panel:#204028; --panel2:#406848; --warn:#C47A2C; --warn-tint:#F6E7D3;
   --head:"Inter",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --linen:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
-  --emerald:#8FD07A; --emerald-mid:#6FB05F; --emerald-tint:#22311F; --forest:#A9DB92;
-  --sand:#B9E06A; --sand-deep:#CDEAA8; --sand-tint:#232A1F; --stone:#242C25; --lime-tint:#2E3F22; color-scheme:dark}}
+  --bg:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
+  --green:#8FD07A; --green-soft:#6FB05F; --mint:#22311F; --forest:#A9DB92;
+  --lime:#B9E06A; --lime-tint:#2E3F22; --mist:#1F2820; --stone:#242C25; --warn:#E0A061; --warn-tint:#33281B; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --linen:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
-  --emerald:#8FD07A; --emerald-mid:#6FB05F; --emerald-tint:#22311F; --forest:#A9DB92;
-  --sand:#B9E06A; --sand-deep:#CDEAA8; --sand-tint:#232A1F; --stone:#242C25; --lime-tint:#2E3F22; color-scheme:dark}
-body{background:var(--linen);color:var(--ink);font:16px/1.55 var(--text);margin:0;
+  --bg:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
+  --green:#8FD07A; --green-soft:#6FB05F; --mint:#22311F; --forest:#A9DB92;
+  --lime:#B9E06A; --lime-tint:#2E3F22; --mist:#1F2820; --stone:#242C25; --warn:#E0A061; --warn-tint:#33281B; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--text);margin:0;
   padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px;}
-h1,h2,h3{font-family:var(--head);letter-spacing:-0.02em;margin:0;text-wrap:balance;}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:700;}
-h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;}
-h3{font-size:19px;line-height:1.25;font-weight:700;}
-em{font-style:normal;color:var(--emerald);}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:60px;}
+h1,h2,h3{font-family:var(--head);letter-spacing:-0.02em;margin:0;text-wrap:balance;font-weight:700;}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;}
+h3{font-size:18px;line-height:1.25;}
+em{font-style:normal;color:var(--green);}
+p{margin:0;}
 .label{font:500 13px/1 var(--text);color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
 .label::after{content:"";width:28px;height:1px;background:var(--line);}
-.lede{font-size:18px;color:var(--muted);max-width:68ch;margin:14px 0 0;}
-p{margin:0;}
-.cover{background:linear-gradient(135deg,var(--surface) 0%,var(--sand-tint) 55%,var(--emerald-tint) 100%);border-radius:18px;padding:44px 44px 36px;position:relative;overflow:hidden;}
-.cover .text{position:relative;max-width:620px;}
-.rule{width:64px;height:6px;border-radius:3px;background:var(--sand);margin:22px 0 18px;}
+.note{color:var(--muted);font-size:13px;line-height:1.45;}
+section{display:flex;flex-direction:column;gap:20px;}
+.cover{background:linear-gradient(135deg,var(--surface) 0%,var(--mist) 55%,var(--mint) 100%);border-radius:18px;padding:44px;position:relative;overflow:hidden;}
+.cover .text{position:relative;max-width:600px;}
+.rule{width:64px;height:6px;border-radius:3px;background:var(--lime);margin:22px 0 18px;}
 .logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:-0.02em;color:var(--ink);}
 .logo .li{width:40px;height:40px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:20px;}
 .logo.small{font-size:16px;} .logo.small .li{width:28px;height:28px;font-size:14px;border-width:1.5px;border-radius:7px;}
 .logo.light,.logo.light .li{color:#fff;border-color:#fff;}
 .tiles{position:absolute;right:-30px;top:-20px;width:480px;height:360px;pointer-events:none;}
-.dark{background:linear-gradient(135deg,var(--panel),var(--panel2));color:#F2F6EE;border-radius:18px;padding:32px 36px;position:relative;overflow:hidden;}
-.dark h2,.dark .label{color:#F2F6EE;} .dark em{color:var(--lime-tint);} .dark .label::after{background:rgba(255,255,255,.3);}
-.dark ol{position:relative;} .dark .net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;}
-:root[data-theme="dark"] .dark,.dark{--muted:#C9D6C6;}
-.cover .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--muted);font-size:14px;}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px;color:var(--muted);font-size:14px;}
 .cover .meta b{color:var(--ink);font-weight:600;}
-section{display:flex;flex-direction:column;gap:22px;}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-.card{background:var(--surface);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0;}
-.card.tint{background:var(--emerald-tint);} .card.sand{background:var(--sand-tint);}
-.card.sand .what,.card.sand h3{color:var(--ink);}
-.num{font-family:var(--head);font-size:44px;line-height:1;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
-.num small{font-size:20px;color:var(--muted);font-weight:700;margin-left:4px;}
-.card .what{font-weight:600;} .card .how{color:var(--muted);font-size:14px;}
-.src{color:var(--muted);font-size:13px;}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden;}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
-th{font:500 13px/1.2 var(--text);color:var(--muted);}
-tr:last-child td{border-bottom:none;} td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
-tr.win td{background:var(--emerald-tint);font-weight:600;}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+.card{background:var(--surface);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.card.mint{background:var(--mint);} .card.mist{background:var(--mist);} .card.warn{background:var(--warn-tint);}
+.num{font-family:var(--head);font-size:46px;line-height:1;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
+.num small{font-size:20px;color:var(--muted);margin-left:4px;}
+.card.warn .num{color:var(--warn);}
+.card .what{font-weight:600;font-size:15px;} .card .how{color:var(--muted);font-size:13px;line-height:1.4;}
+.chart{background:var(--surface);border-radius:14px;padding:22px 24px 18px;min-width:0;}
+.chart h3{margin-bottom:14px;}
+.chart svg{width:100%;height:auto;display:block;overflow:visible;}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+svg text{font-family:var(--text);fill:var(--ink);}
+svg .mut{fill:var(--muted);} svg .big{font-family:var(--head);font-weight:700;}
+svg .grid{stroke:var(--line);stroke-width:1;}
+.sw{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.sw .card ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+.sw .card li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;font-size:15px;}
+.sw .card li b{font-family:var(--head);font-size:22px;line-height:1;color:var(--forest);font-variant-numeric:tabular-nums;min-width:56px;}
+.sw .card.warn li b{color:var(--warn);}
+.imp{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+.imp .card{flex-direction:row;gap:14px;align-items:flex-start;}
+.imp .k{width:34px;height:34px;border-radius:9px;background:var(--mint);color:var(--forest);font:700 15px/34px var(--head);text-align:center;flex-shrink:0;}
+.imp .card.hot .k{background:var(--lime-tint);}
+.imp p{font-size:15px;line-height:1.4;}
+.imp p b{display:block;font-family:var(--head);font-size:16px;margin-bottom:3px;}
+.dark{background:linear-gradient(135deg,var(--panel),var(--panel2));color:#F2F6EE;border-radius:18px;padding:32px 36px;position:relative;overflow:hidden;}
+.dark h2,.dark .label,.dark .note{color:#F2F6EE;} .dark em{color:var(--lime-tint);} .dark .label::after{background:rgba(255,255,255,.3);} .dark .note{opacity:.75;}
+.dark .net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5;}
+.dark .grid{position:relative;} .dark .card{background:rgba(255,255,255,.1);} .dark .card .what,.dark .card .how{color:#F2F6EE;} .dark .card .how{opacity:.75;} .dark .num{color:var(--lime-tint);}
 .tbl{overflow-x:auto;border-radius:14px;}
-.chip{display:inline-block;font:500 12px/1 var(--text);padding:5px 9px;border-radius:6px;background:var(--stone);color:var(--ink);white-space:nowrap;}
-.chip.ok{background:var(--emerald-tint);color:var(--emerald);} .chip.wait{background:var(--sand-tint);color:var(--sand-deep);}
-.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
-ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{min-width:0;}
-.bars{display:flex;flex-direction:column;gap:9px;}
-.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:15px;}
-.bar .track{height:14px;background:var(--stone);border-radius:4px;overflow:hidden;}
-.bar .fill{height:100%;background:var(--emerald);border-radius:0 4px 4px 0;}
-.bar .v{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);}
-.weeks{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;align-items:end;height:150px;}
-.weeks div{background:var(--emerald);border-radius:4px 4px 0 0;position:relative;}
-.weeks div.lo{background:var(--sand);}
-.weeks div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
-.wlab{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;margin-top:6px;}
-.timeline{display:flex;flex-direction:column;gap:0;}
-.ev{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);}
-.ev:last-child{border-bottom:none;}
-.ev .d{font-variant-numeric:tabular-nums;color:var(--emerald);font-weight:600;white-space:nowrap;}
-.plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
-.plan .card h3{margin-bottom:4px;} .plan .q{font:500 13px/1 var(--text);color:var(--emerald);}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden;}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font:500 13px/1.2 var(--text);color:var(--muted);} tr:last-child td{border-bottom:none;} td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--forest);}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;}
-
-@media (max-width:640px){.cover{padding:28px 20px;} .bar{grid-template-columns:110px 1fr 40px;} .weeks{height:110px;} .tiles{display:none;} .dark{padding:24px 20px;}}
-@media (prefers-reduced-motion:no-preference){.bar .fill{transition:width .4s ease;}}
+@media (max-width:640px){.cover{padding:28px 20px;} .tiles{display:none;} .dark{padding:24px 20px;} .num{font-size:38px;}}
 </style>
 
 <div class="wrap">
 
 <header class="cover">
-  <svg class="tiles" viewBox="0 0 560 420" aria-hidden="true">
+  <svg class="tiles" viewBox="0 0 480 360" aria-hidden="true">
     <defs>
-      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#C9E994" stop-opacity=".55"/></linearGradient>
-      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#64A259" stop-opacity=".55"/></linearGradient>
-      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#D6E8D0" stop-opacity=".6"/></linearGradient>
+      <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#C9E994" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#64A259" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#D6E8D0" stop-opacity=".6"/></linearGradient>
     </defs>
-    <g fill="none" stroke="#64A259" stroke-opacity=".35" stroke-width="1">
-      <path d="M40 300L300 150L560 300M120 360L380 210M200 80L460 230M300 40L560 190M160 230L420 380M60 150L320 0"/>
-    </g>
-    <g fill="#A8D94C"><circle cx="300" cy="150" r="4"/><circle cx="380" cy="210" r="4"/><circle cx="460" cy="230" r="4"/><circle cx="160" cy="230" r="4"/><circle cx="420" cy="380" r="3"/><circle cx="200" cy="80" r="3"/></g>
-    <g fill="#A8D94C" opacity=".35"><circle cx="300" cy="150" r="12"/><circle cx="380" cy="210" r="12"/><circle cx="460" cy="230" r="10"/></g>
-    <g transform="translate(300 150) skewX(-30) rotate(10)"><rect x="-90" y="-50" width="150" height="100" rx="14" fill="url(#g2)"/></g>
-    <g transform="translate(150 100) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g1)"/></g>
-    <g transform="translate(440 70) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g3)"/></g>
-    <g transform="translate(470 300) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g1)"/></g>
-    <g transform="translate(230 330) skewX(-30) rotate(10)"><rect x="-60" y="-35" width="100" height="70" rx="12" fill="url(#g3)"/></g>
+    <g fill="none" stroke="#64A259" stroke-opacity=".35" stroke-width="1"><path d="M20 260L260 120L480 250M100 320L340 180M160 60L400 200M260 20L480 150M120 200L360 340"/></g>
+    <g fill="#A8D94C"><circle cx="260" cy="120" r="4"/><circle cx="340" cy="180" r="4"/><circle cx="400" cy="200" r="4"/><circle cx="120" cy="200" r="4"/><circle cx="160" cy="60" r="3"/></g>
+    <g fill="#A8D94C" opacity=".35"><circle cx="260" cy="120" r="12"/><circle cx="340" cy="180" r="12"/><circle cx="400" cy="200" r="10"/></g>
+    <g transform="translate(260 120) skewX(-30) rotate(10)"><rect x="-80" y="-45" width="135" height="90" rx="14" fill="url(#t2)"/></g>
+    <g transform="translate(130 80) skewX(-30) rotate(10)"><rect x="-60" y="-35" width="105" height="70" rx="12" fill="url(#t1)"/></g>
+    <g transform="translate(390 60) skewX(-30) rotate(10)"><rect x="-60" y="-35" width="105" height="70" rx="12" fill="url(#t3)"/></g>
+    <g transform="translate(400 270) skewX(-30) rotate(10)"><rect x="-60" y="-35" width="105" height="70" rx="12" fill="url(#t1)"/></g>
+    <g transform="translate(200 290) skewX(-30) rotate(10)"><rect x="-50" y="-30" width="85" height="60" rx="12" fill="url(#t3)"/></g>
   </svg>
   <div class="text">
     <div class="logo"><span class="li">Li</span>Литиум Сеть</div>
     <div class="label" style="margin-top:34px">Отчёт команды · 13 октября — 29 декабря 2026</div>
-    <h1>Одиннадцать недель с Литиумом: <em>первый договор, схема сети, воронка из 15 компаний</em></h1>
+    <h1>Одиннадцать недель: <em>один договор, одна схема сети, пятнадцать компаний в воронке</em></h1>
     <div class="rule"></div>
-    <p class="lede">Что команда DT-Team сделала с момента знакомства с Литиумом 13 октября, что не закрыто к концу года и что предлагаем на 2027. Все цифры из реестра встреч, выжимок и договоров; где факта нет, так и написано.</p>
-    <div class="meta"><span><b>Команда:</b> Григорьев, Шакирова, Фоменко, Савенков</span><span><b>Со стороны Литиума:</b> Д. Голиков, С. Голиков, Жилин</span><span><b>Источник:</b> реестр встреч, 132 записи</span></div>
+    <div class="meta"><span><b>Команда:</b> Григорьев, Шакирова, Фоменко, Савенков</span><span><b>Литиум:</b> Д. Голиков, С. Голиков, Жилин</span><span><b>Данные:</b> реестр встреч, выжимки, договоры</span></div>
   </div>
 </header>
 
 <section>
-  <div><div class="label">Главные цифры периода</div><h2>Один договор на <em>1,3 млн ₽</em>, одна оплата, второй этап на 4,8 млн в работе</h2></div>
+  <div><div class="label">Главные цифры</div><h2>Продано на <em>1,3 млн ₽</em>, получено 0,65, на столе ещё 4,8</h2></div>
   <div class="grid">
-    <div class="card tint"><div class="num">1,3<small>млн ₽</small></div><div class="what">Договор с Секвойей, 10.11</div><div class="how">Пилот и проектирование перехода, 2 месяца. Первый платёж 650 тыс. получен 13.11, акт на второй — к сдаче этапа.</div></div>
-    <div class="card"><div class="num">4,8<small>млн ₽</small></div><div class="what">КП на первый этап практикума Секвойи</div><div class="how">Фикс с лицензией Литиума на 2 месяца плюс 20 % от эффекта за вычетом затрат на внедрение. Слайд готов 25.12, встреча с клиентом не назначена.</div></div>
-    <div class="card"><div class="num">132</div><div class="what">Встречи с записью и выжимкой</div><div class="how">С 13.10 по 25.12. Из них 75 по клиентам и Секвойе, 25 по партнёрам и устройству сети, 10 с командой Литиума.</div></div>
-    <div class="card"><div class="num">15</div><div class="what">Компаний в воронке</div><div class="how">1 платит, 2 горячих (Легранд, сеть стоматологий), 8 тёплых, 2 холодных, 2 отказа.</div></div>
-    <div class="card"><div class="num">12</div><div class="what">Партнёров в работе</div><div class="how">Интеграторы, агенты и амбассадоры от Владивостока до Испании. Ни один партнёрский договор не подписан.</div></div>
-    <div class="card sand"><div class="num" style="color:var(--sand-deep)">0</div><div class="what">Подписанных документов с Литиумом</div><div class="how">Соглашение о партнёрстве (редакции 20.10 и 11.11) не подписано. Схема сети 70/30 согласована на словах 16.12.</div></div>
+    <div class="card mint"><div class="num">1,3<small>млн ₽</small></div><div class="what">Договор с Секвойей</div><div class="how">10.11, первый платёж 650 тыс. 13.11</div></div>
+    <div class="card"><div class="num">4,8<small>млн ₽</small></div><div class="what">КП на этап 1</div><div class="how">Готово 25.12, встреча не назначена</div></div>
+    <div class="card"><div class="num">132</div><div class="what">Встречи с выжимкой</div><div class="how">95 из них по Литиуму</div></div>
+    <div class="card"><div class="num">15</div><div class="what">Компаний в воронке</div><div class="how">1 платит, 2 горячих</div></div>
+    <div class="card"><div class="num">12</div><div class="what">Партнёров</div><div class="how">Пришли сами, договоров нет</div></div>
+    <div class="card warn"><div class="num">0</div><div class="what">Подписанных документов с Литиумом</div><div class="how">Соглашение лежит с 20.10</div></div>
   </div>
 </section>
 
 <section>
-  <div><div class="label">Ритм работы</div><h2>Нагрузка выросла с 6 встреч в неделю в октябре до <em>20 в декабре</em></h2></div>
-  <div class="card">
-    <div class="weeks" role="img" aria-label="Число встреч по неделям с 12 октября по 21 декабря">
-      <div style="height:30%"><span>6</span></div><div style="height:30%"><span>6</span></div><div style="height:80%" class="lo"><span>16</span></div><div style="height:10%"><span>2</span></div><div style="height:65%"><span>13</span></div><div style="height:55%"><span>11</span></div><div style="height:95%"><span>19</span></div><div style="height:65%"><span>13</span></div><div style="height:100%"><span>21</span></div><div style="height:100%"><span>20</span></div><div style="height:25%"><span>5</span></div>
-    </div>
-    <div class="wlab"><span>12.10</span><span>19.10</span><span>26.10</span><span>2.11</span><span>9.11</span><span>16.11</span><span>23.11</span><span>30.11</span><span>7.12</span><span>14.12</span><span>21.12</span></div>
-    <p class="src" style="margin-top:12px">Неделя 26.10 бежевым: 11 из 16 встреч — модуль 1 программы «ИИ Шифт» в Сколково, не работа с Литиумом. Неделя 21.12 неполная: партнёрская сессия на Бали, записи клиентских встреч 23–24.12 не сделаны.</p>
-  </div>
+  <div><div class="label">Ритм</div><h2>Нагрузка выросла втрое, <em>72&nbsp;%</em> времени ушло на&nbsp;Литиум</h2></div>
   <div class="two">
-    <div class="card">
-      <h3>На что ушли встречи</h3>
-      <div class="bars">
-        <div class="bar"><span>Секвойя</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
-        <div class="bar"><span>Другие клиенты</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
-        <div class="bar"><span>Партнёры и сеть</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
-        <div class="bar"><span>Сколково</span><div class="track"><div class="fill" style="width:68%;background:var(--sand)"></div></div><span class="v">17</span></div>
-        <div class="bar"><span>Сборка</span><div class="track"><div class="fill" style="width:48%;background:var(--sand)"></div></div><span class="v">12</span></div>
-        <div class="bar"><span>Команда Литиума</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="v">10</span></div>
-        <div class="bar"><span>События</span><div class="track"><div class="fill" style="width:28%"></div></div><span class="v">7</span></div>
-        <div class="bar"><span>Личный бренд</span><div class="track"><div class="fill" style="width:32%;background:var(--sand)"></div></div><span class="v">8</span></div>
-        <div class="bar"><span>Внутренние</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="v">3</span></div>
-      </div>
-      <p class="src">Бежевым — направления вне работы с Литиумом. На один договор ушло 25 встреч по Секвойе, в среднем по две в неделю.</p>
+    <div class="chart">
+      <h3>Встречи по неделям</h3>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Встречи по неделям с 12 октября по 21 декабря: 6, 6, 16, 2, 13, 11, 19, 13, 21, 20, 5">
+        <g class="grid"><line x1="30" y1="190" x2="520" y2="190"/><line x1="30" y1="110" x2="520" y2="110" stroke-dasharray="3 4"/><line x1="30" y1="30" x2="520" y2="30" stroke-dasharray="3 4"/></g>
+        <text x="0" y="194" font-size="11" class="mut">0</text><text x="0" y="114" font-size="11" class="mut">10</text><text x="0" y="34" font-size="11" class="mut">20</text>
+        <g fill="var(--green)">
+          <rect x="40" y="142" width="34" height="48" rx="4"/><rect x="84" y="142" width="34" height="48" rx="4"/>
+          <rect x="128" y="62" width="34" height="128" rx="4" fill="var(--lime-tint)"/>
+          <rect x="172" y="174" width="34" height="16" rx="4"/><rect x="216" y="86" width="34" height="104" rx="4"/><rect x="260" y="102" width="34" height="88" rx="4"/>
+          <rect x="304" y="38" width="34" height="152" rx="4"/><rect x="348" y="86" width="34" height="104" rx="4"/>
+          <rect x="392" y="22" width="34" height="168" rx="4"/><rect x="436" y="30" width="34" height="160" rx="4"/><rect x="480" y="150" width="34" height="40" rx="4" fill="var(--lime-tint)"/>
+        </g>
+        <g font-size="12" text-anchor="middle" class="big"><text x="57" y="134">6</text><text x="101" y="134">6</text><text x="145" y="54" class="mut">16</text><text x="189" y="166">2</text><text x="233" y="78">13</text><text x="277" y="94">11</text><text x="321" y="30">19</text><text x="365" y="78">13</text><text x="409" y="14">21</text><text x="453" y="22">20</text><text x="497" y="142" class="mut">5</text></g>
+        <g font-size="10.5" text-anchor="middle" class="mut"><text x="57" y="208">12.10</text><text x="101" y="208">19.10</text><text x="145" y="208">26.10</text><text x="189" y="208">2.11</text><text x="233" y="208">9.11</text><text x="277" y="208">16.11</text><text x="321" y="208">23.11</text><text x="365" y="208">30.11</text><text x="409" y="208">7.12</text><text x="453" y="208">14.12</text><text x="497" y="208">21.12</text></g>
+        <text x="30" y="226" font-size="11" class="mut">Светлым: Сколково (26.10) и неполная неделя на Бали (21.12)</text>
+      </svg>
     </div>
-    <div class="card">
-      <h3>Кто участвовал</h3>
-      <div class="tbl"><table>
-        <tr><th>Участник</th><th>Встреч</th><th>Роль в периоде</th></tr>
-        <tr><td>Евгений Григорьев</td><td class="n">87</td><td>Продажи, партнёры, сессии с клиентами</td></tr>
-        <tr><td>Джамиля Шакирова</td><td class="n">68</td><td>Руководитель проекта Секвойи, партнёры, договоры</td></tr>
-        <tr><td>Алексей Фоменко</td><td class="n">54</td><td>Методика практикума, презентации</td></tr>
-        <tr><td>Дмитрий Голиков</td><td class="n">18</td><td>Схема сети, платформа, демо клиентам</td></tr>
-        <tr><td>Александр Савенков</td><td class="n">14</td><td>Сессия и КП Секвойи, с 8.12</td></tr>
-        <tr><td>Святослав Голиков</td><td class="n">12</td><td>Демо клиентам, онбординг партнёров</td></tr>
-        <tr><td>Владимир Жилин</td><td class="n">9</td><td>Договоры, партнёрская схема</td></tr>
-      </table></div>
-      <p class="src">Счёт по реестру встреч за весь период записи, с 9.09. Имена без фамилии в реестре к людям не приписаны.</p>
+    <div class="chart">
+      <h3>На что ушли 132 встречи</h3>
+      <svg viewBox="0 0 520 230" role="img" aria-label="Распределение встреч: Секвойя 25, другие клиенты 25, партнёры и сеть 25, команда Литиума 10, события 7, вне Литиума 40">
+        <g transform="translate(110 112)">
+          <circle r="78" fill="none" stroke="var(--stone)" stroke-width="30"/>
+          <circle r="78" fill="none" stroke="var(--forest)" stroke-width="30" stroke-dasharray="92.8 397.2" transform="rotate(-90)"/>
+          <circle r="78" fill="none" stroke="var(--green)" stroke-width="30" stroke-dasharray="92.8 397.2" transform="rotate(-21.8)"/>
+          <circle r="78" fill="none" stroke="var(--green-soft)" stroke-width="30" stroke-dasharray="92.8 397.2" transform="rotate(46.4)"/>
+          <circle r="78" fill="none" stroke="var(--lime)" stroke-width="30" stroke-dasharray="37.1 452.9" transform="rotate(114.5)"/>
+          <circle r="78" fill="none" stroke="var(--lime-tint)" stroke-width="30" stroke-dasharray="26 464" transform="rotate(141.8)"/>
+          <text y="-2" text-anchor="middle" font-size="30" class="big">72 %</text><text y="18" text-anchor="middle" font-size="11" class="mut">по Литиуму</text>
+        </g>
+        <g font-size="13" transform="translate(230 38)">
+          <rect y="-10" width="12" height="12" rx="3" fill="var(--forest)"/><text x="20" y="1">Секвойя</text><text x="280" y="1" text-anchor="end" class="big">25</text>
+          <rect y="22" width="12" height="12" rx="3" fill="var(--green)"/><text x="20" y="33">Другие клиенты</text><text x="280" y="33" text-anchor="end" class="big">25</text>
+          <rect y="54" width="12" height="12" rx="3" fill="var(--green-soft)"/><text x="20" y="65">Партнёры и сеть</text><text x="280" y="65" text-anchor="end" class="big">25</text>
+          <rect y="86" width="12" height="12" rx="3" fill="var(--lime)"/><text x="20" y="97">Команда Литиума</text><text x="280" y="97" text-anchor="end" class="big">10</text>
+          <rect y="118" width="12" height="12" rx="3" fill="var(--lime-tint)"/><text x="20" y="129">События</text><text x="280" y="129" text-anchor="end" class="big">7</text>
+          <rect y="150" width="12" height="12" rx="3" fill="var(--stone)"/><text x="20" y="161" class="mut">Сколково, Сборка, бренд</text><text x="280" y="161" text-anchor="end" class="big mut">40</text>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
 <section>
-  <div><div class="label">Хроника</div><h2>Что происходило <em>по неделям</em></h2></div>
-  <div class="card timeline">
-    <div class="ev"><span class="d">13.10</span><span>Первая встреча с Дмитрием Голиковым: демо Литиума, экономика, формат сотрудничества.</span></div>
-    <div class="ev"><span class="d">20.10</span><span>Проект «Соглашения Литиум»: Евгений как партнёр по коммерциализации, фикс 600 тыс. ₽ в месяц, опцион 7 %. Не подписано.</span></div>
-    <div class="ev"><span class="d">21.10</span><span>СВЭЛ (трансформаторы, Екатеринбург) — первый клиент, которому предложен Литиум. Методика к 27.10 не передана, клиент в пресейле до сих пор.</span></div>
-    <div class="ev"><span class="d">6.11</span><span>Первая продажа: Евгений Славиогло (Секвойя, аутстаффинг, оборот около 6 млрд ₽). Договор 10.11 на 1,3 млн ₽, оплата первой половины 13.11.</span></div>
-    <div class="ev"><span class="d">17–18.11</span><span>Старт партнёрской сети: Андрей (Испания), Тимур (Владивосток), Бочарова. Паритет и Тетратранс отказались от внедрения.</span></div>
-    <div class="ev"><span class="d">23.11</span><span>Смена модели продаж с Литиумом: вместо пилота каждому лиду — вебинар и коллективный практикум.</span></div>
-    <div class="ev"><span class="d">25.11</span><span>Открытая встреча «от процессов к управлению состоянием», около 10 участников. Ламода, Фармкомплект, Большова, Головенкова — первые демо.</span></div>
-    <div class="ev"><span class="d">4.12</span><span>Мастер-класс по корпоративному интеллекту: около 50 человек, 2 заявки на демо-доступ.</span></div>
-    <div class="ev"><span class="d">11.12</span><span>Сессия с Секвойей 4 ч 20 мин: рамка «корпоративный интеллект» принята, первая область — HR, следующий этап январь–февраль.</span></div>
-    <div class="ev"><span class="d">15.12</span><span>Литиум вернул компанию: Клиника Фомина вышла из капитала, ограничения на клиентов сняты. Решение переименовать ООО в «Литиум Сеть».</span></div>
-    <div class="ev"><span class="d">16.12</span><span>Схема сети согласована с Голиковым и Жилиным: лицензия 70 % Литиуму, до 30 % сети; из них интегратор 20 %, агент 10 %, амбассадор 5 %. Первая встреча партнёров сообщества.</span></div>
-    <div class="ev"><span class="d">17.12</span><span>Юрист Зубрилин: агентская модель вместо франшизы, цепочка без НДС. Главный риск — права на код Литиума не оформлены. Платформа сети показана, приёмки не было.</span></div>
-    <div class="ev"><span class="d">18.12</span><span>Легранд: договорённость о пилоте на 1–3 процессах, success fee. Процессы от клиента к 21.12 не пришли.</span></div>
-    <div class="ev"><span class="d">22–25.12</span><span>Секвойя: клиентская встреча, ИТ-встреча с Голиковым, два разбора. КП этапа 1 собрано, расчёт лицензий Литиумом не сделан.</span></div>
-  </div>
-</section>
-
-<section>
-  <div><div class="label">Воронка клиентов</div><h2>Из 15 компаний платит одна, две <em>готовы к пилоту</em></h2></div>
-  <div class="tbl"><table>
-    <tr><th>Компания</th><th>Статус</th><th>Где стоим</th><th>Следующий шаг</th></tr>
-    <tr class="win"><td>Секвойя</td><td><span class="chip ok">платит</span></td><td>Договор 1,3 млн ₽, сессия 11.12 прошла, КП этапа 1 на 4,8 млн ₽ готово</td><td>Встреча по КП, акт и счёт за первый этап</td></tr>
-    <tr><td>Легранд</td><td><span class="chip ok">горячий</span></td><td>18.12 согласие на пилот; Олег Огарев выбирает 3–5 процессов</td><td>Получить процессы, посчитать пилот 2–3 недели</td></tr>
-    <tr><td>Сеть стоматологий (Карташев)</td><td><span class="chip ok">горячий</span></td><td>Демо 10.12, подключение источников на тест</td><td>После теста — счёт</td></tr>
-    <tr><td>Клиника Анны (через Бочарову)</td><td><span class="chip wait">тёплый</span></td><td>КП отправлено 16.12: 200 тыс. ₽ внедрение + 150 тыс. ₽ в месяц</td><td>Ответ клиента до 24.12 не получен</td></tr>
-    <tr><td>Ламода</td><td><span class="chip wait">тёплый</span></td><td>Две встречи; 300 ТБ данных, наружу нельзя</td><td>Формат демо-доступа с Дмитрием</td></tr>
-    <tr><td>Фармкомплект</td><td><span class="chip wait">тёплый</span></td><td>Кулаковский согласует задачи с гендиректором</td><td>Опросник и цена в январе</td></tr>
-    <tr><td>СВЭЛ</td><td><span class="chip wait">тёплый</span></td><td>Пресейл с октября, «приносите, посмотрим»</td><td>Прямой вопрос о демо-доступе</td></tr>
-    <tr><td>QSOFT / Teamly</td><td><span class="chip wait">тёплый</span></td><td>Две встречи, ищут совместный пилот среди 1000 клиентов</td><td>One-pager с 15 кейсами Чеснокову</td></tr>
-    <tr><td>Стройкомпания (Н. Новгород), ДВФУ, Большова, Лемана Консалтинг</td><td><span class="chip wait">тёплые</span></td><td>По одной-двум встречам; ДВФУ упирается в реестр ПО</td><td>Материалы, расчёт по анкете</td></tr>
-    <tr><td>Welesgard, ювелирный дом</td><td><span class="chip">холодные</span></td><td>Анкеты не заполнены</td><td>Перевести в партнёры или закрыть</td></tr>
-    <tr><td>Паритет, Тетратранс</td><td><span class="chip">отказ</span></td><td>18.11: делают своими силами</td><td>Закрыть</td></tr>
-  </table></div>
-</section>
-
-<section>
-  <div><div class="label">Партнёрская сеть</div><h2>Двенадцать партнёров пришли сами, <em>условия им ещё не выданы</em></h2></div>
+  <div><div class="label">Воронка</div><h2>Из 15 компаний до договора дошла <em>одна</em>, и на неё ушло 25 встреч</h2></div>
   <div class="two">
-    <div class="card">
-      <h3>Кто в работе</h3>
-      <ul>
-        <li><b>Тимур Умаров (Владивосток)</b> — ДВФУ, ювелирный дом, клуб «Диалоги»; ждёт боевой доступ к платформе с 2.12.</li>
-        <li><b>Анастасия Сафонова</b> — привела Легранд, выступает в Барнауле с нашим вебинаром.</li>
-        <li><b>Чупин и Нестеров</b> — enterprise-промышленность; получили ответы на 16 вопросов, ждут материалы по безопасности.</li>
-        <li><b>Оксана Бочарова</b> — клиника Анны, первый тест схемы сети.</li>
-        <li><b>Крок, QSOFT/Teamly, Красовский (1С-КТ)</b> — крупные интеграторы, первые разговоры.</li>
-        <li><b>Ефим, Мария (автобизнес), главврач Дима, Стас и Сергей</b> — агенты и амбассадоры.</li>
-      </ul>
+    <div class="chart">
+      <h3>Клиенты по стадиям</h3>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Воронка: знакомство 15, демо или сессия 13, пилот или КП 4, договор 1, оплата 1">
+        <g font-size="13">
+          <rect x="0" y="6" width="520" height="34" rx="6" fill="var(--mint)"/><text x="14" y="28">Знакомство, первая встреча</text><text x="506" y="28" text-anchor="end" font-size="18" class="big">15</text>
+          <rect x="35" y="54" width="450" height="34" rx="6" fill="var(--lime-tint)"/><text x="49" y="76">Демо или сессия на данных</text><text x="471" y="76" text-anchor="end" font-size="18" class="big">13</text>
+          <rect x="120" y="102" width="280" height="34" rx="6" fill="var(--green-soft)"/><text x="134" y="124" fill="#fff">Пилот согласован или КП</text><text x="386" y="124" text-anchor="end" font-size="18" class="big" fill="#fff">4</text>
+          <rect x="190" y="150" width="140" height="34" rx="6" fill="var(--green)"/><text x="204" y="172" fill="#fff">Договор</text><text x="316" y="172" text-anchor="end" font-size="18" class="big" fill="#fff">1</text>
+          <rect x="190" y="198" width="140" height="34" rx="6" fill="var(--forest)"/><text x="204" y="220" fill="#fff">Оплата</text><text x="316" y="220" text-anchor="end" font-size="18" class="big" fill="#fff">1</text>
+        </g>
+        <text x="0" y="246" font-size="11" class="mut">Отказались двое: Паритет и Тетратранс, делают сами. Легранд, стоматологии, клиника Анны на стадии пилота.</text>
+      </svg>
     </div>
-    <div class="card">
-      <h3>Что уже оформлено</h3>
-      <ul>
-        <li>Схема распределения лицензии 70 / 30 и роли партнёров — согласована с Литиумом 16.12.</li>
-        <li>Агентская модель и цепочка без НДС — заключение юриста 17.12.</li>
-        <li>Прайс для клиентов, условия для партнёров, цепочка отчислений, разбор рисков — рабочие страницы 13–16.12.</li>
-        <li>Брендбук «Литиум Сеть» v5, два бренда (DT-Team и сеть) разведены.</li>
-        <li>Еженедельная встреча партнёров по средам, первая 16.12.</li>
-      </ul>
-      <p class="src">Нет: партнёрского договора, цен лицензии от Литиума (просим с 15.11), боевого доступа партнёрам, домена и почт сети.</p>
+    <div class="chart">
+      <h3>Встреч на одну сделку</h3>
+      <svg viewBox="0 0 520 250" role="img" aria-label="Секвойя: 25 встреч, 4 клиентских, 21 внутренняя; мастер-класс 4.12: 50 человек, 2 заявки">
+        <text x="0" y="40" font-size="58" class="big" fill="var(--forest)">25</text><text x="86" y="40" font-size="14">встреч по Секвойе</text><text x="86" y="58" font-size="13" class="mut">из них с клиентом 7, внутри команды 18</text>
+        <g transform="translate(0 78)">
+          <rect x="0" y="0" width="145" height="16" rx="4" fill="var(--green)"/><rect x="148" y="0" width="372" height="16" rx="4" fill="var(--stone)"/>
+          <text x="0" y="32" font-size="12">с клиентом · 7</text><text x="520" y="32" font-size="12" text-anchor="end" class="mut">внутренние · 18</text>
+        </g>
+        <text x="0" y="168" font-size="58" class="big" fill="var(--forest)">4 %</text><text x="118" y="168" font-size="14">заявок с мастер-класса 4.12</text><text x="118" y="186" font-size="13" class="mut">около 50 участников, 2 анкеты</text>
+        <g transform="translate(0 206)">
+          <rect x="0" y="0" width="520" height="16" rx="4" fill="var(--stone)"/><rect x="0" y="0" width="21" height="16" rx="4" fill="var(--green)"/>
+          <text x="0" y="32" font-size="12" class="mut">участники</text><text x="520" y="32" font-size="12" text-anchor="end" class="mut">заявки</text>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
 <section>
-  <div><div class="label">Методика и материалы</div><h2>Собран формат, который <em>продаётся без Евгения</em></h2></div>
-  <div class="grid">
-    <div class="card"><div class="what">Практикум 8 недель</div><div class="how">Алексей Фоменко: три команды на три процесса, четыре контрольные точки с руководством, защита на 8-й неделе. Из прошлых проектов 9 из 12 команд доходят до эффекта.</div></div>
-    <div class="card"><div class="what">Пять уровней пользователя и три этапа</div><div class="how">Рамка, которую приняла Секвойя 11.12: поиск, дашборды, расчёты, автоматизация, корпоративный интеллект; этапы практикум, пересборка, интеллект.</div></div>
-    <div class="card"><div class="what">Презентация-конструктор</div><div class="how">Собирается под клиента из блоков; прогон 18.12, клиентская версия 22.12. Ведут Савенков и Фоменко.</div></div>
-    <div class="card"><div class="what">Реестр встреч и выжимки</div><div class="how">142 встречи с 9.09 расшифрованы и разобраны; база знаний по людям, организациям, решениям собрана 29.11.</div></div>
-    <div class="card"><div class="what">Сколково «ИИ Шифт»</div><div class="how">Три модуля отмодерированы (29.10–1.11, 26–29.11, 17–20.12). Канал к ИТ-директорам и собственникам; договорённость продать модуль по онтологии Алексея.</div></div>
-    <div class="card"><div class="what">Колонка «2027 год для бизнеса»</div><div class="how">Первый драфт 24.12: главный вызов не ИИ, а руководители; позиция «архитектор компании».</div></div>
-  </div>
-</section>
-
-<section>
-  <div><div class="label">Честно о незакрытом</div><h2>Восемь вещей, без которых <em>2027 не начнётся</em></h2></div>
+  <div><div class="label">Деньги</div><h2>Первый проект закрывается <em>в ноль</em>: расходы 1,23 из 1,3 млн ₽</h2></div>
   <div class="two">
-    <div class="card sand">
-      <h3>На стороне Литиума</h3>
-      <ul>
-        <li>Права на код не оформлены: нужны договоры о разработке с четырьмя авторами, затем Роспатент и реестр ПО. Без реестра нет льгот и нет ДВФУ.</li>
-        <li>Цен на лицензию нет с 15.11: называлась вилка от 65 тыс. ₽ до 3 млн ₽ в месяц, формулы нет. Расчёт для Секвойи на 16 человек не взят в работу.</li>
-        <li>Боевой доступ партнёрам и команде: показ 17.12 вместо приёмки, Тимур ждёт с 2.12.</li>
-        <li>Кейс сравнения с Claude: Славиогло считает уровень гипотез низким, Голиков ждёт конкретный кейс.</li>
-      </ul>
+    <div class="chart">
+      <h3>Проект Секвойи, млн ₽</h3>
+      <svg viewBox="0 0 520 210" role="img" aria-label="Договор 1,3; получено 0,65; расходы по факту 1,23; остаток 0,07; КП этапа 1 4,8">
+        <g font-size="13">
+          <text x="0" y="22">Договор</text><rect x="150" y="8" width="100" height="20" rx="4" fill="var(--forest)"/><text x="258" y="22" class="big">1,30</text>
+          <text x="0" y="56">Получено</text><rect x="150" y="42" width="50" height="20" rx="4" fill="var(--green)"/><text x="208" y="56" class="big">0,65</text>
+          <text x="0" y="90">Расходы, факт</text><rect x="150" y="76" width="95" height="20" rx="4" fill="var(--warn)"/><text x="253" y="90" class="big">1,23</text>
+          <text x="0" y="124">Остаток</text><rect x="150" y="110" width="5" height="20" rx="2" fill="var(--lime)"/><text x="163" y="124" class="big">0,07</text>
+          <text x="0" y="158">КП этапа 1</text><rect x="150" y="144" width="369" height="20" rx="4" fill="var(--lime-tint)"/><text x="160" y="158" class="big" fill="var(--forest)">4,80</text>
+        </g>
+        <text x="0" y="200" font-size="11" class="mut">Расходы по P&amp;L 13.11; из них Литиуму 100 тыс. Второй платёж 650 тыс. ждёт акта.</text>
+      </svg>
     </div>
-    <div class="card sand">
-      <h3>На стороне команды</h3>
-      <ul>
-        <li>Соглашение с Литиумом не подписано с 20.10. Доля в сети, опцион и взаимные 7 % с выручки — на словах.</li>
-        <li>Акт и счёт за первый этап Секвойи (650 тыс. ₽) не выставлены; акт ПГС на 325 тыс. ₽ лежит с 15.11.</li>
-        <li>Партнёрский договор и ООО «Литиум Сеть»: юрист готов писать, схема и реквизиты от нас не отправлены.</li>
-        <li>Распределение 4,8 млн ₽ внутри команды Фоменко и Савенков увидели 25.12 впервые.</li>
-      </ul>
+    <div class="chart">
+      <h3>Как делим 4,8 млн ₽ по предложению 25.12</h3>
+      <svg viewBox="0 0 520 210" role="img" aria-label="Из 4,8 млн: налоги 7 процентов, лицензии Литиума 0,6, фонд развития, затем 31 процент Фоменко и Савенкову и 69 процентов DT-Team">
+        <g>
+          <rect x="0" y="20" width="36" height="34" rx="4" fill="var(--stone)"/><rect x="38" y="20" width="65" height="34" rx="4" fill="var(--lime-tint)"/><rect x="105" y="20" width="40" height="34" rx="4" fill="var(--mint)"/>
+          <rect x="147" y="20" width="116" height="34" rx="4" fill="var(--green-soft)"/><rect x="265" y="20" width="255" height="34" rx="4" fill="var(--forest)"/>
+        </g>
+        <g font-size="12">
+          <text x="0" y="74" class="mut">налоги 7 %</text><text x="38" y="92" class="mut">лицензии 0,6</text><text x="105" y="110" class="mut">фонд развития</text>
+          <text x="147" y="74">Фоменко и Савенков · 31 %</text><text x="265" y="92">DT-Team · 69 %</text>
+        </g>
+        <text x="0" y="150" font-size="14">Команда увидела эту схему 25.12 впервые.</text>
+        <text x="0" y="170" font-size="14">Доля интегратора от лицензий: предложено 10 % за год, Савенков просит 20 % бессрочно.</text>
+        <text x="0" y="200" font-size="11" class="mut">Решение не принято, обратная связь ожидается.</text>
+      </svg>
     </div>
   </div>
 </section>
 
 <section>
-  <div><div class="label">План на 2027 · предложение к обсуждению</div><h2>Сначала два доказанных кейса, потом <em>сеть на 200 партнёров</em></h2>
-  <p class="lede">Цели ниже взяты из рабочих документов декабря (расчёт сети на 200 партнёров, модель партнёра, схема отчислений). Это предложение команды, цифры утверждаем на встрече.</p></div>
-  <div class="plan">
-    <div class="card tint"><div class="q">Январь — март</div><h3>Доказать на двух клиентах</h3><ul>
-      <li>Секвойя: договор на этап 1 (4,8 млн ₽) до 20.01, старт практикума в феврале, защита эффекта к апрелю.</li>
-      <li>Легранд: пилот 2–3 недели на выбранных процессах, success fee.</li>
-      <li>Стоматологии Карташева и клиника Анны — первые лицензии через партнёров.</li>
-      <li>Юридика: договоры на код, заявка в реестр ПО, ООО «Литиум Сеть», партнёрский договор, подписанное соглашение Литиум — DT-Team.</li>
-      <li>Цены лицензии: формула от пользователей, источников и объёма — опубликована партнёрам.</li>
-    </ul></div>
-    <div class="card"><div class="q">Апрель — июнь</div><h3>Собрать первую волну партнёров</h3><ul>
-      <li>Первые 20 партнёров работают без вступительного взноса: лиды от платформы и общий первый кейс.</li>
-      <li>К 1 июня: 120–150 вступивших, 40 с первым договором.</li>
-      <li>Еженедельные встречи по средам, учебный стенд, сертификация внедренцев.</li>
-      <li>10 закрытых кейсов «было — стало» для материалов партнёрам.</li>
-      <li>Два события в месяц: открытая встреча и платный практикум.</li>
-    </ul></div>
-    <div class="card"><div class="q">Июль — декабрь</div><h3>Масштабировать</h3><ul>
-      <li>200 партнёров к сентябрю; кластеры: медицина, девелопмент, промышленность.</li>
-      <li>Средний чек клиента около 6 млн ₽ в год: работы 2,3 млн ₽ плюс лицензия 3,6 млн ₽.</li>
-      <li>Ежемесячный реестр и выплаты партнёрам до 10-го числа по схеме 70 / 10 / 20.</li>
-      <li>Литиуму нужны 5–7 млн ₽ в месяц на команду — проверить к июлю по факту лицензий.</li>
-      <li>Пересмотр долей сети и опциона — на пятом внедрении или 31.03.2027 по соглашению.</li>
-    </ul></div>
+  <div><div class="label">Партнёры и сеть</div><h2>Двенадцать партнёров за семь недель <em>без рекламы</em>, но ни одного с договором</h2></div>
+  <div class="two">
+    <div class="chart">
+      <h3>Когда приходили партнёры</h3>
+      <svg viewBox="0 0 520 190" role="img" aria-label="Партнёры по неделям: 17.11 два, 24.11 три, 1.12 два, 8.12 три, 15.12 два; всего 12, с договором 0">
+        <g class="grid"><line x1="0" y1="140" x2="520" y2="140"/></g>
+        <g fill="var(--green)">
+          <rect x="20" y="80" width="56" height="60" rx="4"/><rect x="120" y="50" width="56" height="90" rx="4"/><rect x="220" y="80" width="56" height="60" rx="4"/><rect x="320" y="50" width="56" height="90" rx="4"/><rect x="420" y="80" width="56" height="60" rx="4"/>
+        </g>
+        <g font-size="13" text-anchor="middle" class="big"><text x="48" y="72">2</text><text x="148" y="42">3</text><text x="248" y="72">2</text><text x="348" y="42">3</text><text x="448" y="72">2</text></g>
+        <g font-size="11" text-anchor="middle" class="mut"><text x="48" y="158">17.11</text><text x="148" y="158">24.11</text><text x="248" y="158">1.12</text><text x="348" y="158">8.12</text><text x="448" y="158">15.12</text></g>
+        <text x="0" y="184" font-size="11" class="mut">Интеграторы, агенты и амбассадоры от Владивостока до Испании; крупные: Крок, QSOFT, 1С-КТ</text>
+      </svg>
+    </div>
+    <div class="chart">
+      <h3>Что партнёры получили и чего ждут</h3>
+      <svg viewBox="0 0 520 190" role="img" aria-label="Получили: схему долей, еженедельную встречу, прайс и условия, брендбук. Ждут: договор, цены лицензии, боевой доступ, лиды">
+        <g font-size="13">
+          <text x="0" y="16" class="mut">Получили</text>
+          <rect x="0" y="26" width="250" height="26" rx="5" fill="var(--mint)"/><text x="10" y="44">Схема долей 70 / 30 · 16.12</text>
+          <rect x="0" y="58" width="250" height="26" rx="5" fill="var(--mint)"/><text x="10" y="76">Встречи по средам · с 16.12</text>
+          <rect x="0" y="90" width="250" height="26" rx="5" fill="var(--mint)"/><text x="10" y="108">Прайс и условия · 13.12</text>
+          <rect x="0" y="122" width="250" height="26" rx="5" fill="var(--mint)"/><text x="10" y="140">Брендбук и материалы · 16.12</text>
+          <text x="270" y="16" class="mut">Ждут</text>
+          <rect x="270" y="26" width="250" height="26" rx="5" fill="var(--warn-tint)"/><text x="280" y="44">Партнёрский договор</text>
+          <rect x="270" y="58" width="250" height="26" rx="5" fill="var(--warn-tint)"/><text x="280" y="76">Цены лицензии · с 15.11</text>
+          <rect x="270" y="90" width="250" height="26" rx="5" fill="var(--warn-tint)"/><text x="280" y="108">Боевой доступ · с 2.12</text>
+          <rect x="270" y="122" width="250" height="26" rx="5" fill="var(--warn-tint)"/><text x="280" y="140">Лиды от платформы</text>
+        </g>
+        <text x="0" y="184" font-size="11" class="mut">Модель партнёра 14.12: без двух клиентов от платформы в первый год партнёр уходит.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Разбор</div><h2>Сильные стороны и <em>слабые</em></h2></div>
+  <div class="sw">
+    <div class="card mint">
+      <h3>Сильные</h3>
+      <ul>
+        <li><b>24 дня</b><span>от знакомства с Литиумом до первой продажи</span></li>
+        <li><b>12</b><span>партнёров пришли сами, по рекомендациям и с событий</span></li>
+        <li><b>2 дня</b><span>переговоров до согласования схемы сети 70 / 30</span></li>
+        <li><b>8 нед.</b><span>готовый формат практикума, принят клиентом 11.12</span></li>
+        <li><b>132</b><span>встречи записаны и разобраны, решения не теряются</span></li>
+        <li><b>6</b><span>рабочих страниц: прайс, условия, схемы, бренд, КП</span></li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h3>Слабые</h3>
+      <ul>
+        <li><b>1</b><span>продажа за 11 недель, 25 встреч на сделку</span></li>
+        <li><b>5 %</b><span>маржа первого проекта: расходы 1,23 из 1,3 млн ₽</span></li>
+        <li><b>0</b><span>подписанных документов: с Литиумом, с партнёрами, права на код</span></li>
+        <li><b>6 нед.</b><span>без цен на лицензию от Литиума</span></li>
+        <li><b>28 %</b><span>встреч вне Литиума: Сколково, Сборка, бренд</span></li>
+        <li><b>97 мин</b><span>внутренний созвон о цене без решения; схема денег показана команде в последний момент</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Ещё две слабости без цифры: клиентские встречи 23–24.12 и день 2 партнёрской сессии не записаны; Славиогло сравнивает Литиум с Claude, и ответа на это у команды пока нет.</p>
+</section>
+
+<section>
+  <div><div class="label">Что менять</div><h2>Семь изменений <em>с января</em></h2></div>
+  <div class="imp">
+    <div class="card hot"><div class="k">1</div><p><b>Один ответственный за цену в Литиуме</b>Формула лицензии от пользователей, источников и объёма. Расчёт за один день по анкете.</p></div>
+    <div class="card hot"><div class="k">2</div><p><b>Юридика до 31 января</b>Соглашение Литиум и DT-Team, договоры на код, реестр ПО, ООО «Литиум Сеть», партнёрский договор.</p></div>
+    <div class="card"><div class="k">3</div><p><b>Внутренние созвоны 45 минут</b>Повестка заранее, решение в конце, цифры по деньгам команда видит до встречи, а не на ней.</p></div>
+    <div class="card"><div class="k">4</div><p><b>Продавать практикум, а не пилоты</b>Пилоты каждому лиду съели ноябрь. Вход через мастер-класс, дальше платный этап 1.</p></div>
+    <div class="card"><div class="k">5</div><p><b>Норма недели: 3 клиентские встречи, 1 КП</b>Сейчас на одну клиентскую приходится две внутренние. Перевернуть пропорцию.</p></div>
+    <div class="card"><div class="k">6</div><p><b>Первым 20 партнёрам лиды вместо взноса</b>Общий первый кейс и доля в нём. Взнос и подписка после 10 закрытых кейсов.</p></div>
+    <div class="card"><div class="k">7</div><p><b>Записывать все клиентские встречи</b>Без записи нет выжимки, задач и аргументов. Правило: нет записи, нет встречи.</p></div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">План 2027 · предложение</div><h2>Сначала два доказанных кейса, потом <em>сеть на 200 партнёров</em></h2></div>
+  <div class="chart">
+    <h3>Дорожная карта по кварталам</h3>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="Дорожная карта 2027 по кварталам: юридика в первом квартале, Секвойя этап 1 январь–апрель, Легранд пилот январь–февраль, первые 20 партнёров февраль–апрель, 120–150 партнёров к июню, 10 кейсов к июлю, 200 партнёров к сентябрю, кластеры с июля">
+      <g font-size="13" class="mut"><text x="300" y="16" text-anchor="middle">I квартал</text><text x="475" y="16" text-anchor="middle">II</text><text x="650" y="16" text-anchor="middle">III</text><text x="825" y="16" text-anchor="middle">IV</text></g>
+      <g class="grid"><line x1="212" y1="26" x2="212" y2="310"/><line x1="387" y1="26" x2="387" y2="310"/><line x1="562" y1="26" x2="562" y2="310"/><line x1="737" y1="26" x2="737" y2="310"/><line x1="912" y1="26" x2="912" y2="310"/></g>
+      <g font-size="14">
+        <text x="0" y="52">Юридика и договоры</text><rect x="212" y="38" width="116" height="20" rx="5" fill="var(--forest)"/><text x="336" y="52" font-size="12" class="mut">до 31.01 соглашение, до 31.03 реестр ПО</text>
+        <text x="0" y="92">Секвойя, этап 1</text><rect x="212" y="78" width="233" height="20" rx="5" fill="var(--green)"/><text x="453" y="92" font-size="12" class="mut">договор 4,8 млн ₽, защита эффекта к апрелю</text>
+        <text x="0" y="132">Легранд, пилот</text><rect x="212" y="118" width="116" height="20" rx="5" fill="var(--green)"/><text x="336" y="132" font-size="12" class="mut">2–3 недели, success fee</text>
+        <text x="0" y="172">Первые 20 партнёров</text><rect x="270" y="158" width="175" height="20" rx="5" fill="var(--green-soft)"/><text x="453" y="172" font-size="12" class="mut">без взноса, лиды и общий кейс</text>
+        <text x="0" y="212">Волна партнёров</text><rect x="387" y="198" width="233" height="20" rx="5" fill="var(--green-soft)"/><text x="628" y="212" font-size="12" class="mut">120–150 к июню, 40 с договором</text>
+        <text x="0" y="252">10 кейсов «было — стало»</text><rect x="328" y="238" width="292" height="20" rx="5" fill="var(--lime)"/><text x="628" y="252" font-size="12" class="mut">порог, после которого сеть продаётся за деньги</text>
+        <text x="0" y="292">200 партнёров, кластеры</text><rect x="562" y="278" width="350" height="20" rx="5" fill="var(--lime-tint)"/><text x="572" y="292" font-size="12">медицина · девелопмент · промышленность</text>
+      </g>
+    </svg>
   </div>
   <div class="tbl"><table>
     <tr><th>Показатель 2027</th><th>Цель</th><th>Откуда цифра</th></tr>
-    <tr><td>Клиентов на лицензии</td><td class="n">20–30</td><td>Из 1,5–2,5 тыс. компаний, готовых к перестройке; 6–10 % рынка средних и крупных</td></tr>
-    <tr><td>Партнёров с первым договором</td><td class="n">40 к июню, 80 к декабрю</td><td>Модель партнёра от 14.12: без двух клиентов от платформы партнёр не остаётся</td></tr>
-    <tr><td>Выручка работ команды и партнёров</td><td class="n">60–100 млн ₽</td><td>Чек работ 2,3 млн ₽ на клиента, часть проектов через партнёров</td></tr>
-    <tr><td>Лицензии Литиума в год</td><td class="n">70–100 млн ₽</td><td>3,6 млн ₽ на клиента в год; доля сети 30 %</td></tr>
-    <tr><td>Кейсов с подтверждённым эффектом</td><td class="n">10</td><td>Порог, после которого сеть продаётся за деньги, а не за долю</td></tr>
+    <tr><td>Клиентов на лицензии</td><td class="n">20–30</td><td>6–10 % из 1,5–2,5 тыс. компаний, готовых к перестройке</td></tr>
+    <tr><td>Партнёров с первым договором</td><td class="n">40 к июню · 80 к декабрю</td><td>Модель партнёра 14.12</td></tr>
+    <tr><td>Выручка работ, команда и партнёры</td><td class="n">60–100 млн ₽</td><td>Чек работ 2,3 млн ₽ на клиента</td></tr>
+    <tr><td>Лицензии Литиума за год</td><td class="n">70–100 млн ₽</td><td>3,6 млн ₽ на клиента, доля сети 30 %</td></tr>
+    <tr><td>Кейсов с подтверждённым эффектом</td><td class="n">10</td><td>Условие продажи сети за деньги</td></tr>
   </table></div>
-  <p class="src">Цель 6 млрд ₽ оборота за три года из расчёта 13.12 — 40–60 % доступного рынка; для сети, которой ещё нет, агрессивно. Защитимый ориентир 2–3 млрд ₽ к 2029 году.</p>
+  <p class="note">Цифры из рабочих расчётов 13–16.12. Ориентир 2–3 млрд ₽ оборота сети к 2029 году; 6 млрд за три года из расчёта 13.12 для сети, которой ещё нет, агрессивно.</p>
 </section>
 
 <section class="dark">
   <svg class="net" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#C9E994" stroke-opacity=".35" stroke-width="1"><path d="M0 220L260 90L520 240L780 60L1000 200M120 300L400 40M600 300L900 120"/></g><g fill="#C9E994"><circle cx="260" cy="90" r="4"/><circle cx="520" cy="240" r="4"/><circle cx="780" cy="60" r="4"/><circle cx="400" cy="40" r="3"/></g><g fill="#C9E994" opacity=".3"><circle cx="260" cy="90" r="14"/><circle cx="780" cy="60" r="12"/></g></svg>
   <div><div class="label">Что решаем на встрече</div><h2>Пять решений <em>до 15 января</em></h2></div>
-  <div>
-    <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;">
-      <li>Подписать соглашение Литиум — DT-Team в редакции 11.11 или зафиксировать новую: доля, опцион, взаимные проценты.</li>
-      <li>Литиум называет формулу цены лицензии и ответственного за расчёты для клиентов сети.</li>
-      <li>Запуск юридики: договоры о правах на код (5–7 рабочих дней), реестр ПО, ООО «Литиум Сеть», партнёрский договор.</li>
-      <li>Боевой доступ к платформе команде и первым пяти партнёрам с датой.</li>
-      <li>Цели 2027 из таблицы выше — принять или заменить своими цифрами.</li>
-    </ol>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><div class="what">Соглашение Литиум и DT-Team</div><div class="how">Подписать редакцию 11.11 или зафиксировать новую</div></div>
+    <div class="card"><div class="num">2</div><div class="what">Формула цены лицензии</div><div class="how">И ответственный за расчёты в Литиуме</div></div>
+    <div class="card"><div class="num">3</div><div class="what">Запуск юридики</div><div class="how">Права на код, реестр ПО, ООО «Литиум Сеть», партнёрский договор</div></div>
+    <div class="card"><div class="num">4</div><div class="what">Боевой доступ к платформе</div><div class="how">Команде и первым пяти партнёрам, с датой</div></div>
+    <div class="card"><div class="num">5</div><div class="what">Цели 2027</div><div class="how">Принять таблицу или заменить своими цифрами</div></div>
   </div>
 </section>
 
-<div class="foot"><div class="logo small"><span class="li">Li</span>Литиум Сеть</div><span>Подготовлено 29.12.2026 · источники: реестр встреч, выжимки, договоры, рабочие страницы 13–16.12</span></div>
+<div class="foot"><div class="logo small"><span class="li">Li</span>Литиум Сеть</div><span>Подготовлено 29.12.2026 · источники: реестр встреч, выжимки, договоры, P&amp;L 13.11, рабочие страницы 13–16.12</span></div>
 </div>
