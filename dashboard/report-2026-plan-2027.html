@@ -1,62 +1,76 @@
 <title>Итоги с Литиумом и план 2027</title>
 <meta name="claude:search" content="Отчёт команды интегратора за период работы с Литиумом с 13 октября по 29 декабря 2026 и план на 2027 год. Счётчики встреч, воронка клиентов, партнёры сети, что сделано и что не закрыто, цели и этапы 2027. Страница в стиле бренда Литиум Сеть, светлая, с диаграммами.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
 /* Раскладка: одна колонка 1040px, разделы с меткой сверху и заголовком, карточки без рамок на льняном фоне */
 :root{
-  --linen:#F6F4EF; --surface:#FFFFFF; --ink:#1C2925; --muted:#5E6B66; --line:#DDD9CF;
-  --emerald:#0E5A4B; --emerald-mid:#3F8A76; --emerald-tint:#DBEAE4;
-  --sand:#B8975A; --sand-deep:#7D602B; --sand-tint:#F2E9D8; --stone:#E9E6DD;
-  --head:"Wix Madefor Display",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;
+  --linen:#F5F6EE; --surface:#FFFFFF; --ink:#1B1F1C; --muted:#5F6963; --line:#DCE2D6;
+  --emerald:#4C9A3C; --emerald-mid:#64A259; --emerald-tint:#D6E8D0; --forest:#2B613D;
+  --sand:#A8D94C; --sand-deep:#2B613D; --sand-tint:#F0F0E8; --stone:#E8ECE3; --lime-tint:#C9E994;
+  --panel:#204028; --panel2:#406848;
+  --head:"Inter",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --linen:#15201C; --surface:#1D2A25; --ink:#EEF1EC; --muted:#A4B0AA; --line:#2E3D37;
-  --emerald:#7CC4AF; --emerald-mid:#5AA38E; --emerald-tint:#24352F; --sand:#C9AB74; --sand-deep:#D9BF8C; --sand-tint:#2F2A20; --stone:#242E2A; color-scheme:dark}}
+  --linen:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
+  --emerald:#8FD07A; --emerald-mid:#6FB05F; --emerald-tint:#22311F; --forest:#A9DB92;
+  --sand:#B9E06A; --sand-deep:#CDEAA8; --sand-tint:#232A1F; --stone:#242C25; --lime-tint:#2E3F22; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --linen:#15201C; --surface:#1D2A25; --ink:#EEF1EC; --muted:#A4B0AA; --line:#2E3D37;
-  --emerald:#7CC4AF; --emerald-mid:#5AA38E; --emerald-tint:#24352F; --sand:#C9AB74; --sand-deep:#D9BF8C; --sand-tint:#2F2A20; --stone:#242E2A; color-scheme:dark}
+  --linen:#141A15; --surface:#1C241D; --ink:#EEF2EA; --muted:#A3AFA5; --line:#2C362E;
+  --emerald:#8FD07A; --emerald-mid:#6FB05F; --emerald-tint:#22311F; --forest:#A9DB92;
+  --sand:#B9E06A; --sand-deep:#CDEAA8; --sand-tint:#232A1F; --stone:#242C25; --lime-tint:#2E3F22; color-scheme:dark}
 body{background:var(--linen);color:var(--ink);font:16px/1.55 var(--text);margin:0;
   padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
 .wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px;}
 h1,h2,h3{font-family:var(--head);letter-spacing:-0.02em;margin:0;text-wrap:balance;}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800;}
-h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800;}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:700;}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:700;}
 h3{font-size:19px;line-height:1.25;font-weight:700;}
 em{font-style:normal;color:var(--emerald);}
-.label{font:600 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.label{font:500 13px/1 var(--text);color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.label::after{content:"";width:28px;height:1px;background:var(--line);}
 .lede{font-size:18px;color:var(--muted);max-width:68ch;margin:14px 0 0;}
 p{margin:0;}
-.cover{background:var(--emerald-tint);border-radius:10px;padding:40px 40px 32px;position:relative;overflow:hidden;}
-.cover svg.cells{position:absolute;right:-20px;top:-20px;width:360px;height:360px;opacity:.5;pointer-events:none;}
+.cover{background:linear-gradient(135deg,var(--surface) 0%,var(--sand-tint) 55%,var(--emerald-tint) 100%);border-radius:18px;padding:44px 44px 36px;position:relative;overflow:hidden;}
+.cover .text{position:relative;max-width:620px;}
+.rule{width:64px;height:6px;border-radius:3px;background:var(--sand);margin:22px 0 18px;}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:-0.02em;color:var(--ink);}
+.logo .li{width:40px;height:40px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:20px;}
+.logo.small{font-size:16px;} .logo.small .li{width:28px;height:28px;font-size:14px;border-width:1.5px;border-radius:7px;}
+.logo.light,.logo.light .li{color:#fff;border-color:#fff;}
+.tiles{position:absolute;right:-30px;top:-20px;width:480px;height:360px;pointer-events:none;}
+.dark{background:linear-gradient(135deg,var(--panel),var(--panel2));color:#F2F6EE;border-radius:18px;padding:32px 36px;position:relative;overflow:hidden;}
+.dark h2,.dark .label{color:#F2F6EE;} .dark em{color:var(--lime-tint);} .dark .label::after{background:rgba(255,255,255,.3);}
+.dark ol{position:relative;} .dark .net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;}
+:root[data-theme="dark"] .dark,.dark{--muted:#C9D6C6;}
 .cover .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--muted);font-size:14px;}
 .cover .meta b{color:var(--ink);font-weight:600;}
-.cover img{height:32px;display:block;margin-bottom:26px;}
 section{display:flex;flex-direction:column;gap:22px;}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
-.card{background:var(--surface);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.card{background:var(--surface);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0;}
 .card.tint{background:var(--emerald-tint);} .card.sand{background:var(--sand-tint);}
-.num{font-family:var(--head);font-size:44px;line-height:1;font-weight:800;color:var(--emerald);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
+.card.sand .what,.card.sand h3{color:var(--ink);}
+.num{font-family:var(--head);font-size:44px;line-height:1;font-weight:700;color:var(--forest);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
 .num small{font-size:20px;color:var(--muted);font-weight:700;margin-left:4px;}
 .card .what{font-weight:600;} .card .how{color:var(--muted);font-size:14px;}
 .src{color:var(--muted);font-size:13px;}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:10px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden;}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
-th{font:600 12px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+th{font:500 13px/1.2 var(--text);color:var(--muted);}
 tr:last-child td{border-bottom:none;} td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
 tr.win td{background:var(--emerald-tint);font-weight:600;}
-.tbl{overflow-x:auto;border-radius:10px;}
-.chip{display:inline-block;font:600 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--stone);color:var(--ink);white-space:nowrap;}
+.tbl{overflow-x:auto;border-radius:14px;}
+.chip{display:inline-block;font:500 12px/1 var(--text);padding:5px 9px;border-radius:6px;background:var(--stone);color:var(--ink);white-space:nowrap;}
 .chip.ok{background:var(--emerald-tint);color:var(--emerald);} .chip.wait{background:var(--sand-tint);color:var(--sand-deep);}
 .two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
 ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{min-width:0;}
 .bars{display:flex;flex-direction:column;gap:9px;}
 .bar{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:15px;}
 .bar .track{height:14px;background:var(--stone);border-radius:4px;overflow:hidden;}
-.bar .fill{height:100%;background:var(--emerald-mid);border-radius:0 4px 4px 0;}
+.bar .fill{height:100%;background:var(--emerald);border-radius:0 4px 4px 0;}
 .bar .v{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);}
 .weeks{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;align-items:end;height:150px;}
-.weeks div{background:var(--emerald-mid);border-radius:4px 4px 0 0;position:relative;}
+.weeks div{background:var(--emerald);border-radius:4px 4px 0 0;position:relative;}
 .weeks div.lo{background:var(--sand);}
 .weeks div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
 .wlab{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;margin-top:6px;}
@@ -65,24 +79,41 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{mi
 .ev:last-child{border-bottom:none;}
 .ev .d{font-variant-numeric:tabular-nums;color:var(--emerald);font-weight:600;white-space:nowrap;}
 .plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
-.plan .card h3{margin-bottom:4px;} .plan .q{font:600 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--sand-deep);}
+.plan .card h3{margin-bottom:4px;} .plan .q{font:500 13px/1 var(--text);color:var(--emerald);}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;}
-.foot img{height:24px;}
-@media (max-width:640px){.cover{padding:28px 20px;} .bar{grid-template-columns:110px 1fr 40px;} .weeks{height:110px;} .cover svg.cells{display:none;}}
+
+@media (max-width:640px){.cover{padding:28px 20px;} .bar{grid-template-columns:110px 1fr 40px;} .weeks{height:110px;} .tiles{display:none;} .dark{padding:24px 20px;}}
 @media (prefers-reduced-motion:no-preference){.bar .fill{transition:width .4s ease;}}
 </style>
 
 <div class="wrap">
 
 <header class="cover">
-  <svg class="cells" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="var(--emerald-mid)" stroke-width="1.2">
-    <g opacity=".7"><path d="M60 40l40 24v48l-40 24-40-24V64z"/><path d="M140 88l40 24v48l-40 24-40-24v-48z"/><path d="M220 40l40 24v48l-40 24-40-24V64z"/><path d="M300 88l40 24v48l-40 24-40-24v-48z"/><path d="M60 136l40 24v48l-40 24-40-24v-48z"/><path d="M220 136l40 24v48l-40 24-40-24v-48z"/><path d="M140 184l40 24v48l-40 24-40-24v-48z"/><path d="M300 184l40 24v48l-40 24-40-24v-48z"/><path d="M60 232l40 24v48l-40 24-40-24v-48z"/><path d="M220 232l40 24v48l-40 24-40-24v-48z"/></g>
+  <svg class="tiles" viewBox="0 0 560 420" aria-hidden="true">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#C9E994" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#64A259" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#D6E8D0" stop-opacity=".6"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="#64A259" stroke-opacity=".35" stroke-width="1">
+      <path d="M40 300L300 150L560 300M120 360L380 210M200 80L460 230M300 40L560 190M160 230L420 380M60 150L320 0"/>
+    </g>
+    <g fill="#A8D94C"><circle cx="300" cy="150" r="4"/><circle cx="380" cy="210" r="4"/><circle cx="460" cy="230" r="4"/><circle cx="160" cy="230" r="4"/><circle cx="420" cy="380" r="3"/><circle cx="200" cy="80" r="3"/></g>
+    <g fill="#A8D94C" opacity=".35"><circle cx="300" cy="150" r="12"/><circle cx="380" cy="210" r="12"/><circle cx="460" cy="230" r="10"/></g>
+    <g transform="translate(300 150) skewX(-30) rotate(10)"><rect x="-90" y="-50" width="150" height="100" rx="14" fill="url(#g2)"/></g>
+    <g transform="translate(150 100) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g1)"/></g>
+    <g transform="translate(440 70) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g3)"/></g>
+    <g transform="translate(470 300) skewX(-30) rotate(10)"><rect x="-70" y="-40" width="120" height="80" rx="12" fill="url(#g1)"/></g>
+    <g transform="translate(230 330) skewX(-30) rotate(10)"><rect x="-60" y="-35" width="100" height="70" rx="12" fill="url(#g3)"/></g>
   </svg>
-  <img src="litium-set-logo.png" alt="Литиум Сеть">
-  <div class="label">Отчёт команды · 13 октября — 29 декабря 2026</div>
-  <h1>Одиннадцать недель с Литиумом: <em>первый договор, схема сети, воронка из 15 компаний</em></h1>
-  <p class="lede">Что команда DT-Team сделала с момента знакомства с Литиумом 13 октября, что не закрыто к концу года и что предлагаем на 2027. Все цифры из реестра встреч, выжимок и договоров; где факта нет, так и написано.</p>
-  <div class="meta"><span><b>Команда:</b> Григорьев, Шакирова, Фоменко, Савенков</span><span><b>Со стороны Литиума:</b> Д. Голиков, С. Голиков, Жилин</span><span><b>Источник:</b> реестр встреч, 132 записи</span></div>
+  <div class="text">
+    <div class="logo"><span class="li">Li</span>Литиум Сеть</div>
+    <div class="label" style="margin-top:34px">Отчёт команды · 13 октября — 29 декабря 2026</div>
+    <h1>Одиннадцать недель с Литиумом: <em>первый договор, схема сети, воронка из 15 компаний</em></h1>
+    <div class="rule"></div>
+    <p class="lede">Что команда DT-Team сделала с момента знакомства с Литиумом 13 октября, что не закрыто к концу года и что предлагаем на 2027. Все цифры из реестра встреч, выжимок и договоров; где факта нет, так и написано.</p>
+    <div class="meta"><span><b>Команда:</b> Григорьев, Шакирова, Фоменко, Савенков</span><span><b>Со стороны Литиума:</b> Д. Голиков, С. Голиков, Жилин</span><span><b>Источник:</b> реестр встреч, 132 записи</span></div>
+  </div>
 </header>
 
 <section>
@@ -278,9 +309,10 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{mi
   <p class="src">Цель 6 млрд ₽ оборота за три года из расчёта 13.12 — 40–60 % доступного рынка; для сети, которой ещё нет, агрессивно. Защитимый ориентир 2–3 млрд ₽ к 2029 году.</p>
 </section>
 
-<section>
+<section class="dark">
+  <svg class="net" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#C9E994" stroke-opacity=".35" stroke-width="1"><path d="M0 220L260 90L520 240L780 60L1000 200M120 300L400 40M600 300L900 120"/></g><g fill="#C9E994"><circle cx="260" cy="90" r="4"/><circle cx="520" cy="240" r="4"/><circle cx="780" cy="60" r="4"/><circle cx="400" cy="40" r="3"/></g><g fill="#C9E994" opacity=".3"><circle cx="260" cy="90" r="14"/><circle cx="780" cy="60" r="12"/></g></svg>
   <div><div class="label">Что решаем на встрече</div><h2>Пять решений <em>до 15 января</em></h2></div>
-  <div class="card">
+  <div>
     <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;">
       <li>Подписать соглашение Литиум — DT-Team в редакции 11.11 или зафиксировать новую: доля, опцион, взаимные проценты.</li>
       <li>Литиум называет формулу цены лицензии и ответственного за расчёты для клиентов сети.</li>
@@ -291,5 +323,5 @@ ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{mi
   </div>
 </section>
 
-<div class="foot"><img src="litium-set-logo.png" alt="Литиум Сеть"><span>Подготовлено 29.12.2026 · источники: реестр встреч, выжимки, договоры, рабочие страницы 13–16.12</span></div>
+<div class="foot"><div class="logo small"><span class="li">Li</span>Литиум Сеть</div><span>Подготовлено 29.12.2026 · источники: реестр встреч, выжимки, договоры, рабочие страницы 13–16.12</span></div>
 </div>
