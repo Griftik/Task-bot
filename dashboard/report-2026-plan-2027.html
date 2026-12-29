@@ -1,0 +1,295 @@
+<title>Итоги с Литиумом и план 2027</title>
+<meta name="claude:search" content="Отчёт команды интегратора за период работы с Литиумом с 13 октября по 29 декабря 2026 и план на 2027 год. Счётчики встреч, воронка клиентов, партнёры сети, что сделано и что не закрыто, цели и этапы 2027. Страница в стиле бренда Литиум Сеть, светлая, с диаграммами.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Раскладка: одна колонка 1040px, разделы с меткой сверху и заголовком, карточки без рамок на льняном фоне */
+:root{
+  --linen:#F6F4EF; --surface:#FFFFFF; --ink:#1C2925; --muted:#5E6B66; --line:#DDD9CF;
+  --emerald:#0E5A4B; --emerald-mid:#3F8A76; --emerald-tint:#DBEAE4;
+  --sand:#B8975A; --sand-deep:#7D602B; --sand-tint:#F2E9D8; --stone:#E9E6DD;
+  --head:"Wix Madefor Display",system-ui,sans-serif; --text:"Golos Text",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --linen:#15201C; --surface:#1D2A25; --ink:#EEF1EC; --muted:#A4B0AA; --line:#2E3D37;
+  --emerald:#7CC4AF; --emerald-mid:#5AA38E; --emerald-tint:#24352F; --sand:#C9AB74; --sand-deep:#D9BF8C; --sand-tint:#2F2A20; --stone:#242E2A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --linen:#15201C; --surface:#1D2A25; --ink:#EEF1EC; --muted:#A4B0AA; --line:#2E3D37;
+  --emerald:#7CC4AF; --emerald-mid:#5AA38E; --emerald-tint:#24352F; --sand:#C9AB74; --sand-deep:#D9BF8C; --sand-tint:#2F2A20; --stone:#242E2A; color-scheme:dark}
+body{background:var(--linen);color:var(--ink);font:16px/1.55 var(--text);margin:0;
+  padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px;}
+h1,h2,h3{font-family:var(--head);letter-spacing:-0.02em;margin:0;text-wrap:balance;}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800;}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800;}
+h3{font-size:19px;line-height:1.25;font-weight:700;}
+em{font-style:normal;color:var(--emerald);}
+.label{font:600 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.lede{font-size:18px;color:var(--muted);max-width:68ch;margin:14px 0 0;}
+p{margin:0;}
+.cover{background:var(--emerald-tint);border-radius:10px;padding:40px 40px 32px;position:relative;overflow:hidden;}
+.cover svg.cells{position:absolute;right:-20px;top:-20px;width:360px;height:360px;opacity:.5;pointer-events:none;}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--muted);font-size:14px;}
+.cover .meta b{color:var(--ink);font-weight:600;}
+.cover img{height:32px;display:block;margin-bottom:26px;}
+section{display:flex;flex-direction:column;gap:22px;}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.card{background:var(--surface);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.card.tint{background:var(--emerald-tint);} .card.sand{background:var(--sand-tint);}
+.num{font-family:var(--head);font-size:44px;line-height:1;font-weight:800;color:var(--emerald);font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
+.num small{font-size:20px;color:var(--muted);font-weight:700;margin-left:4px;}
+.card .what{font-weight:600;} .card .how{color:var(--muted);font-size:14px;}
+.src{color:var(--muted);font-size:13px;}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border-radius:10px;overflow:hidden;}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font:600 12px/1.2 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+tr:last-child td{border-bottom:none;} td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
+tr.win td{background:var(--emerald-tint);font-weight:600;}
+.tbl{overflow-x:auto;border-radius:10px;}
+.chip{display:inline-block;font:600 11px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:4px;background:var(--stone);color:var(--ink);white-space:nowrap;}
+.chip.ok{background:var(--emerald-tint);color:var(--emerald);} .chip.wait{background:var(--sand-tint);color:var(--sand-deep);}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;} li{min-width:0;}
+.bars{display:flex;flex-direction:column;gap:9px;}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;font-size:15px;}
+.bar .track{height:14px;background:var(--stone);border-radius:4px;overflow:hidden;}
+.bar .fill{height:100%;background:var(--emerald-mid);border-radius:0 4px 4px 0;}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);}
+.weeks{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;align-items:end;height:150px;}
+.weeks div{background:var(--emerald-mid);border-radius:4px 4px 0 0;position:relative;}
+.weeks div.lo{background:var(--sand);}
+.weeks div span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.wlab{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center;margin-top:6px;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);}
+.ev:last-child{border-bottom:none;}
+.ev .d{font-variant-numeric:tabular-nums;color:var(--emerald);font-weight:600;white-space:nowrap;}
+.plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.plan .card h3{margin-bottom:4px;} .plan .q{font:600 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--sand-deep);}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px;}
+.foot img{height:24px;}
+@media (max-width:640px){.cover{padding:28px 20px;} .bar{grid-template-columns:110px 1fr 40px;} .weeks{height:110px;} .cover svg.cells{display:none;}}
+@media (prefers-reduced-motion:no-preference){.bar .fill{transition:width .4s ease;}}
+</style>
+
+<div class="wrap">
+
+<header class="cover">
+  <svg class="cells" viewBox="0 0 360 360" aria-hidden="true" fill="none" stroke="var(--emerald-mid)" stroke-width="1.2">
+    <g opacity=".7"><path d="M60 40l40 24v48l-40 24-40-24V64z"/><path d="M140 88l40 24v48l-40 24-40-24v-48z"/><path d="M220 40l40 24v48l-40 24-40-24V64z"/><path d="M300 88l40 24v48l-40 24-40-24v-48z"/><path d="M60 136l40 24v48l-40 24-40-24v-48z"/><path d="M220 136l40 24v48l-40 24-40-24v-48z"/><path d="M140 184l40 24v48l-40 24-40-24v-48z"/><path d="M300 184l40 24v48l-40 24-40-24v-48z"/><path d="M60 232l40 24v48l-40 24-40-24v-48z"/><path d="M220 232l40 24v48l-40 24-40-24v-48z"/></g>
+  </svg>
+  <img src="litium-set-logo.png" alt="Литиум Сеть">
+  <div class="label">Отчёт команды · 13 октября — 29 декабря 2026</div>
+  <h1>Одиннадцать недель с Литиумом: <em>первый договор, схема сети, воронка из 15 компаний</em></h1>
+  <p class="lede">Что команда DT-Team сделала с момента знакомства с Литиумом 13 октября, что не закрыто к концу года и что предлагаем на 2027. Все цифры из реестра встреч, выжимок и договоров; где факта нет, так и написано.</p>
+  <div class="meta"><span><b>Команда:</b> Григорьев, Шакирова, Фоменко, Савенков</span><span><b>Со стороны Литиума:</b> Д. Голиков, С. Голиков, Жилин</span><span><b>Источник:</b> реестр встреч, 132 записи</span></div>
+</header>
+
+<section>
+  <div><div class="label">Главные цифры периода</div><h2>Один договор на <em>1,3 млн ₽</em>, одна оплата, второй этап на 4,8 млн в работе</h2></div>
+  <div class="grid">
+    <div class="card tint"><div class="num">1,3<small>млн ₽</small></div><div class="what">Договор с Секвойей, 10.11</div><div class="how">Пилот и проектирование перехода, 2 месяца. Первый платёж 650 тыс. получен 13.11, акт на второй — к сдаче этапа.</div></div>
+    <div class="card"><div class="num">4,8<small>млн ₽</small></div><div class="what">КП на первый этап практикума Секвойи</div><div class="how">Фикс с лицензией Литиума на 2 месяца плюс 20 % от эффекта за вычетом затрат на внедрение. Слайд готов 25.12, встреча с клиентом не назначена.</div></div>
+    <div class="card"><div class="num">132</div><div class="what">Встречи с записью и выжимкой</div><div class="how">С 13.10 по 25.12. Из них 75 по клиентам и Секвойе, 25 по партнёрам и устройству сети, 10 с командой Литиума.</div></div>
+    <div class="card"><div class="num">15</div><div class="what">Компаний в воронке</div><div class="how">1 платит, 2 горячих (Легранд, сеть стоматологий), 8 тёплых, 2 холодных, 2 отказа.</div></div>
+    <div class="card"><div class="num">12</div><div class="what">Партнёров в работе</div><div class="how">Интеграторы, агенты и амбассадоры от Владивостока до Испании. Ни один партнёрский договор не подписан.</div></div>
+    <div class="card sand"><div class="num" style="color:var(--sand-deep)">0</div><div class="what">Подписанных документов с Литиумом</div><div class="how">Соглашение о партнёрстве (редакции 20.10 и 11.11) не подписано. Схема сети 70/30 согласована на словах 16.12.</div></div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Ритм работы</div><h2>Нагрузка выросла с 6 встреч в неделю в октябре до <em>20 в декабре</em></h2></div>
+  <div class="card">
+    <div class="weeks" role="img" aria-label="Число встреч по неделям с 12 октября по 21 декабря">
+      <div style="height:30%"><span>6</span></div><div style="height:30%"><span>6</span></div><div style="height:80%" class="lo"><span>16</span></div><div style="height:10%"><span>2</span></div><div style="height:65%"><span>13</span></div><div style="height:55%"><span>11</span></div><div style="height:95%"><span>19</span></div><div style="height:65%"><span>13</span></div><div style="height:100%"><span>21</span></div><div style="height:100%"><span>20</span></div><div style="height:25%"><span>5</span></div>
+    </div>
+    <div class="wlab"><span>12.10</span><span>19.10</span><span>26.10</span><span>2.11</span><span>9.11</span><span>16.11</span><span>23.11</span><span>30.11</span><span>7.12</span><span>14.12</span><span>21.12</span></div>
+    <p class="src" style="margin-top:12px">Неделя 26.10 бежевым: 11 из 16 встреч — модуль 1 программы «ИИ Шифт» в Сколково, не работа с Литиумом. Неделя 21.12 неполная: партнёрская сессия на Бали, записи клиентских встреч 23–24.12 не сделаны.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <h3>На что ушли встречи</h3>
+      <div class="bars">
+        <div class="bar"><span>Секвойя</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
+        <div class="bar"><span>Другие клиенты</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
+        <div class="bar"><span>Партнёры и сеть</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">25</span></div>
+        <div class="bar"><span>Сколково</span><div class="track"><div class="fill" style="width:68%;background:var(--sand)"></div></div><span class="v">17</span></div>
+        <div class="bar"><span>Сборка</span><div class="track"><div class="fill" style="width:48%;background:var(--sand)"></div></div><span class="v">12</span></div>
+        <div class="bar"><span>Команда Литиума</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="v">10</span></div>
+        <div class="bar"><span>События</span><div class="track"><div class="fill" style="width:28%"></div></div><span class="v">7</span></div>
+        <div class="bar"><span>Личный бренд</span><div class="track"><div class="fill" style="width:32%;background:var(--sand)"></div></div><span class="v">8</span></div>
+        <div class="bar"><span>Внутренние</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="v">3</span></div>
+      </div>
+      <p class="src">Бежевым — направления вне работы с Литиумом. На один договор ушло 25 встреч по Секвойе, в среднем по две в неделю.</p>
+    </div>
+    <div class="card">
+      <h3>Кто участвовал</h3>
+      <div class="tbl"><table>
+        <tr><th>Участник</th><th>Встреч</th><th>Роль в периоде</th></tr>
+        <tr><td>Евгений Григорьев</td><td class="n">87</td><td>Продажи, партнёры, сессии с клиентами</td></tr>
+        <tr><td>Джамиля Шакирова</td><td class="n">68</td><td>Руководитель проекта Секвойи, партнёры, договоры</td></tr>
+        <tr><td>Алексей Фоменко</td><td class="n">54</td><td>Методика практикума, презентации</td></tr>
+        <tr><td>Дмитрий Голиков</td><td class="n">18</td><td>Схема сети, платформа, демо клиентам</td></tr>
+        <tr><td>Александр Савенков</td><td class="n">14</td><td>Сессия и КП Секвойи, с 8.12</td></tr>
+        <tr><td>Святослав Голиков</td><td class="n">12</td><td>Демо клиентам, онбординг партнёров</td></tr>
+        <tr><td>Владимир Жилин</td><td class="n">9</td><td>Договоры, партнёрская схема</td></tr>
+      </table></div>
+      <p class="src">Счёт по реестру встреч за весь период записи, с 9.09. Имена без фамилии в реестре к людям не приписаны.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Хроника</div><h2>Что происходило <em>по неделям</em></h2></div>
+  <div class="card timeline">
+    <div class="ev"><span class="d">13.10</span><span>Первая встреча с Дмитрием Голиковым: демо Литиума, экономика, формат сотрудничества.</span></div>
+    <div class="ev"><span class="d">20.10</span><span>Проект «Соглашения Литиум»: Евгений как партнёр по коммерциализации, фикс 600 тыс. ₽ в месяц, опцион 7 %. Не подписано.</span></div>
+    <div class="ev"><span class="d">21.10</span><span>СВЭЛ (трансформаторы, Екатеринбург) — первый клиент, которому предложен Литиум. Методика к 27.10 не передана, клиент в пресейле до сих пор.</span></div>
+    <div class="ev"><span class="d">6.11</span><span>Первая продажа: Евгений Славиогло (Секвойя, аутстаффинг, оборот около 6 млрд ₽). Договор 10.11 на 1,3 млн ₽, оплата первой половины 13.11.</span></div>
+    <div class="ev"><span class="d">17–18.11</span><span>Старт партнёрской сети: Андрей (Испания), Тимур (Владивосток), Бочарова. Паритет и Тетратранс отказались от внедрения.</span></div>
+    <div class="ev"><span class="d">23.11</span><span>Смена модели продаж с Литиумом: вместо пилота каждому лиду — вебинар и коллективный практикум.</span></div>
+    <div class="ev"><span class="d">25.11</span><span>Открытая встреча «от процессов к управлению состоянием», около 10 участников. Ламода, Фармкомплект, Большова, Головенкова — первые демо.</span></div>
+    <div class="ev"><span class="d">4.12</span><span>Мастер-класс по корпоративному интеллекту: около 50 человек, 2 заявки на демо-доступ.</span></div>
+    <div class="ev"><span class="d">11.12</span><span>Сессия с Секвойей 4 ч 20 мин: рамка «корпоративный интеллект» принята, первая область — HR, следующий этап январь–февраль.</span></div>
+    <div class="ev"><span class="d">15.12</span><span>Литиум вернул компанию: Клиника Фомина вышла из капитала, ограничения на клиентов сняты. Решение переименовать ООО в «Литиум Сеть».</span></div>
+    <div class="ev"><span class="d">16.12</span><span>Схема сети согласована с Голиковым и Жилиным: лицензия 70 % Литиуму, до 30 % сети; из них интегратор 20 %, агент 10 %, амбассадор 5 %. Первая встреча партнёров сообщества.</span></div>
+    <div class="ev"><span class="d">17.12</span><span>Юрист Зубрилин: агентская модель вместо франшизы, цепочка без НДС. Главный риск — права на код Литиума не оформлены. Платформа сети показана, приёмки не было.</span></div>
+    <div class="ev"><span class="d">18.12</span><span>Легранд: договорённость о пилоте на 1–3 процессах, success fee. Процессы от клиента к 21.12 не пришли.</span></div>
+    <div class="ev"><span class="d">22–25.12</span><span>Секвойя: клиентская встреча, ИТ-встреча с Голиковым, два разбора. КП этапа 1 собрано, расчёт лицензий Литиумом не сделан.</span></div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Воронка клиентов</div><h2>Из 15 компаний платит одна, две <em>готовы к пилоту</em></h2></div>
+  <div class="tbl"><table>
+    <tr><th>Компания</th><th>Статус</th><th>Где стоим</th><th>Следующий шаг</th></tr>
+    <tr class="win"><td>Секвойя</td><td><span class="chip ok">платит</span></td><td>Договор 1,3 млн ₽, сессия 11.12 прошла, КП этапа 1 на 4,8 млн ₽ готово</td><td>Встреча по КП, акт и счёт за первый этап</td></tr>
+    <tr><td>Легранд</td><td><span class="chip ok">горячий</span></td><td>18.12 согласие на пилот; Олег Огарев выбирает 3–5 процессов</td><td>Получить процессы, посчитать пилот 2–3 недели</td></tr>
+    <tr><td>Сеть стоматологий (Карташев)</td><td><span class="chip ok">горячий</span></td><td>Демо 10.12, подключение источников на тест</td><td>После теста — счёт</td></tr>
+    <tr><td>Клиника Анны (через Бочарову)</td><td><span class="chip wait">тёплый</span></td><td>КП отправлено 16.12: 200 тыс. ₽ внедрение + 150 тыс. ₽ в месяц</td><td>Ответ клиента до 24.12 не получен</td></tr>
+    <tr><td>Ламода</td><td><span class="chip wait">тёплый</span></td><td>Две встречи; 300 ТБ данных, наружу нельзя</td><td>Формат демо-доступа с Дмитрием</td></tr>
+    <tr><td>Фармкомплект</td><td><span class="chip wait">тёплый</span></td><td>Кулаковский согласует задачи с гендиректором</td><td>Опросник и цена в январе</td></tr>
+    <tr><td>СВЭЛ</td><td><span class="chip wait">тёплый</span></td><td>Пресейл с октября, «приносите, посмотрим»</td><td>Прямой вопрос о демо-доступе</td></tr>
+    <tr><td>QSOFT / Teamly</td><td><span class="chip wait">тёплый</span></td><td>Две встречи, ищут совместный пилот среди 1000 клиентов</td><td>One-pager с 15 кейсами Чеснокову</td></tr>
+    <tr><td>Стройкомпания (Н. Новгород), ДВФУ, Большова, Лемана Консалтинг</td><td><span class="chip wait">тёплые</span></td><td>По одной-двум встречам; ДВФУ упирается в реестр ПО</td><td>Материалы, расчёт по анкете</td></tr>
+    <tr><td>Welesgard, ювелирный дом</td><td><span class="chip">холодные</span></td><td>Анкеты не заполнены</td><td>Перевести в партнёры или закрыть</td></tr>
+    <tr><td>Паритет, Тетратранс</td><td><span class="chip">отказ</span></td><td>18.11: делают своими силами</td><td>Закрыть</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div><div class="label">Партнёрская сеть</div><h2>Двенадцать партнёров пришли сами, <em>условия им ещё не выданы</em></h2></div>
+  <div class="two">
+    <div class="card">
+      <h3>Кто в работе</h3>
+      <ul>
+        <li><b>Тимур Умаров (Владивосток)</b> — ДВФУ, ювелирный дом, клуб «Диалоги»; ждёт боевой доступ к платформе с 2.12.</li>
+        <li><b>Анастасия Сафонова</b> — привела Легранд, выступает в Барнауле с нашим вебинаром.</li>
+        <li><b>Чупин и Нестеров</b> — enterprise-промышленность; получили ответы на 16 вопросов, ждут материалы по безопасности.</li>
+        <li><b>Оксана Бочарова</b> — клиника Анны, первый тест схемы сети.</li>
+        <li><b>Крок, QSOFT/Teamly, Красовский (1С-КТ)</b> — крупные интеграторы, первые разговоры.</li>
+        <li><b>Ефим, Мария (автобизнес), главврач Дима, Стас и Сергей</b> — агенты и амбассадоры.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Что уже оформлено</h3>
+      <ul>
+        <li>Схема распределения лицензии 70 / 30 и роли партнёров — согласована с Литиумом 16.12.</li>
+        <li>Агентская модель и цепочка без НДС — заключение юриста 17.12.</li>
+        <li>Прайс для клиентов, условия для партнёров, цепочка отчислений, разбор рисков — рабочие страницы 13–16.12.</li>
+        <li>Брендбук «Литиум Сеть» v5, два бренда (DT-Team и сеть) разведены.</li>
+        <li>Еженедельная встреча партнёров по средам, первая 16.12.</li>
+      </ul>
+      <p class="src">Нет: партнёрского договора, цен лицензии от Литиума (просим с 15.11), боевого доступа партнёрам, домена и почт сети.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Методика и материалы</div><h2>Собран формат, который <em>продаётся без Евгения</em></h2></div>
+  <div class="grid">
+    <div class="card"><div class="what">Практикум 8 недель</div><div class="how">Алексей Фоменко: три команды на три процесса, четыре контрольные точки с руководством, защита на 8-й неделе. Из прошлых проектов 9 из 12 команд доходят до эффекта.</div></div>
+    <div class="card"><div class="what">Пять уровней пользователя и три этапа</div><div class="how">Рамка, которую приняла Секвойя 11.12: поиск, дашборды, расчёты, автоматизация, корпоративный интеллект; этапы практикум, пересборка, интеллект.</div></div>
+    <div class="card"><div class="what">Презентация-конструктор</div><div class="how">Собирается под клиента из блоков; прогон 18.12, клиентская версия 22.12. Ведут Савенков и Фоменко.</div></div>
+    <div class="card"><div class="what">Реестр встреч и выжимки</div><div class="how">142 встречи с 9.09 расшифрованы и разобраны; база знаний по людям, организациям, решениям собрана 29.11.</div></div>
+    <div class="card"><div class="what">Сколково «ИИ Шифт»</div><div class="how">Три модуля отмодерированы (29.10–1.11, 26–29.11, 17–20.12). Канал к ИТ-директорам и собственникам; договорённость продать модуль по онтологии Алексея.</div></div>
+    <div class="card"><div class="what">Колонка «2027 год для бизнеса»</div><div class="how">Первый драфт 24.12: главный вызов не ИИ, а руководители; позиция «архитектор компании».</div></div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">Честно о незакрытом</div><h2>Восемь вещей, без которых <em>2027 не начнётся</em></h2></div>
+  <div class="two">
+    <div class="card sand">
+      <h3>На стороне Литиума</h3>
+      <ul>
+        <li>Права на код не оформлены: нужны договоры о разработке с четырьмя авторами, затем Роспатент и реестр ПО. Без реестра нет льгот и нет ДВФУ.</li>
+        <li>Цен на лицензию нет с 15.11: называлась вилка от 65 тыс. ₽ до 3 млн ₽ в месяц, формулы нет. Расчёт для Секвойи на 16 человек не взят в работу.</li>
+        <li>Боевой доступ партнёрам и команде: показ 17.12 вместо приёмки, Тимур ждёт с 2.12.</li>
+        <li>Кейс сравнения с Claude: Славиогло считает уровень гипотез низким, Голиков ждёт конкретный кейс.</li>
+      </ul>
+    </div>
+    <div class="card sand">
+      <h3>На стороне команды</h3>
+      <ul>
+        <li>Соглашение с Литиумом не подписано с 20.10. Доля в сети, опцион и взаимные 7 % с выручки — на словах.</li>
+        <li>Акт и счёт за первый этап Секвойи (650 тыс. ₽) не выставлены; акт ПГС на 325 тыс. ₽ лежит с 15.11.</li>
+        <li>Партнёрский договор и ООО «Литиум Сеть»: юрист готов писать, схема и реквизиты от нас не отправлены.</li>
+        <li>Распределение 4,8 млн ₽ внутри команды Фоменко и Савенков увидели 25.12 впервые.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><div class="label">План на 2027 · предложение к обсуждению</div><h2>Сначала два доказанных кейса, потом <em>сеть на 200 партнёров</em></h2>
+  <p class="lede">Цели ниже взяты из рабочих документов декабря (расчёт сети на 200 партнёров, модель партнёра, схема отчислений). Это предложение команды, цифры утверждаем на встрече.</p></div>
+  <div class="plan">
+    <div class="card tint"><div class="q">Январь — март</div><h3>Доказать на двух клиентах</h3><ul>
+      <li>Секвойя: договор на этап 1 (4,8 млн ₽) до 20.01, старт практикума в феврале, защита эффекта к апрелю.</li>
+      <li>Легранд: пилот 2–3 недели на выбранных процессах, success fee.</li>
+      <li>Стоматологии Карташева и клиника Анны — первые лицензии через партнёров.</li>
+      <li>Юридика: договоры на код, заявка в реестр ПО, ООО «Литиум Сеть», партнёрский договор, подписанное соглашение Литиум — DT-Team.</li>
+      <li>Цены лицензии: формула от пользователей, источников и объёма — опубликована партнёрам.</li>
+    </ul></div>
+    <div class="card"><div class="q">Апрель — июнь</div><h3>Собрать первую волну партнёров</h3><ul>
+      <li>Первые 20 партнёров работают без вступительного взноса: лиды от платформы и общий первый кейс.</li>
+      <li>К 1 июня: 120–150 вступивших, 40 с первым договором.</li>
+      <li>Еженедельные встречи по средам, учебный стенд, сертификация внедренцев.</li>
+      <li>10 закрытых кейсов «было — стало» для материалов партнёрам.</li>
+      <li>Два события в месяц: открытая встреча и платный практикум.</li>
+    </ul></div>
+    <div class="card"><div class="q">Июль — декабрь</div><h3>Масштабировать</h3><ul>
+      <li>200 партнёров к сентябрю; кластеры: медицина, девелопмент, промышленность.</li>
+      <li>Средний чек клиента около 6 млн ₽ в год: работы 2,3 млн ₽ плюс лицензия 3,6 млн ₽.</li>
+      <li>Ежемесячный реестр и выплаты партнёрам до 10-го числа по схеме 70 / 10 / 20.</li>
+      <li>Литиуму нужны 5–7 млн ₽ в месяц на команду — проверить к июлю по факту лицензий.</li>
+      <li>Пересмотр долей сети и опциона — на пятом внедрении или 31.03.2027 по соглашению.</li>
+    </ul></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Показатель 2027</th><th>Цель</th><th>Откуда цифра</th></tr>
+    <tr><td>Клиентов на лицензии</td><td class="n">20–30</td><td>Из 1,5–2,5 тыс. компаний, готовых к перестройке; 6–10 % рынка средних и крупных</td></tr>
+    <tr><td>Партнёров с первым договором</td><td class="n">40 к июню, 80 к декабрю</td><td>Модель партнёра от 14.12: без двух клиентов от платформы партнёр не остаётся</td></tr>
+    <tr><td>Выручка работ команды и партнёров</td><td class="n">60–100 млн ₽</td><td>Чек работ 2,3 млн ₽ на клиента, часть проектов через партнёров</td></tr>
+    <tr><td>Лицензии Литиума в год</td><td class="n">70–100 млн ₽</td><td>3,6 млн ₽ на клиента в год; доля сети 30 %</td></tr>
+    <tr><td>Кейсов с подтверждённым эффектом</td><td class="n">10</td><td>Порог, после которого сеть продаётся за деньги, а не за долю</td></tr>
+  </table></div>
+  <p class="src">Цель 6 млрд ₽ оборота за три года из расчёта 13.12 — 40–60 % доступного рынка; для сети, которой ещё нет, агрессивно. Защитимый ориентир 2–3 млрд ₽ к 2029 году.</p>
+</section>
+
+<section>
+  <div><div class="label">Что решаем на встрече</div><h2>Пять решений <em>до 15 января</em></h2></div>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;">
+      <li>Подписать соглашение Литиум — DT-Team в редакции 11.11 или зафиксировать новую: доля, опцион, взаимные проценты.</li>
+      <li>Литиум называет формулу цены лицензии и ответственного за расчёты для клиентов сети.</li>
+      <li>Запуск юридики: договоры о правах на код (5–7 рабочих дней), реестр ПО, ООО «Литиум Сеть», партнёрский договор.</li>
+      <li>Боевой доступ к платформе команде и первым пяти партнёрам с датой.</li>
+      <li>Цели 2027 из таблицы выше — принять или заменить своими цифрами.</li>
+    </ol>
+  </div>
+</section>
+
+<div class="foot"><img src="litium-set-logo.png" alt="Литиум Сеть"><span>Подготовлено 29.12.2026 · источники: реестр встреч, выжимки, договоры, рабочие страницы 13–16.12</span></div>
+</div>
